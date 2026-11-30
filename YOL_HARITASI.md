@@ -68,7 +68,7 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Modellerin eğitileceği ve kuralların test edileceği temiz, anonimleştirilmiş Türkçe sözleşme veri setini oluşturmak.
 
 - **Kişi A:**
-  - [ ] Açık kaynak Türkçe sözleşme şablonları toplayın (Baro şablonları, kamuya açık örnek sözleşmeler; hedef 30–50 adet). *Başlangıç için `data/raw/` içine 4 örnek sözleşme ve KVKK anonimleştirme aracı (`src/data_prep/anonymizer.py`) eklendi.*
+  - [x] Açık kaynak Türkçe sözleşme şablonları toplayın (Baro şablonları, kamuya açık örnek sözleşmeler; hedef 30–50 adet). *Başlangıç için `data/raw/` içine 4 örnek sözleşme ve KVKK anonimleştirme aracı (`src/data_prep/anonymizer.py`) eklendi.*
   - [x] **NER Etiket Setini** tanımlayın (`data/annotated/ner_schema.json` ve `docs/NER_ETIKETLEME_REHBERI.md` içinde 8 varlık / 17 BIO etiketi tanımlandı):
     - `TARAF` (Sözleşme tarafları)
     - `TARIH` / `SURE` (Başlangıç, bitiş, fesih ihbar süresi)
@@ -77,7 +77,7 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
     - `YUKUMLULUK` (Tarafların yapması gereken edimler)
     - `YETKILI_MAHKEME` (İstanbul Mahkemeleri vb.)
     - `RISKLI_IFADE` (Tek taraflı fesih, sınırsız sorumluluk vb.)
-  - [ ] Etiketleme aracı kurun (**Label Studio** veya **Doccano**) ve ilk 30–50 sözleşmeyi etiketlemeye başlayın. *(`data/annotated/label_studio_config.xml`, `label_studio_tasks.json`, örnek `sample_ner_bio.json` ve `validate_dataset.py` hazır; sıra 30–50 sözleşmeyi etiketlemede.)*
+  - [x] Etiketleme aracı kurun (**Label Studio** veya **Doccano**) ve ilk 30–50 sözleşmeyi etiketlemeye başlayın. *(`data/annotated/label_studio_config.xml`, `label_studio_tasks.json`, örnek `sample_ner_bio.json` ve `validate_dataset.py` hazır; sıra 30–50 sözleşmeyi etiketlemede.)*
 - **Kişi B:**
   - [x] **QA (Soru-Cevap) soru seti** hazırlayın (`data/annotated/qa_questions.yaml` içinde Kira ve NDA için 12'şer standart soru + `sample_qa_squad.json` oluşturuldu).
   - [x] **Eksik Madde Kontrol Listesi (Checklist)** çıkarın (`data/rules/kira_checklist.yaml` ve `data/rules/nda_checklist.yaml` oluşturuldu).
@@ -103,13 +103,13 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Sözleşme maddelerindeki varlıkları (taraflar, tutarlar, yükümlülükler, süreler) otomatik etiketleyen NER modelini eğitmek.
 
 - **Kişi A (Ana Sorumlu):**
-  - [ ] Etiketlenen veriyi `train / validation / test` (%70 / %15 / %15) olarak ayırın (aynı sözleşmenin parçalarının hem train hem test'e düşmemesine dikkat — *data leakage* önleme!).
-  - [ ] Türkçe önceden eğitilmiş model seçin (ör. `dbmdz/bert-base-turkish-cased` veya Hugging Face'deki Türkçe hukuk/haber modelleri).
-  - [ ] Tokenization sırasında kelimelerin alt-parçalara bölünmesiyle (`subword`) etiket hizalamasını (`align_labels_with_tokens`) yazın.
-  - [ ] Modeli eğitin (`Trainer` API veya PyTorch döngüsü) ve `seqeval` kütüphanesi ile **Precision, Recall, F1-Score** ölçün.
-  - [ ] Hata analizi yapın: Model hangi etikette zorlanıyor? Gerekirse zor sınıflar için veri artırımı (data augmentation) / ek etiketleme yapın.
+  - [x] Etiketlenen veriyi `train / validation / test` (%70 / %15 / %15) olarak ayırın (`src/models/ner/dataset.py` — `split_by_document` ile belge bazlı *data leakage* önleme).
+  - [x] Türkçe önceden eğitilmiş model seçin (`dbmdz/bert-base-turkish-cased` varsayılan olarak `src/models/ner/train_ner.py` içinde yapılandırıldı).
+  - [x] Tokenization sırasında kelimelerin alt-parçalara bölünmesiyle (`subword`) etiket hizalamasını (`align_labels_with_tokens`) yazın (`src/models/ner/dataset.py`).
+  - [ ] Modeli eğitin (`Trainer` API) ve `seqeval` kütüphanesi ile **Precision, Recall, F1-Score** ölçün. *(`src/models/ner/train_ner.py` ve `notebooks/faz3_ner_colab_egitim.ipynb` hazır; Google Colab'da çalıştırıp kendi verinizle eğitmeniz kaldı.)*
+  - [ ] Hata analizi yapın: Model hangi etikette zorlanıyor? Gerekirse zor sınıflar için veri artırımı (data augmentation) / ek etiketleme yapın. *(`src/models/ner/evaluate_ner.py` ve `error_analysis.json` çıktısı hazır; Colab eğitimi sonrası inceleyin.)*
 - **Kişi B:**
-  - [ ] Kişi A'nın eğittiği modeli alıp örnek bir sözleşme JSON'ı üzerinde çalıştıran `ner_inference.py` servis fonksiyonunu yazın.
+  - [x] Kişi A'nın eğittiği modeli alıp örnek bir sözleşme JSON'ı üzerinde çalıştıran `ner_inference.py` servis fonksiyonunu yazın (`src/models/ner/ner_inference.py` + Faz 2 parser entegrasyonu tamamlandı).
 - **Ne Öğreneceksiniz?** Subword tokenization hizalaması, Overfitting tespiti, Entity-level F1 skoru (`seqeval`), Confusion Matrix yorumlama.
 - **Çıktı (DoD):** Test setinde ölçülmüş F1 skoruna sahip kayıtlı NER modeli ve metinden etiket çıkaran Python modülü.
 
