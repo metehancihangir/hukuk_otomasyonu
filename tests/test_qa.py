@@ -19,7 +19,9 @@ from src.models.qa import (
     compute_exact_match,
     compute_token_f1,
     detect_contract_type,
+    evaluate_qa_breakdown,
     evaluate_qa_predictions,
+    evaluate_retriever_recall,
     load_squad_examples,
     load_standard_questions,
     normalize_turkish_answer,
@@ -462,3 +464,127 @@ def test_training_config_and_colab_notebook_defaults() -> None:
     assert "src.models.qa.train" in all_source
     assert "legal_qa_squad.json" in all_source
     assert "run_standard_audit" in all_source
+    assert "-b main" in all_source
+
+
+def test_prepare_train_features_last_token_boundary_does_not_overflow_to_pad() -> None:
+    """Pencerenin en son tek-token cevabında start_positions [PAD]/[SEP]'e taşmamalı."""
+    tokenizer = _WhitespaceSlidingTokenizer()
+    batch = {
+        "question": ["Süre kaç?"],
+        "context": ["Kira süresi 5"],
+        "answers": [{"text": ["5"], "answer_start": [12]}],
+    }
+    feats = prepare_train_features(batch, tokenizer, max_length=20, doc_stride=4)
+    sp = feats["start_positions"][0]
+    ep = feats["end_positions"][0]
+    assert sp == ep
+    assert sp > 0
+    assert feats["attention_mask"][0][sp] == 1
+
+
+def test_detect_contract_type_word_boundary_and_unknown() -> None:
+    """Türkçe 'arasında' eki 'nda' sanılmamalı; eşleşme yoksa 'unknown' dönmeli."""
+    unrelated = "İŞ SÖZLEŞMESİ Madde 1: İşveren ile İşçi arasında belirsiz süreli iş sözleşmesi akdedilmiştir."
+    assert detect_contract_type(unrelated) == "unknown"
+    assert detect_contract_type("") == "unknown"
+    assert detect_contract_type("İşbu NDA taraflar arasında imzalanmıştır.") == "nda"
+    with pytest.raises(ValueError):
+        run_standard_audit(unrelated)
+
+
+def test_normalize_turkish_answer_strips_trailing_period_after_digit() -> None:
+    assert normalize_turkish_answer("25.000.") == "25.000"
+    assert normalize_turkish_answer("100.000,50 TL.") == "100.000,50 tl"
+    assert compute_exact_match("25.000.", ["25.000"]) == 1.0
+
+
+def test_heuristic_reader_avoids_hallucination_and_resolves_doc_offsets() -> None:
+    """Olmayan maddelere (gecikme faizi / alt kiralama) cevap uydurmamalı ve doc offset doğru olmalı."""
+    parsed = parse_document(RAW_DIR / "kira_ornek_01_temiz.txt")
+    audit = run_standard_audit(parsed)
+    by_id = {item.question_id: item for item in audit.items}
+
+    # kira_ornek_01_temiz.txt içinde gecikme faizi ve alt kiralama maddesi yoktur
+    assert not by_id["kira_q09"].is_found
+    assert not by_id["kira_q11"].is_found
+
+    # Taraflar sorusu T.C. kısaltmasında kesilmemeli ve her iki tarafı içermeli
+    assert "[TARAF_KIRAYA_VEREN_1]" in by_id["kira_q01"].answer
+    assert "[TARAF_KIRACI_1]" in by_id["kira_q01"].answer
+
+    # Belge-geneli karakter aralığı cleaned_text üzerinde birebir eşleşmeli
+    rent_item = by_id["kira_q02"]
+    assert rent_item.doc_char_start is not None and rent_item.doc_char_end is not None
+    assert parsed.document.cleaned_text[rent_item.doc_char_start : rent_item.doc_char_end] == rent_item.answer
+
+
+def test_qa_service_ranks_clauses_by_null_score_diff_and_skips_unanswerable() -> None:
+    """Maddeler arası sıralama per-clause softmax yerine null_score_diff kullanmalı."""
+
+    class _FakeTransformerReader:
+        def predict(self, question: str, context: str) -> Dict[str, Any]:
+            del question
+            if "yanlış" in context:
+                # Per-clause softmax yüksek (0.99) ama null_score_diff düşük (-0.5)
+                return {
+                    "text": "yanlış",
+                    "score": 0.99,
+                    "null_score_diff": -0.5,
+                    "char_start": 0,
+                    "char_end": 6,
+                    "is_unanswerable": False,
+                }
+            if "boş" in context:
+                return {
+                    "text": "",
+                    "score": 0.0,
+                    "null_score_diff": -5.0,
+                    "char_start": None,
+                    "char_end": None,
+                    "is_unanswerable": True,
+                }
+            return {
+                "text": "15 gün",
+                "score": 0.55,
+                "null_score_diff": 6.0,
+                "char_start": 0,
+                "char_end": 6,
+                "is_unanswerable": False,
+            }
+
+    clauses = [
+        Clause(madde_no="1", baslik="FESİH", metin="yanlış madde fesih"),
+        Clause(madde_no="2", baslik="FESİH", metin="15 gün önce fesih bildirimi"),
+        Clause(madde_no="3", baslik="FESİH", metin="boş madde fesih"),
+    ]
+    svc = LegalQAService(reader=_FakeTransformerReader())
+    ans = svc.answer_question("Fesih süresi nedir?", clauses, top_k_clauses=3)
+    assert ans.is_found
+    assert ans.madde_no == "2"
+    assert ans.answer == "15 gün"
+
+
+def test_expanded_qa_dataset_has_unanswerables_long_docs_and_breakdown_metrics() -> None:
+    examples = load_squad_examples(LEGAL_QA_PATH)
+    train, val, test = split_qa_examples_by_document(examples, seed=42)
+    for split in (train, val, test):
+        assert any(e.is_impossible for e in split), "Her split cevaplanamaz soru içermeli"
+        assert any(len(e.context) >= 2000 for e in split), "Her split >512 token uzun sözleşme içermeli"
+
+    breakdown = evaluate_qa_breakdown(
+        predictions={"q1": "25.000 TL", "q2": "", "q3": "yanlış"},
+        references={"q1": ["25.000 TL"], "q2": [""], "q3": [""]},
+    )
+    assert breakdown["has_answer"]["exact_match"] == pytest.approx(1.0)
+    assert breakdown["no_answer"]["exact_match"] == pytest.approx(0.5)
+
+    parsed = parse_document(RAW_DIR / "kira_ornek_01_temiz.txt")
+    rec = evaluate_retriever_recall(
+        ClauseRetriever(),
+        [("Aylık kira bedeli ne kadardır?", "3"), ("Depozito tutarı nedir?", "5")],
+        parsed.maddeler,
+        ks=(1, 3),
+    )
+    assert rec["recall@1"] == pytest.approx(1.0)
+    assert rec["mrr"] == pytest.approx(1.0)

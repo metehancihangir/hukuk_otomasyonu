@@ -293,3 +293,34 @@ def chunk_long_text(
             break
         start += step
     return chunks
+
+
+def evaluate_retriever_recall(
+    retriever: ClauseRetriever,
+    queries_with_gold_madde: Sequence[Tuple[str, str]],
+    clauses: Sequence[Clause],
+    *,
+    ks: Sequence[int] = (1, 3, 5),
+) -> Dict[str, float]:
+    """Verilen `(soru, dogru_madde_no)` çiftleri üzerinde Recall@k ve MRR ölçer."""
+    if not queries_with_gold_madde:
+        return {f"recall@{k}": 0.0 for k in ks} | {"mrr": 0.0, "total": 0.0}
+
+    max_k = max(ks)
+    hits_at: Dict[int, int] = {k: 0 for k in ks}
+    rr_total = 0.0
+
+    for question, gold_madde in queries_with_gold_madde:
+        retrieved = retriever.retrieve(question, clauses, top_k=max_k)
+        ranked_maddeler = [item.clause.madde_no for item in retrieved]
+        for k in ks:
+            if gold_madde in ranked_maddeler[:k]:
+                hits_at[k] += 1
+        if gold_madde in ranked_maddeler:
+            rr_total += 1.0 / (ranked_maddeler.index(gold_madde) + 1)
+
+    n = len(queries_with_gold_madde)
+    report = {f"recall@{k}": round(hits_at[k] / n, 4) for k in ks}
+    report["mrr"] = round(rr_total / n, 4)
+    report["total"] = float(n)
+    return report

@@ -11,6 +11,7 @@ from src.models.qa.dataset_utils import (
 from src.models.qa.metrics import (
     compute_exact_match,
     compute_token_f1,
+    evaluate_qa_breakdown,
     evaluate_qa_predictions,
     normalize_turkish_answer,
 )
@@ -21,7 +22,12 @@ from src.models.qa.qa_inference import (
     QAReader,
     TransformerQAReader,
 )
-from src.models.qa.retriever import ClauseRetriever, RetrievedClause, chunk_long_text
+from src.models.qa.retriever import (
+    ClauseRetriever,
+    RetrievedClause,
+    chunk_long_text,
+    evaluate_retriever_recall,
+)
 from src.models.qa.standard_audit import (
     detect_contract_type,
     load_standard_questions,
@@ -46,7 +52,9 @@ __all__ = [
     "compute_exact_match",
     "compute_token_f1",
     "detect_contract_type",
+    "evaluate_qa_breakdown",
     "evaluate_qa_predictions",
+    "evaluate_retriever_recall",
     "load_squad_examples",
     "load_standard_questions",
     "normalize_turkish_answer",

@@ -8,13 +8,20 @@ from typing import Any, Dict, List
 
 @dataclass
 class QAAnswer:
-    """Sözleşmeye yöneltilen tek bir sorunun extractive QA yanıtı."""
+    """Sözleşmeye yöneltilen tek bir sorunun extractive QA yanıtı.
+
+    Not: `char_start` ve `char_end` eşleşen maddenin (`clause.metin`) içine göre;
+    `doc_char_start` ve `doc_char_end` ise (mevcutsa) belgenin temizlenmiş tam
+    metnine (`cleaned_text`) göre karakter aralığını verir.
+    """
 
     question: str
     answer: str
     score: float
     char_start: int | None = None
     char_end: int | None = None
+    doc_char_start: int | None = None
+    doc_char_end: int | None = None
     madde_no: str | None = None
     madde_baslik: str | None = None
     context_snippet: str = ""
@@ -28,6 +35,8 @@ class QAAnswer:
             "score": round(float(self.score), 4),
             "char_start": self.char_start,
             "char_end": self.char_end,
+            "doc_char_start": self.doc_char_start,
+            "doc_char_end": self.doc_char_end,
             "madde_no": self.madde_no,
             "madde_baslik": self.madde_baslik,
             "context_snippet": self.context_snippet,
@@ -57,6 +66,8 @@ class AuditItem:
     madde_baslik: str | None = None
     char_start: int | None = None
     char_end: int | None = None
+    doc_char_start: int | None = None
+    doc_char_end: int | None = None
     context_snippet: str = ""
     is_found: bool = True
 
@@ -71,6 +82,8 @@ class AuditItem:
             "madde_baslik": self.madde_baslik,
             "char_start": self.char_start,
             "char_end": self.char_end,
+            "doc_char_start": self.doc_char_start,
+            "doc_char_end": self.doc_char_end,
             "context_snippet": self.context_snippet,
             "is_found": self.is_found,
         }
