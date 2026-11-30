@@ -1,0 +1,26 @@
+KONUT KİRA SÖZLEŞMESİ (ÖRNEK 02 - RİSKLİ VE ÇELİŞKİLİ)
+
+MADDE 1 - TARAFLAR
+Kiraya Veren: [TARAF_KIRAYA_VEREN_2] (T.C. Kimlik No: [TC_KIMLIK_3])
+Kiracı: [TARAF_KIRACI_2] (T.C. Kimlik No: [TC_KIMLIK_4])
+
+MADDE 2 - KİRALANAN TAŞINMAZ
+Ankara ili, Çankaya ilçesi, Gül Mahallesi No: 22 Daire: 7 adresindeki konut mesken amacıyla kiralanmıştır.
+
+MADDE 3 - KİRA BEDELİ VE ÖDEME
+Aylık kira bedeli 20.000 TL olup her ayın 1. günü ödenir. Ödemenin 5 gün gecikmesi halinde kalan tüm yılın kirası muaccel hale gelir ve aylık %10 gecikme faizi uygulanır.
+
+MADDE 4 - KİRA ARTIŞI
+Yeni dönem kira bedeli, Kiraya Veren'in tek taraflı olarak belirleyeceği oran üzerinden sınırsız artış yapılarak uygulanacaktır.
+
+MADDE 5 - GÜVENCE BEDELİ
+Kiracı, 100.000 TL tutarında depozito ödeyecektir.
+
+MADDE 6 - SÜRE
+Sözleşme 01.03.2026 tarihinde başlar ve 1 yıl sürelidir.
+
+MADDE 7 - EK ÖDEME HÜKMÜ
+Ödeme tablosu uyarınca kiracı aylık 24.000 TL ödeyecek olup, sözleşme 24 ay boyunca feshedilemez.
+
+MADDE 8 - YETKİLİ MAHKEME
+Uyuşmazlıklarda İzmir Mahkemeleri yetkilidir. Ancak tahliye davalarında Ankara Mahkemeleri münhasıran yetkilidir.

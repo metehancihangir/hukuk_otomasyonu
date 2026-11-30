@@ -1,0 +1,14 @@
+<View>
+  <Header value="Türkçe Sözleşme NER Etiketleme Arayüzü (Faz 1)" />
+  <Labels name="label" toName="text">
+    <Label value="TARAF" background="#2563EB" />
+    <Label value="TARIH" background="#0891B2" />
+    <Label value="SURE" background="#7C3AED" />
+    <Label value="TUTAR" background="#059669" />
+    <Label value="CEZAI_SART" background="#D97706" />
+    <Label value="YUKUMLULUK" background="#4F46E5" />
+    <Label value="YETKILI_MAHKEME" background="#0D9488" />
+    <Label value="RISKLI_IFADE" background="#DC2626" />
+  </Labels>
+  <Text name="text" value="$text" granularity="word" />
+</View>
