@@ -90,10 +90,10 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Yüklenen `.pdf` ve `.docx` dosyalarından düzgün Türkçe metin çıkarmak ve bunu "Madde 1, Madde 2..." şeklinde parçalara bölmek.
 
 - **Kişi B (Ana Sorumlu) + Kişi A (Test/Destek):**
-  - [ ] `.docx` okuyucu yazın (`python-docx` ile paragrafları ve tabloları sırayla alma).
-  - [ ] `.pdf` okuyucu yazın (`PyMuPDF / fitz` veya `pdfplumber` ile metin çıkarma; satır sonu kırılmalarını ve üstbilgi/altbilgi gürültüsünü temizleme).
-  - [ ] *(Opsiyonel İleri Özellik)* Taranmış (resim) PDF gelirse uyarı verme veya `tesseract-ocr` (`tur` dil paketi) ile OCR fallback ekleme.
-  - [ ] **Madde Segmentasyonu:** Regex + kural yapısıyla metni `Madde 1 - Taraflar`, `Madde 2 - Konu` gibi yapısal JSON objelerine bölme.
+  - [x] `.docx` okuyucu yazın (`src/parser/docx_parser.py` — `python-docx` ile paragrafları ve tabloları belge sırasıyla alma, birleştirilmiş hücre tekrarlarını temizleme).
+  - [x] `.pdf` okuyucu yazın (`src/parser/pdf_parser.py` ve `src/parser/text_cleaner.py` — `PyMuPDF` ile metin çıkarma; satır sonu kırılmalarını, tirelemeleri ve tekrar eden üstbilgi/altbilgi gürültüsünü temizleme).
+  - [x] *(Opsiyonel İleri Özellik)* Taranmış (resim) PDF gelirse uyarı verme veya `tesseract-ocr` (`tur` dil paketi) ile OCR fallback ekleme (`src/parser/pdf_parser.py` içinde taranmış PDF tespiti, uyarı mekanizması ve `tesseract` mevcutsa `tur` OCR fallback eklendi).
+  - [x] **Madde Segmentasyonu:** Regex + kural yapısıyla metni `Madde 1 - Taraflar`, `Madde 2 - Konu` gibi yapısal JSON objelerine bölme (`src/parser/clause_segmenter.py`, `src/parser/pipeline.py` CLI ve `tests/test_parser.py` birim testleri tamamlandı).
 - **Ne Öğreneceksiniz?** PDF içindeki gizli karakter/encoding sorunları (`ı, İ, ş, ğ`), Regex ile Türkçe madde başlığı yakalama, temiz metin ön işleme (preprocessing).
 - **Çıktı (DoD):** Verilen herhangi bir örnek PDF/DOCX sözleşmesini `[{"madde_no": "1", "baslik": "...", "metin": "..."}]` JSON formatına dönüştüren modül + birim testleri.
 
