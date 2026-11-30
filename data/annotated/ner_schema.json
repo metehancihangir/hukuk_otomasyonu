@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "entity_types": [
+    {
+      "name": "TARAF",
+      "description": "Sözleşme tarafları (gerçek/tüzel kişiler)",
+      "color": "#2563EB"
+    },
+    {
+      "name": "TARIH",
+      "description": "Belirli takvim tarihleri",
+      "color": "#0891B2"
+    },
+    {
+      "name": "SURE",
+      "description": "Sözleşme, gizlilik veya fesih bildirim süreleri",
+      "color": "#7C3AED"
+    },
+    {
+      "name": "TUTAR",
+      "description": "Kira bedeli, depozito, tazminat miktarı veya oran",
+      "color": "#059669"
+    },
+    {
+      "name": "CEZAI_SART",
+      "description": "Gecikme faizi ve cezai şart hükümleri",
+      "color": "#D97706"
+    },
+    {
+      "name": "YUKUMLULUK",
+      "description": "Tarafların yerine getirmesi gereken edimler",
+      "color": "#4F46E5"
+    },
+    {
+      "name": "YETKILI_MAHKEME",
+      "description": "Yetkili mahkeme, icra dairesi veya tahkim mercii",
+      "color": "#0D9488"
+    },
+    {
+      "name": "RISKLI_IFADE",
+      "description": "Tek taraflı, muğlak veya kanuna aykırı yüksek riskli ifadeler",
+      "color": "#DC2626"
+    }
+  ],
+  "bio_labels": [
+    "O",
+    "B-TARAF",
+    "I-TARAF",
+    "B-TARIH",
+    "I-TARIH",
+    "B-SURE",
+    "I-SURE",
+    "B-TUTAR",
+    "I-TUTAR",
+    "B-CEZAI_SART",
+    "I-CEZAI_SART",
+    "B-YUKUMLULUK",
+    "I-YUKUMLULUK",
+    "B-YETKILI_MAHKEME",
+    "I-YETKILI_MAHKEME",
+    "B-RISKLI_IFADE",
+    "I-RISKLI_IFADE"
+  ]
+}

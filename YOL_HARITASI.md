@@ -54,10 +54,10 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Hangi sözleşme türleriyle çalışılacağına karar vermek, geliştirme ortamını kurmak ve temel kavramları oturtmak.
 
 - **Ortak Görevler:**
-  - [ ] **Sözleşme Türünü Sınırlandırın:** İlk aşamada tüm hukuk metinlerini almak yerine **2–3 net sözleşme türü** seçin (Önerilen: *Gizlilik Sözleşmesi (NDA)*, *İş Sözleşmesi*, *Kira / Hizmet Sözleşmesi*). Bu türlerde standart maddeler ve çelişkiler çok nettir.
-  - [ ] GitHub/GitLab deposu açın, `main` ve özellik branch'leri (`feat/pdf-parser`, `feat/ner-model`) oluşturun.
-  - [ ] Python sanal ortamı (`venv` veya `conda`), PyTorch, Hugging Face `transformers`, `datasets`, `fastapi`, `pymupdf`, `python-docx` kurulumlarını yapın.
-  - [ ] GPU erişimi planlayın (Google Colab, Kaggle veya üniversite GPU sunucusu).
+  - [x] **Sözleşme Türünü Sınırlandırın:** İlk aşamada tüm hukuk metinlerini almak yerine **2–3 net sözleşme türü** seçin (Önerilen: *Gizlilik Sözleşmesi (NDA)*, *İş Sözleşmesi*, *Kira / Hizmet Sözleşmesi*). Bu türlerde standart maddeler ve çelişkiler çok nettir.
+  - [x] GitHub/GitLab deposu açın, `main` ve özellik branch'leri (`feat/pdf-parser`, `feat/ner-model`) oluşturun.
+  - [x] Python sanal ortamı (`venv` veya `conda`), PyTorch, Hugging Face `transformers`, `datasets`, `fastapi`, `pymupdf`, `python-docx` kurulumlarını yapın.
+  - [x] GPU erişimi planlayın (Google Colab, Kaggle veya üniversite GPU sunucusu).
 - **Ne Öğreneceksiniz?** Git temel akışı (branch/PR), Türkçe NLP modelleri (`dbmdz/bert-base-turkish-cased` vb.), hukuki sözleşme anatomisi (Taraflar, Konu, Süre, Bedel, Cezai Şart, Fesih, Yetkili Mahkeme).
 - **AI Öğrenme Promptu:** *"Türkçe sözleşmelerde en sık bulunan 10 zorunlu maddeyi ve bunlarda avukatların aradığı tipik riskleri tablo halinde anlat."*
 - **Çıktı (DoD):** Seçilen sözleşme türlerinin listesi, çalışan Python ortamı ve Git reposu.
@@ -68,19 +68,19 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Modellerin eğitileceği ve kuralların test edileceği temiz, anonimleştirilmiş Türkçe sözleşme veri setini oluşturmak.
 
 - **Kişi A:**
-  - [ ] Açık kaynak Türkçe sözleşme şablonları toplayın (Baro şablonları, kamuya açık örnek sözleşmeler). *Gerçek kişi/şirket verisi varsa KVKK gereği mutlaka sahte isim/TC/IBAN ile anonimleştirin!*
-  - [ ] **NER Etiket Setini** tanımlayın (örnek 7-9 etiket):
+  - [ ] Açık kaynak Türkçe sözleşme şablonları toplayın (Baro şablonları, kamuya açık örnek sözleşmeler; hedef 30–50 adet). *Başlangıç için `data/raw/` içine 4 örnek sözleşme ve KVKK anonimleştirme aracı (`src/data_prep/anonymizer.py`) eklendi.*
+  - [x] **NER Etiket Setini** tanımlayın (`data/annotated/ner_schema.json` ve `docs/NER_ETIKETLEME_REHBERI.md` içinde 8 varlık / 17 BIO etiketi tanımlandı):
     - `TARAF` (Sözleşme tarafları)
     - `TARIH` / `SURE` (Başlangıç, bitiş, fesih ihbar süresi)
-    - `TUTAR` / `PARA_BIRIMI` (Sözleşme bedeli, tazminat miktarı)
+    - `TUTAR` (Sözleşme bedeli, depozito, tazminat miktarı veya oranı)
     - `CEZAI_SART` (Gecikme faizi, ceza ifadeleri)
     - `YUKUMLULUK` (Tarafların yapması gereken edimler)
     - `YETKILI_MAHKEME` (İstanbul Mahkemeleri vb.)
     - `RISKLI_IFADE` (Tek taraflı fesih, sınırsız sorumluluk vb.)
-  - [ ] Etiketleme aracı kurun (**Label Studio** veya **Doccano**) ve ilk 30–50 sözleşmeyi etiketlemeye başlayın.
+  - [ ] Etiketleme aracı kurun (**Label Studio** veya **Doccano**) ve ilk 30–50 sözleşmeyi etiketlemeye başlayın. *(`data/annotated/label_studio_config.xml`, `label_studio_tasks.json`, örnek `sample_ner_bio.json` ve `validate_dataset.py` hazır; sıra 30–50 sözleşmeyi etiketlemede.)*
 - **Kişi B:**
-  - [ ] **QA (Soru-Cevap) soru seti** hazırlayın (her sözleşme türü için 10–15 standart soru: *"Fesih bildirim süresi kaç gündür?"*, *"Cezai şart tutarı nedir?"*, *"Yetkili mahkeme neresidir?"*).
-  - [ ] **Eksik Madde Kontrol Listesi (Checklist)** çıkarın (örn. NDA içinde "Gizlilik Süresi", "İstisnalar", "Cezai Şart", "Yetkili Mahkeme" yoksa eksik uyarısı verilecek).
+  - [x] **QA (Soru-Cevap) soru seti** hazırlayın (`data/annotated/qa_questions.yaml` içinde Kira ve NDA için 12'şer standart soru + `sample_qa_squad.json` oluşturuldu).
+  - [x] **Eksik Madde Kontrol Listesi (Checklist)** çıkarın (`data/rules/kira_checklist.yaml` ve `data/rules/nda_checklist.yaml` oluşturuldu).
 - **Ne Öğreneceksiniz?** BIO etiketleme formatı (`B-TARAF`, `I-TARAF`, `O`), SQuAD formatında QA veri yapısı (`context`, `question`, `answers`), KVKK/veri anonimleştirme.
 - **Çıktı (DoD):** En az 30–50 anonimleştirilmiş sözleşme, tanımlı NER etiket rehberi (Annotation Guideline) ve ilk etiketli JSON verisi.
 
@@ -201,6 +201,7 @@ hukuk_otomasyonu/
 │   ├── annotated/            # Label Studio / Doccano çıktıları (NER & QA)
 │   └── rules/                # Sözleşme türüne göre zorunlu madde ve risk kuralları (YAML/JSON)
 ├── src/
+│   ├── data_prep/            # KVKK anonimleştirme, örnek veri üretici ve doğrulayıcı
 │   ├── parser/               # PDF, DOCX okuma ve madde segmentasyonu
 │   ├── models/
 │   │   ├── ner/              # NER eğitim, değerlendirme ve inference kodları

@@ -1,0 +1,86 @@
+contract_type: kira
+display_name: "Kira Sözleşmesi (Konut / İşyeri)"
+legal_reference: "6098 Sayılı Türk Borçlar Kanunu (TBK m. 299-356)"
+
+required_clauses:
+  - id: taraflar
+    title: "Taraflar ve Tebligat Adresleri"
+    severity: HIGH
+    keywords: ["kiraya veren", "kiracı", "taraflar", "tebligat"]
+    expected_entities: ["TARAF"]
+    missing_reason: "Tarafların kimlik ve tebligat bilgileri eksikse ihtar/dava süreçlerinde geçersizlik riski doğar."
+
+  - id: kiralanan_tanimi
+    title: "Kiralanan Taşınmazın Tanımı"
+    severity: HIGH
+    keywords: ["kiralanan", "taşınmaz", "ada", "parsel", "adres", "bağımsız bölüm"]
+    expected_entities: []
+    missing_reason: "Kiralanan yerin açık adresi veya bağımsız bölüm bilgisi belirtilmelidir."
+
+  - id: kira_bedeli
+    title: "Kira Bedeli ve Ödeme Şekli"
+    severity: HIGH
+    keywords: ["kira bedeli", "aylık", "ödeme", "hesabına", "iban", "banka"]
+    expected_entities: ["TUTAR"]
+    missing_reason: "Aylık/yıllık kira bedeli ve ödeme tarihi net değilse temerrüt tespiti yapılamaz."
+
+  - id: artis_orani
+    title: "Kira Artış Oranı"
+    severity: MEDIUM
+    keywords: ["artış", "tüfe", "on iki aylık ortalama", "yenileme dönemi"]
+    expected_entities: ["TUTAR"]
+    missing_reason: "Artış oranı belirlenmemişse yenileme döneminde ihtilaf çıkabilir."
+
+  - id: depozito
+    title: "Güvence Bedeli (Depozito)"
+    severity: HIGH
+    keywords: ["depozito", "güvence bedeli", "teminat"]
+    expected_entities: ["TUTAR"]
+    missing_reason: "Depozito miktarı ve iade şartları yazılmadığında tahliye sonrası iade uyuşmazlığı yaşanır."
+
+  - id: sure_ve_fesih
+    title: "Sözleşme Süresi ve Fesih Şartları"
+    severity: HIGH
+    keywords: ["süre", "başlangıç", "fesih", "tahliye", "bildirim"]
+    expected_entities: ["SURE", "TARIH"]
+    missing_reason: "Başlangıç tarihi, süre veya fesih bildirim süresi belirsizdir."
+
+  - id: demirbas_teslim
+    title: "Demirbaş ve Teslim Tutanağı"
+    severity: LOW
+    keywords: ["demirbaş", "teslim", "hasarsız", "boya", "kombi"]
+    expected_entities: []
+    missing_reason: "Teslim anındaki demirbaş durumu kayıt altına alınmazsa hasar tazmini zorlaşır."
+
+  - id: yetkili_mahkeme
+    title: "Yetkili Mahkeme ve İcra Daireleri"
+    severity: MEDIUM
+    keywords: ["yetkili mahkeme", "icra dairesi", "uyuşmazlık"]
+    expected_entities: ["YETKILI_MAHKEME"]
+    missing_reason: "Uyuşmazlık halinde yetkili yargı yeri belirtilmemiştir."
+
+risk_rules:
+  - id: tbk_depozito_limiti
+    title: "Depozito 3 Aylık Kira Sınırını Aşıyor (TBK m. 342)"
+    severity: HIGH
+    description: "Konut ve çatılı işyeri kiralarında güvence bedeli en fazla 3 aylık kira bedeli olabilir."
+
+  - id: tbk_muacceliyet_yasagi
+    title: "Muacceliyet / Kiracı Aleyhine Ceza Koşulu (TBK m. 346)"
+    severity: HIGH
+    patterns: ["muacceliyet", "tüm yılın kirası muaccel", "gerekçe göstermeksizin tahliye"]
+    description: "Kiracıya kira bedeli ve yan giderler dışında ödeme yükümlülüğü veya muacceliyet şartı konulamaz."
+
+  - id: tek_tarafli_artis
+    title: "Sınırsız / Tek Taraflı Kira Artışı"
+    severity: HIGH
+    patterns: ["tek taraflı olarak belirleyeceği", "sınırsız artış"]
+    description: "Kiraya verenin tek taraflı ve ölçüsüz artış belirlemesi kanuna aykırıdır."
+
+contradiction_checks:
+  - id: tutar_tutarsizligi
+    description: "Farklı maddelerde belirtilen aylık kira bedelleri birbiriyle çelişmemelidir."
+  - id: sure_tarih_tutarsizligi
+    description: "Başlangıç-bitiş tarihleri arasındaki fark ile yazılı sözleşme süresi tutarlı olmalıdır."
+  - id: mahkeme_tutarsizligi
+    description: "Birden fazla maddede farklı yetkili mahkeme/tahkim yeri belirtilmemelidir."

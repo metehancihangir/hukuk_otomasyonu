@@ -1,0 +1,80 @@
+contract_type: nda
+display_name: "Gizlilik Sözleşmesi (NDA)"
+legal_reference: "6098 Sayılı TBK, 6102 Sayılı TTK (Ticari Sırlar) ve 6698 Sayılı KVKK"
+
+required_clauses:
+  - id: taraflar
+    title: "Taraflar (Bilgi Veren / Bilgi Alan)"
+    severity: HIGH
+    keywords: ["taraflar", "bilgi veren", "bilgi alan", "taraf"]
+    expected_entities: ["TARAF"]
+    missing_reason: "Bilgiyi paylaşan ve koruma yükümlülüğü altındaki taraflar net tanımlanmalıdır."
+
+  - id: gizli_bilgi_tanimi
+    title: "Gizli Bilginin Tanımı ve Kapsamı"
+    severity: HIGH
+    keywords: ["gizli bilgi", "ticari sır", "teknik bilgi", "yazılım", "müşteri listesi"]
+    expected_entities: []
+    missing_reason: "Neyin gizli bilgi sayıldığı tanımlanmazsa koruma kapsamı belirsiz kalır."
+
+  - id: istisnalar
+    title: "Gizlilik Yükümlülüğünün İstisnaları"
+    severity: HIGH
+    keywords: ["kamuya mal olmuş", "istisna", "mahkeme kararı", "yasal zorunluluk"]
+    expected_entities: ["YUKUMLULUK"]
+    missing_reason: "Kamuya açık bilgiler ve resmi makam talepleri istisna tutulmazsa bilgi alan taraf haksız ihlal riski taşır."
+
+  - id: gizlilik_suresi
+    title: "Gizlilik Süresi"
+    severity: HIGH
+    keywords: ["süreyle", "yürürlükte", "sona ermesinden itibaren", "gizlilik süresi"]
+    expected_entities: ["SURE"]
+    missing_reason: "Sözleşme bitiminden sonra gizliliğin kaç yıl süreceği belirtilmelidir."
+
+  - id: iade_imha
+    title: "Gizli Bilgilerin İadesi veya İmhası"
+    severity: MEDIUM
+    keywords: ["iade", "imha", "kopya", "silinecektir"]
+    expected_entities: ["YUKUMLULUK", "SURE"]
+    missing_reason: "İş birliği sona erdiğinde belgelerin iade/imha süresi tanımlanmalıdır."
+
+  - id: cezai_sart
+    title: "İhlal Halinde Cezai Şart ve Tazminat"
+    severity: MEDIUM
+    keywords: ["cezai şart", "tazminat", "ihlal", "zarar"]
+    expected_entities: ["CEZAI_SART", "TUTAR"]
+    missing_reason: "İhlal yaptırımı belirtilmezse zararın ispatı ve tahsili zorlaşır."
+
+  - id: yetkili_mahkeme
+    title: "Uygulanacak Hukuk ve Yetkili Mahkeme"
+    severity: MEDIUM
+    keywords: ["yetkili mahkeme", "uygulanacak hukuk", "tahkim"]
+    expected_entities: ["YETKILI_MAHKEME"]
+    missing_reason: "Uyuşmazlık çözüm yeri ve uygulanacak hukuk belirtilmelidir."
+
+risk_rules:
+  - id: suresiz_gizlilik
+    title: "Ömür Boyu / Süresiz Gizlilik Yükümlülüğü"
+    severity: MEDIUM
+    patterns: ["süresiz olarak", "ilelebet", "zaman sınırlaması olmaksızın"]
+    description: "Süresiz gizlilik yükümlülüğü bilgi alan taraf için orantısız uzun vadeli risk oluşturur."
+
+  - id: sinirsiz_tazminat
+    title: "Sınırsız ve Kusursuz Tazminat Sorumluluğu"
+    severity: HIGH
+    patterns: ["kusuru bulunmasa dahi", "sınırsız tazmin", "tüm dolaylı zararlardan"]
+    description: "Kusur şartı olmaksızın sınırsız dolaylı zarar sorumluluğu yüksek finansal risk taşır."
+
+  - id: tek_tarafli_fesih_nda
+    title: "Gerekçesiz Tek Taraflı Hak Devri / Fesih"
+    severity: HIGH
+    patterns: ["hiçbir gerekçe göstermeksizin tek taraflı", "fikri mülkiyet hakları devredilmiş sayılır"]
+    description: "NDA kapsamında gizli bilginin paylaşılmasıyla fikri mülkiyet devri doğmamalıdır."
+
+contradiction_checks:
+  - id: gizlilik_suresi_tutarsizligi
+    description: "Farklı maddelerde belirtilen gizlilik süresi (örn. 2 yıl vs 5 yıl) çelişmemelidir."
+  - id: cezai_sart_tutarsizligi
+    description: "İhlal cezai şart tutarı farklı maddelerde farklı rakamlar göstermemelidir."
+  - id: mahkeme_tahkim_celiskisi
+    description: "Bir maddede devlet mahkemesi, diğerinde münhasır tahkim yazması çelişki oluşturur."

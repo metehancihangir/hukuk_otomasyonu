@@ -1,0 +1,22 @@
+GİZLİLİK SÖZLEŞMESİ (NDA) (ÖRNEK 01 - STANDART)
+
+MADDE 1 - TARAFLAR
+İşbu Gizlilik Sözleşmesi, bir tarafta [SIRKET_1] ("Bilgi Veren") ile diğer tarafta [SIRKET_2] ("Bilgi Alan") arasında 10.02.2026 tarihinde akdedilmiştir.
+
+MADDE 2 - GİZLİ BİLGİNİN TANIMI
+Taraflar arasında paylaşılan tüm kaynak kodlar, yazılım mimarisi, müşteri listeleri, fiyat teklifleri ve ticari sırlar "Gizli Bilgi" kapsamındadır.
+
+MADDE 3 - GİZLİLİK YÜKÜMLÜLÜĞÜ
+Bilgi Alan, kendisine verilen Gizli Bilgileri üçüncü kişilere ifşa etmeyecektir ve yalnızca iş birliği amacıyla kullanacaktır.
+
+MADDE 4 - GİZLİLİK YÜKÜMLÜLÜĞÜNÜN İSTİSNALARI
+Kamuya mal olmuş bilgiler, Bilgi Alan'ın kusuru olmaksızın aleniyet kazanan veriler ile mahkeme kararı veya yasal zorunluluk gereği açıklanması gereken bilgiler istisna kapsamındadır.
+
+MADDE 5 - GİZLİLİK SÜRESİ VE İADE
+İşbu sözleşmedeki gizlilik yükümlülüğü sözleşmenin sona ermesinden itibaren 3 yıl süreyle devam eder. Sözleşme bitiminde tüm kopyalar 15 gün içinde iade veya imha edilecektir.
+
+MADDE 6 - CEZAİ ŞART
+Gizlilik yükümlülüğünün ihlali halinde ihlal eden taraf 150.000 TL cezai şart ödeyecektir.
+
+MADDE 7 - UYGULANACAK HUKUK VE YETKİLİ MAHKEME
+İşbu sözleşme Türk Hukukuna tabi olup uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri ve İcra Daireleri yetkilidir.

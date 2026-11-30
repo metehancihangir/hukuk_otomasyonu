@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "data": [
+    {
+      "id": "kira_qa_doc_01",
+      "title": "Konut Kira Sözleşmesi - Örnek 01",
+      "paragraphs": [
+        {
+          "context": "Aylık net kira bedeli 25.000 TL olup her ayın en geç 5. günü ödenecektir. Kiracı 50.000 TL tutarında depozito yatıracaktır. İşbu sözleşme 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı 15 gün önce yazılı bildirimde bulunarak sözleşmeyi feshedebilir. Uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_qa_01",
+              "question": "Aylık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "25.000 TL",
+                  "answer_start": 22
+                }
+              ]
+            },
+            {
+              "id": "kira_qa_02",
+              "question": "Depozito tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "50.000 TL",
+                  "answer_start": 81
+                }
+              ]
+            },
+            {
+              "id": "kira_qa_03",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.01.2026",
+                  "answer_start": 138
+                }
+              ]
+            },
+            {
+              "id": "kira_qa_04",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 208
+                }
+              ]
+            },
+            {
+              "id": "kira_qa_05",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 289
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_qa_doc_01",
+      "title": "Gizlilik Sözleşmesi (NDA) - Örnek 01",
+      "paragraphs": [
+        {
+          "context": "İşbu Gizlilik Sözleşmesi Alfa Yazılım A.Ş. ile Beta Danışmanlık Ltd. Şti. arasında 10.02.2026 tarihinde akdedilmiştir. Gizlilik yükümlülüğü sözleşmenin sona ermesinden itibaren 3 yıl süreyle devam eder. Sözleşme bitiminde tüm kopyalar 15 gün içinde iade veya imha edilecektir. İhlal halinde 150.000 TL cezai şart uygulanacaktır. Uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_qa_01",
+              "question": "Sözleşme hangi tarihte akdedilmiştir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10.02.2026",
+                  "answer_start": 83
+                }
+              ]
+            },
+            {
+              "id": "nda_qa_02",
+              "question": "Gizlilik yükümlülüğü kaç yıl devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 177
+                }
+              ]
+            },
+            {
+              "id": "nda_qa_03",
+              "question": "Gizli belgeler kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 235
+                }
+              ]
+            },
+            {
+              "id": "nda_qa_04",
+              "question": "İhlal halinde cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "150.000 TL",
+                  "answer_start": 291
+                }
+              ]
+            },
+            {
+              "id": "nda_qa_05",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Çağlayan Mahkemeleri",
+                  "answer_start": 345
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

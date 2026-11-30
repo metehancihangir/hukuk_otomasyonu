@@ -1,0 +1,30 @@
+# Python sanal ortam ve derleme artıkları
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+.env.*
+
+# Büyük model ağırlıkları ve eğitim çıktıları
+checkpoints/
+outputs/
+logs/
+wandb/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# IDE ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

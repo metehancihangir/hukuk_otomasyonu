@@ -1,0 +1,16 @@
+GİZLİLİK SÖZLEŞMESİ (NDA) (ÖRNEK 02 - RİSKLİ VE EKSİK)
+
+MADDE 1 - TARAFLAR
+İşbu sözleşme Alfa Yazılım A.Ş. ile Beta Danışmanlık Ltd. Şti. arasında 01.04.2026 tarihinde imzalanmıştır.
+
+MADDE 2 - GİZLİ BİLGİ VE MÜLKİYET
+Paylaşılan tüm teknik veriler gizli bilgi sayılır. Bilgi Veren, hiçbir gerekçe göstermeksizin tek taraflı olarak bilgi paylaşımını durdurabilir ve paylaşılan geliştirme sonuçları üzerindeki tüm fikri mülkiyet hakları devredilmiş sayılır.
+
+MADDE 3 - SÜRE VE SORUMLULUK
+Bilgi Alan, gizli bilgileri süresiz olarak korumakla yükümlüdür. Bilgi Alan, kusuru bulunmasa dahi doğabilecek tüm dolaylı zararlardan sınırsız tazmin sorumluluğu taşır.
+
+MADDE 4 - CEZAİ ŞART
+İhlal durumunda 250.000 TL cezai şart uygulanacaktır. Ancak 5 yıl süreyle geçerli olan gizlilik yükümlülüğü kapsamında cezai şart 100.000 TL olarak hesaplanır.
+
+MADDE 5 - YETKİ
+Uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir.

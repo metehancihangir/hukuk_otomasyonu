@@ -1,0 +1,77 @@
+version: "1.0.0"
+
+kira:
+  - id: kira_q01
+    question: "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?"
+    target_entity: "TARAF"
+  - id: kira_q02
+    question: "Aylık kira bedeli ne kadardır?"
+    target_entity: "TUTAR"
+  - id: kira_q03
+    question: "Kira bedeli hangi tarihe kadar ödenmelidir?"
+    target_entity: "TARIH"
+  - id: kira_q04
+    question: "Sözleşme başlangıç tarihi nedir?"
+    target_entity: "TARIH"
+  - id: kira_q05
+    question: "Kira sözleşmesinin süresi ne kadardır?"
+    target_entity: "SURE"
+  - id: kira_q06
+    question: "Depozito (güvence bedeli) tutarı nedir?"
+    target_entity: "TUTAR"
+  - id: kira_q07
+    question: "Kira artış oranı nasıl belirlenmiştir?"
+    target_entity: "TUTAR"
+  - id: kira_q08
+    question: "Fesih bildirim süresi kaç gündür?"
+    target_entity: "SURE"
+  - id: kira_q09
+    question: "Geç ödeme halinde uygulanacak gecikme faizi veya cezai şart nedir?"
+    target_entity: "CEZAI_SART"
+  - id: kira_q10
+    question: "Kiralanan taşınmazın kullanım amacı nedir?"
+    target_entity: "YUKUMLULUK"
+  - id: kira_q11
+    question: "Alt kiralama veya devir yasağı var mıdır?"
+    target_entity: "YUKUMLULUK"
+  - id: kira_q12
+    question: "Uyuşmazlıklarda yetkili mahkeme neresidir?"
+    target_entity: "YETKILI_MAHKEME"
+
+nda:
+  - id: nda_q01
+    question: "Gizlilik sözleşmesinin tarafları kimlerdir?"
+    target_entity: "TARAF"
+  - id: nda_q02
+    question: "Sözleşme hangi tarihte yürürlüğe girmektedir?"
+    target_entity: "TARIH"
+  - id: nda_q03
+    question: "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl devam eder?"
+    target_entity: "SURE"
+  - id: nda_q04
+    question: "Gizli bilgi tanımı neleri kapsamaktadır?"
+    target_entity: "YUKUMLULUK"
+  - id: nda_q05
+    question: "Hangi bilgiler gizlilik yükümlülüğünün istisnasıdır?"
+    target_entity: "YUKUMLULUK"
+  - id: nda_q06
+    question: "Sözleşme sona erdiğinde gizli belgeler kaç gün içinde iade veya imha edilmelidir?"
+    target_entity: "SURE"
+  - id: nda_q07
+    question: "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?"
+    target_entity: "CEZAI_SART"
+  - id: nda_q08
+    question: "Fesih bildirim süresi ne kadardır?"
+    target_entity: "SURE"
+  - id: nda_q09
+    question: "Bilgi alan tarafın üçüncü kişilere paylaşım koşulları nelerdir?"
+    target_entity: "YUKUMLULUK"
+  - id: nda_q10
+    question: "Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?"
+    target_entity: "RISKLI_IFADE"
+  - id: nda_q11
+    question: "Sözleşmede uygulanacak hukuk hangisidir?"
+    target_entity: "YETKILI_MAHKEME"
+  - id: nda_q12
+    question: "Uyuşmazlıklarda yetkili mahkeme veya tahkim mercii neresidir?"
+    target_entity: "YETKILI_MAHKEME"
