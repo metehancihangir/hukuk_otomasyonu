@@ -74,8 +74,12 @@ def _build_training_arguments(
     has_eval: bool,
     fp16: bool,
     seed: int,
+    max_steps: int = -1,
 ) -> TrainingArguments:
-    """transformers v4 ve v5 ile uyumlu TrainingArguments oluşturur."""
+    """transformers v4 ve v5 ile uyumlu TrainingArguments oluşturur.
+
+    max_steps > 0 ise num_train_epochs'u geçersiz kılar (dry-run için).
+    """
     params = inspect.signature(TrainingArguments.__init__).parameters
     kwargs: Dict[str, Any] = {
         "output_dir": str(output_dir),
@@ -83,18 +87,19 @@ def _build_training_arguments(
         "per_device_train_batch_size": batch_size,
         "per_device_eval_batch_size": batch_size,
         "num_train_epochs": epochs,
+        "max_steps": max_steps,
         "weight_decay": 0.01,
         "logging_steps": 5,
-        "save_strategy": "epoch" if has_eval else "no",
-        "load_best_model_at_end": has_eval,
-        "metric_for_best_model": "f1" if has_eval else None,
-        "greater_is_better": True if has_eval else None,
+        "save_strategy": "no" if max_steps > 0 else ("epoch" if has_eval else "no"),
+        "load_best_model_at_end": False if max_steps > 0 else has_eval,
+        "metric_for_best_model": None if max_steps > 0 else ("f1" if has_eval else None),
+        "greater_is_better": None if max_steps > 0 else (True if has_eval else None),
         "fp16": fp16,
         "seed": seed,
         "report_to": [],
     }
     eval_key = "eval_strategy" if "eval_strategy" in params else "evaluation_strategy"
-    kwargs[eval_key] = "epoch" if has_eval else "no"
+    kwargs[eval_key] = "no" if max_steps > 0 else ("epoch" if has_eval else "no")
     # None değerleri temizle
     filtered = {k: v for k, v in kwargs.items() if k in params and v is not None}
     return TrainingArguments(**filtered)
@@ -111,8 +116,13 @@ def train_ner_model(
     learning_rate: float = 5e-5,
     max_length: int = 512,
     seed: int = 42,
+    max_steps: int = -1,
 ) -> Dict[str, Any]:
-    """Türkçe hukuk NER modelini eğitir, test setini değerlendirir ve kaydeder."""
+    """Türkçe hukuk NER modelini eğitir, test setini değerlendirir ve kaydeder.
+
+    Args:
+        max_steps: >0 ise bu kadar adımda durur (CPU dry-run için). -1 = tam eğitim.
+    """
     set_seed(seed)
     labels, label2id, id2label = load_label_mappings(schema_path)
     records = _load_records(data_path)
@@ -157,6 +167,7 @@ def train_ner_model(
         has_eval=bool(val_items),
         fp16=use_fp16,
         seed=seed,
+        max_steps=max_steps,
     )
 
     trainer_params = inspect.signature(Trainer.__init__).parameters
@@ -215,6 +226,12 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--lr", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=-1,
+        help="Adım sınırı (CPU dry-run). -1 = tam eğitim.",
+    )
     args = parser.parse_args()
 
     summary = train_ner_model(
@@ -226,6 +243,7 @@ def main() -> None:
         batch_size=args.batch_size,
         learning_rate=args.lr,
         seed=args.seed,
+        max_steps=args.max_steps,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

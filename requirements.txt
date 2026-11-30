@@ -20,5 +20,8 @@ python-multipart>=0.0.9
 pydantic>=2.7.0
 pyyaml>=6.0.1
 
+# Görselleştirme
+matplotlib>=3.9.0
+
 # Test
 pytest>=8.2.0

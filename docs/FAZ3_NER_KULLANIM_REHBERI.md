@@ -9,8 +9,11 @@ Bu rehber, Faz 3 kapsamında kodlanan NER pipeline'ını **Google Colab** üzeri
   - `split_by_document`: Aynı sözleşmedeki cümlelerin hem eğitim hem test setine düşmesini (**data leakage**) önleyerek `%70 / %15 / %15` böler.
   - `align_labels_with_tokens`: BERT subword tokenization sonrası `-100` maskelemesi ve etiket hizalaması yapar.
   - `label_studio_to_bio`: Label Studio JSON export dosyasını doğrudan eğitim formatına çevirir.
-- [train_ner.py](../src/models/ner/train_ner.py): `dbmdz/bert-base-turkish-cased` modelini fine-tune eder ve `seqeval` metriklerini hesaplar.
+- [train_ner.py](../src/models/ner/train_ner.py): `dbmdz/bert-base-turkish-cased` modelini fine-tune eder ve `seqeval` metriklerini hesaplar (`--max-steps` ile CPU dry-run desteği içerir).
 - [evaluate_ner.py](../src/models/ner/evaluate_ner.py): Entity bazlı F1 skorlarını çıkarır, en zayıf varlık tipini ve en sık karıştırılan etiket çiftlerini listeler.
+- [plot_metrics.py](../src/models/ner/plot_metrics.py): `error_analysis.json` çıktısından `entity_f1_bar.png` ve `confusion_heatmap.png` grafiklerini üretir.
+- [augment_ner.py](../src/data_prep/augment_ner.py): Az örnekli varlık sınıfları için entity-swap yöntemiyle ek BIO kayıtları (`data/annotated/augmented_ner_bio.json`) üretir.
+- [dry_run_ner.py](../scripts/dry_run_ner.py): Tam Colab eğitimi öncesinde CPU üzerinde kısa adımlı (`--steps 10`) boru hattı doğrulaması yapar.
 - [ner_inference.py](../src/models/ner/ner_inference.py): Eğitilen modeli yükleyip Faz 2'deki `src/parser` çıktısı üzerinde madde madde varlık çıkarımı yapar.
 
 ---
