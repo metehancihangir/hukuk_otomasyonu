@@ -9,11 +9,10 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import Counter
-from typing import Dict, List, Mapping, Sequence
+from typing import Any, Dict, List, Mapping, Sequence
 
 from src.parser.text_cleaner import turkish_lower
 
-_PUNCT_RE = re.compile(r"[^\w\s]", re.UNICODE)
 _WHITESPACE_RE = re.compile(r"\s+")
 
 
@@ -23,8 +22,9 @@ def normalize_turkish_answer(text: str) -> str:
         return ""
     normalized = unicodedata.normalize("NFC", text)
     normalized = turkish_lower(normalized)
-    # Sayı içindeki binlik/ondalık ayırıcıları koru (örn. 25.000 -> 25000 yerine 25.000 tutarlı)
-    normalized = re.sub(r"(?<!\d)[.,](?!\d)", " ", normalized)
+    # Yalnızca iki rakam arasındaki binlik/ondalık ayırıcıları koru (25.000, 2,5);
+    # sayı sonundaki cümle noktalarını ("25.000.", "5.") temizle.
+    normalized = re.sub(r"(?<!\d)[.,]|[.,](?!\d)", " ", normalized)
     normalized = re.sub(r"[^\w\s.,%]", " ", normalized)
     normalized = _WHITESPACE_RE.sub(" ", normalized).strip()
     return normalized
@@ -113,4 +113,18 @@ def evaluate_qa_predictions(
         "em_percent": round(em * 100.0, 2),
         "f1_percent": round(f1 * 100.0, 2),
         "total": float(n),
+    }
+
+
+def evaluate_qa_breakdown(
+    predictions: Mapping[str, str],
+    references: Mapping[str, Sequence[str]],
+) -> Dict[str, Any]:
+    """Genel, cevaplanabilir (HasAns) ve cevaplanamaz (NoAns) kırılımında EM/F1 hesaplar."""
+    has_ans_refs = {qid: gts for qid, gts in references.items() if any(g.strip() for g in gts)}
+    no_ans_refs = {qid: [""] for qid, gts in references.items() if not any(g.strip() for g in gts)}
+    return {
+        "overall": evaluate_qa_predictions(predictions, references),
+        "has_answer": evaluate_qa_predictions(predictions, has_ans_refs),
+        "no_answer": evaluate_qa_predictions(predictions, no_ans_refs),
     }

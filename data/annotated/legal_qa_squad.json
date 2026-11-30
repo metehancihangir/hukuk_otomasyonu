@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "data": [
     {
       "id": "kira_doc_01",
@@ -73,6 +73,18 @@
                   "answer_start": 609
                 }
               ]
+            },
+            {
+              "id": "kira_doc_01_unans_1",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_01_unans_2",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -150,6 +162,18 @@
                   "answer_start": 573
                 }
               ]
+            },
+            {
+              "id": "kira_doc_02_unans_1",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_02_unans_2",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -227,6 +251,18 @@
                   "answer_start": 596
                 }
               ]
+            },
+            {
+              "id": "kira_doc_03_unans_1",
+              "question": "Geç ödeme halinde uygulanacak gecikme faizi oranı nedir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_03_unans_2",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -304,6 +340,18 @@
                   "answer_start": 483
                 }
               ]
+            },
+            {
+              "id": "kira_doc_04_unans_1",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_04_unans_2",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -381,6 +429,18 @@
                   "answer_start": 502
                 }
               ]
+            },
+            {
+              "id": "kira_doc_05_unans_1",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_05_unans_2",
+              "question": "Sözleşmede tahkim şartı veya uygulanacak yabancı hukuk belirtilmiş midir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -458,6 +518,18 @@
                   "answer_start": 449
                 }
               ]
+            },
+            {
+              "id": "kira_doc_06_unans_1",
+              "question": "Sözleşmede tahkim şartı veya uygulanacak yabancı hukuk belirtilmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_06_unans_2",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -535,6 +607,18 @@
                   "answer_start": 514
                 }
               ]
+            },
+            {
+              "id": "kira_doc_07_unans_1",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_07_unans_2",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -612,6 +696,18 @@
                   "answer_start": 427
                 }
               ]
+            },
+            {
+              "id": "kira_doc_08_unans_1",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_08_unans_2",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -689,6 +785,18 @@
                   "answer_start": 504
                 }
               ]
+            },
+            {
+              "id": "kira_doc_09_unans_1",
+              "question": "Geç ödeme halinde uygulanacak gecikme faizi oranı nedir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_09_unans_2",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -766,6 +874,18 @@
                   "answer_start": 455
                 }
               ]
+            },
+            {
+              "id": "kira_doc_10_unans_1",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_10_unans_2",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -843,6 +963,18 @@
                   "answer_start": 474
                 }
               ]
+            },
+            {
+              "id": "kira_doc_11_unans_1",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_11_unans_2",
+              "question": "Geç ödeme halinde uygulanacak gecikme faizi oranı nedir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -920,6 +1052,18 @@
                   "answer_start": 411
                 }
               ]
+            },
+            {
+              "id": "kira_doc_12_unans_1",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_12_unans_2",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -997,6 +1141,18 @@
                   "answer_start": 448
                 }
               ]
+            },
+            {
+              "id": "kira_doc_13_unans_1",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_13_unans_2",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1074,6 +1230,18 @@
                   "answer_start": 516
                 }
               ]
+            },
+            {
+              "id": "kira_doc_14_unans_1",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_14_unans_2",
+              "question": "Sözleşmede tahkim şartı veya uygulanacak yabancı hukuk belirtilmiş midir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1151,6 +1319,18 @@
                   "answer_start": 447
                 }
               ]
+            },
+            {
+              "id": "kira_doc_15_unans_1",
+              "question": "Sözleşmede tahkim şartı veya uygulanacak yabancı hukuk belirtilmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_15_unans_2",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1228,6 +1408,18 @@
                   "answer_start": 447
                 }
               ]
+            },
+            {
+              "id": "kira_doc_16_unans_1",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_16_unans_2",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1305,6 +1497,18 @@
                   "answer_start": 449
                 }
               ]
+            },
+            {
+              "id": "kira_doc_17_unans_1",
+              "question": "DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_17_unans_2",
+              "question": "Geç ödeme halinde uygulanacak gecikme faizi oranı nedir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1382,6 +1586,18 @@
                   "answer_start": 447
                 }
               ]
+            },
+            {
+              "id": "kira_doc_18_unans_1",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_doc_18_unans_2",
+              "question": "Depozito tahliyeden kaç gün içinde iade edilecektir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1459,6 +1675,18 @@
                   "answer_start": 501
                 }
               ]
+            },
+            {
+              "id": "nda_doc_01_unans_1",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_01_unans_2",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1536,6 +1764,18 @@
                   "answer_start": 521
                 }
               ]
+            },
+            {
+              "id": "nda_doc_02_unans_1",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_02_unans_2",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1613,6 +1853,18 @@
                   "answer_start": 553
                 }
               ]
+            },
+            {
+              "id": "nda_doc_03_unans_1",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_03_unans_2",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1690,6 +1942,18 @@
                   "answer_start": 543
                 }
               ]
+            },
+            {
+              "id": "nda_doc_04_unans_1",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_04_unans_2",
+              "question": "Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1767,6 +2031,18 @@
                   "answer_start": 502
                 }
               ]
+            },
+            {
+              "id": "nda_doc_05_unans_1",
+              "question": "Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_05_unans_2",
+              "question": "Uyuşmazlıklarda hangi tahkim merkezi yetkilidir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1844,6 +2120,18 @@
                   "answer_start": 522
                 }
               ]
+            },
+            {
+              "id": "nda_doc_06_unans_1",
+              "question": "Uyuşmazlıklarda hangi tahkim merkezi yetkilidir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_06_unans_2",
+              "question": "Gizli belgeler kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1921,6 +2209,18 @@
                   "answer_start": 483
                 }
               ]
+            },
+            {
+              "id": "nda_doc_07_unans_1",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_07_unans_2",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -1998,6 +2298,18 @@
                   "answer_start": 465
                 }
               ]
+            },
+            {
+              "id": "nda_doc_08_unans_1",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_08_unans_2",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2075,6 +2387,18 @@
                   "answer_start": 477
                 }
               ]
+            },
+            {
+              "id": "nda_doc_09_unans_1",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_09_unans_2",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2152,6 +2476,18 @@
                   "answer_start": 481
                 }
               ]
+            },
+            {
+              "id": "nda_doc_10_unans_1",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_10_unans_2",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2229,6 +2565,18 @@
                   "answer_start": 458
                 }
               ]
+            },
+            {
+              "id": "nda_doc_11_unans_1",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_11_unans_2",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2306,6 +2654,18 @@
                   "answer_start": 460
                 }
               ]
+            },
+            {
+              "id": "nda_doc_12_unans_1",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_12_unans_2",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2383,6 +2743,18 @@
                   "answer_start": 520
                 }
               ]
+            },
+            {
+              "id": "nda_doc_13_unans_1",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_13_unans_2",
+              "question": "Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2460,6 +2832,18 @@
                   "answer_start": 481
                 }
               ]
+            },
+            {
+              "id": "nda_doc_14_unans_1",
+              "question": "Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_14_unans_2",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2537,6 +2921,18 @@
                   "answer_start": 447
                 }
               ]
+            },
+            {
+              "id": "nda_doc_15_unans_1",
+              "question": "Uyuşmazlıklarda hangi tahkim merkezi yetkilidir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_15_unans_2",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2614,6 +3010,18 @@
                   "answer_start": 449
                 }
               ]
+            },
+            {
+              "id": "nda_doc_16_unans_1",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_16_unans_2",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2691,6 +3099,18 @@
                   "answer_start": 457
                 }
               ]
+            },
+            {
+              "id": "nda_doc_17_unans_1",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_17_unans_2",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }
@@ -2768,6 +3188,1350 @@
                   "answer_start": 474
                 }
               ]
+            },
+            {
+              "id": "nda_doc_18_unans_1",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_doc_18_unans_2",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_long_01",
+      "title": "Uzun Konut Kira Sözleşmesi - Üsküdar Çok Maddeli",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla [TARAF_KV_L01] ile diğer tarafta kiracı sıfatıyla [TARAF_KR_L01] arasında aşağıda belirtilen hüküm ve şartlar dahilinde karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\nMADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: İstanbul ili Üsküdar ilçesi Altunizade mahallesindeki 4+1 bahçe katı daire, münhasıran aile konutu olarak kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\nMADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli 38.000 TL olarak kararlaştırılmıştır. Kira ödemeleri her ayın en geç 5. günü mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\nMADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere karşılık olmak üzere imza sırasında 76.000 TL tutarında güvence bedelini vadeli mevduat hesabına yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\nMADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz biçimde tutanak karşılığında iade edilecektir.\nMADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme 01.02.2026 tarihinde yürürlüğe girmek üzere 2 yıl süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse bitim tarihinden en az 30 gün önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde aylık %3,5 gecikme faizi uygulanacaktır.\nMADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_long_01_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aile konutu",
+                  "answer_start": 665
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q2",
+              "question": "Aylık net kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "38.000 TL",
+                  "answer_start": 1126
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q3",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 5. günü",
+                  "answer_start": 1179
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "76.000 TL",
+                  "answer_start": 1893
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q5",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.02.2026",
+                  "answer_start": 2644
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q6",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 2688
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q7",
+              "question": "Sözleşmeyi yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 2800
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q8",
+              "question": "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %3,5 gecikme faizi",
+                  "answer_start": 2946
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q9",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 3355
+                }
+              ]
+            },
+            {
+              "id": "kira_long_01_q10",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_long_01_q11",
+              "question": "DASK ve konut sigortası primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_long_02",
+      "title": "Uzun İşyeri Kira Sözleşmesi - Levent Ticari Plazası",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla [SIRKET_KV_L02] ile diğer tarafta kiracı sıfatıyla [SIRKET_KR_L02] arasında aşağıda belirtilen hüküm ve şartlar dahilinde karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\nMADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: İstanbul ili Beşiktaş ilçesi Levent bölgesindeki 320 m2 ticari ofis katı, münhasıran hukuk ve danışmanlık bürosu olarak kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\nMADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli 185.000 TL olarak kararlaştırılmıştır. Kira ödemeleri her ayın ilk 3 iş günü içinde mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\nMADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere karşılık olmak üzere imza sırasında 555.000 TL tutarında güvence bedelini vadeli mevduat hesabına yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\nMADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz biçimde tutanak karşılığında iade edilecektir.\nMADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme 15.03.2026 tarihinde yürürlüğe girmek üzere 5 yıl süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse bitim tarihinden en az 90 gün önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde aylık %4 gecikme faizi uygulanacaktır.\nMADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve İstanbul Çağlayan Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_long_02_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "hukuk ve danışmanlık bürosu",
+                  "answer_start": 665
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q2",
+              "question": "Aylık net kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "185.000 TL",
+                  "answer_start": 1142
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q3",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın ilk 3 iş günü içinde",
+                  "answer_start": 1196
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "555.000 TL",
+                  "answer_start": 1916
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q5",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15.03.2026",
+                  "answer_start": 2668
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q6",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 2712
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q7",
+              "question": "Sözleşmeyi yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "90 gün",
+                  "answer_start": 2824
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q8",
+              "question": "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %4 gecikme faizi",
+                  "answer_start": 2970
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q9",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Çağlayan Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 3377
+                }
+              ]
+            },
+            {
+              "id": "kira_long_02_q10",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_long_02_q11",
+              "question": "DASK ve konut sigortası primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_long_03",
+      "title": "Uzun Konut Kira Sözleşmesi - Çayyolu Site İçi",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla [TARAF_KV_L03] ile diğer tarafta kiracı sıfatıyla [TARAF_KR_L03] arasında aşağıda belirtilen hüküm ve şartlar dahilinde karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\nMADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: Ankara ili Çankaya ilçesi Çayyolu bölgesindeki 3+1 güvenlikli site dairesi, münhasıran mesken olarak kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\nMADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli 29.500 TL olarak kararlaştırılmıştır. Kira ödemeleri her ayın en geç 10. günü mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\nMADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere karşılık olmak üzere imza sırasında 59.000 TL tutarında güvence bedelini vadeli mevduat hesabına yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\nMADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz biçimde tutanak karşılığında iade edilecektir.\nMADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme 01.05.2026 tarihinde yürürlüğe girmek üzere 1 yıl süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse bitim tarihinden en az 45 gün önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde günlük binde iki gecikme cezası uygulanacaktır.\nMADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve Ankara Mahkemeleri ve İcra Müdürlükleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_long_03_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "mesken",
+                  "answer_start": 665
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q2",
+              "question": "Aylık net kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "29.500 TL",
+                  "answer_start": 1121
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q3",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 10. günü",
+                  "answer_start": 1174
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "59.000 TL",
+                  "answer_start": 1889
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q5",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.05.2026",
+                  "answer_start": 2640
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q6",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "1 yıl",
+                  "answer_start": 2684
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q7",
+              "question": "Sözleşmeyi yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "45 gün",
+                  "answer_start": 2796
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q8",
+              "question": "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "günlük binde iki gecikme cezası",
+                  "answer_start": 2942
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q9",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ankara Mahkemeleri ve İcra Müdürlükleri",
+                  "answer_start": 3358
+                }
+              ]
+            },
+            {
+              "id": "kira_long_03_q10",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_long_03_q11",
+              "question": "DASK ve konut sigortası primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_long_04",
+      "title": "Uzun Lojistik Depo Kira Sözleşmesi - Tuzla OSB",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla [SIRKET_KV_L04] ile diğer tarafta kiracı sıfatıyla [SIRKET_KR_L04] arasında aşağıda belirtilen hüküm ve şartlar dahilinde karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\nMADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: İstanbul ili Tuzla Organize Sanayi Bölgesindeki 2.400 m2 yüksek tavanlı depo, münhasıran soğuk zincir depolama ve dağıtım merkezi olarak kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\nMADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli 310.000 TL olarak kararlaştırılmıştır. Kira ödemeleri her ayın 1. iş günü mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\nMADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere karşılık olmak üzere imza sırasında 620.000 TL tutarında güvence bedelini vadeli mevduat hesabına yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\nMADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz biçimde tutanak karşılığında iade edilecektir.\nMADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme 01.07.2026 tarihinde yürürlüğe girmek üzere 4 yıl süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse bitim tarihinden en az 60 gün önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde aylık %5 gecikme faizi uygulanacaktır.\nMADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve İstanbul Anadolu Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_long_04_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "soğuk zincir depolama ve dağıtım merkezi",
+                  "answer_start": 669
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q2",
+              "question": "Aylık net kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "310.000 TL",
+                  "answer_start": 1159
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q3",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın 1. iş günü",
+                  "answer_start": 1213
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "620.000 TL",
+                  "answer_start": 1923
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q5",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.07.2026",
+                  "answer_start": 2675
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q6",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "4 yıl",
+                  "answer_start": 2719
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q7",
+              "question": "Sözleşmeyi yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "60 gün",
+                  "answer_start": 2831
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q8",
+              "question": "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %5 gecikme faizi",
+                  "answer_start": 2977
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q9",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri",
+                  "answer_start": 3384
+                }
+              ]
+            },
+            {
+              "id": "kira_long_04_q10",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_long_04_q11",
+              "question": "DASK ve konut sigortası primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_long_05",
+      "title": "Uzun Mağaza Kira Sözleşmesi - Bornova AVM",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla [SIRKET_KV_L05] ile diğer tarafta kiracı sıfatıyla [SIRKET_KR_L05] arasında aşağıda belirtilen hüküm ve şartlar dahilinde karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\nMADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: İzmir ili Bornova ilçesindeki alışveriş merkezinin zemin katındaki 210 m2 mağaza, münhasıran hazır giyim perakende mağazası olarak kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\nMADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli 140.000 TL olarak kararlaştırılmıştır. Kira ödemeleri her ayın en geç 7. günü mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\nMADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere karşılık olmak üzere imza sırasında 280.000 TL tutarında güvence bedelini vadeli mevduat hesabına yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\nMADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz biçimde tutanak karşılığında iade edilecektir.\nMADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme 01.09.2026 tarihinde yürürlüğe girmek üzere 3 yıl süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse bitim tarihinden en az 60 gün önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde aylık %2,5 gecikme faizi uygulanacaktır.\nMADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve İzmir Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_long_05_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "hazır giyim perakende mağazası",
+                  "answer_start": 673
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q2",
+              "question": "Aylık net kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "140.000 TL",
+                  "answer_start": 1153
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q3",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 7. günü",
+                  "answer_start": 1207
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "280.000 TL",
+                  "answer_start": 1921
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q5",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.09.2026",
+                  "answer_start": 2673
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q6",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 2717
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q7",
+              "question": "Sözleşmeyi yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "60 gün",
+                  "answer_start": 2829
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q8",
+              "question": "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %2,5 gecikme faizi",
+                  "answer_start": 2975
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q9",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İzmir Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 3384
+                }
+              ]
+            },
+            {
+              "id": "kira_long_05_q10",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_long_05_q11",
+              "question": "DASK ve konut sigortası primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_long_06",
+      "title": "Uzun Ofis Kira Sözleşmesi - Osmangazi İş Merkezi",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla [TARAF_KV_L06] ile diğer tarafta kiracı sıfatıyla [SIRKET_KR_L06] arasında aşağıda belirtilen hüküm ve şartlar dahilinde karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\nMADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: Bursa ili Osmangazi ilçesindeki modern iş merkezinin 5. katındaki 160 m2 ofis, münhasıran mimarlık ve mühendislik stüdyosu olarak kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\nMADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli 54.000 TL olarak kararlaştırılmıştır. Kira ödemeleri her ayın en geç 4. günü mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\nMADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere karşılık olmak üzere imza sırasında 108.000 TL tutarında güvence bedelini vadeli mevduat hesabına yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\nMADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz biçimde tutanak karşılığında iade edilecektir.\nMADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme 15.10.2026 tarihinde yürürlüğe girmek üzere 2 yıl süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse bitim tarihinden en az 30 gün önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde aylık %3 gecikme faizi uygulanacaktır.\nMADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve Bursa Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_long_06_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "mimarlık ve mühendislik stüdyosu",
+                  "answer_start": 669
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q2",
+              "question": "Aylık net kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "54.000 TL",
+                  "answer_start": 1151
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q3",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 4. günü",
+                  "answer_start": 1204
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "108.000 TL",
+                  "answer_start": 1918
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q5",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15.10.2026",
+                  "answer_start": 2670
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q6",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 2714
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q7",
+              "question": "Sözleşmeyi yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 2826
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q8",
+              "question": "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %3 gecikme faizi",
+                  "answer_start": 2972
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q9",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Bursa Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 3379
+                }
+              ]
+            },
+            {
+              "id": "kira_long_06_q10",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "kira_long_06_q11",
+              "question": "DASK ve konut sigortası primini hangi taraf ödeyecektir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_long_01",
+      "title": "Uzun Karşılıklı Gizlilik Sözleşmesi - Bulut Bilişim Projesi",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), [SIRKET_A_L01] (Bilgi Veren) ile [SIRKET_B_L01] (Bilgi Alan) arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas bilgilerin korunması amacıyla 12.01.2026 tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\nMADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan mimari şemalar, kaynak kod depoları, müşteri veri tabanları ve fiyatlandırma modelleri ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\nMADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\nMADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\nMADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren 5 yıl boyunca yürürlükte kalır. Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital kopyalar en geç 10 iş günü içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha edilerek imha tutanağı paylaşılacaktır. Taraflar 30 gün önceden yazılı bildirimle sözleşmeyi feshedebilirler.\nMADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere 400.000 TL tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek tüm uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_long_01_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "12.01.2026",
+                  "answer_start": 246
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "mimari şemalar, kaynak kod depoları, müşteri veri tabanları ve fiyatlandırma modelleri",
+                  "answer_start": 605
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q3",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 1990
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q4",
+              "question": "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 iş günü",
+                  "answer_start": 2137
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q5",
+              "question": "Sözleşmenin fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 2268
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "400.000 TL",
+                  "answer_start": 2523
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q7",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Çağlayan Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 2645
+                }
+              ]
+            },
+            {
+              "id": "nda_long_01_q8",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_long_01_q9",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_long_02",
+      "title": "Uzun Tedarikçi Gizlilik Sözleşmesi - Savunma Elektroniği",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), [SIRKET_A_L02] (Bilgi Veren) ile [TEDARIKCI_B_L02] (Bilgi Alan) arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas bilgilerin korunması amacıyla 04.03.2026 tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\nMADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan devre tasarım dosyaları, test kalibrasyon raporları, bileşen listeleri ve üretim reçeteleri ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\nMADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\nMADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\nMADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren 7 yıl boyunca yürürlükte kalır. Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital kopyalar en geç 7 gün içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha edilerek imha tutanağı paylaşılacaktır. Taraflar 15 gün önceden yazılı bildirimle sözleşmeyi feshedebilirler.\nMADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere 1.000.000 TL tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek tüm uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_long_02_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "04.03.2026",
+                  "answer_start": 249
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "devre tasarım dosyaları, test kalibrasyon raporları, bileşen listeleri ve üretim reçeteleri",
+                  "answer_start": 608
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q3",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 yıl",
+                  "answer_start": 1998
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q4",
+              "question": "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 gün",
+                  "answer_start": 2145
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q5",
+              "question": "Sözleşmenin fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 2271
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "1.000.000 TL",
+                  "answer_start": 2526
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q7",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ankara Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 2650
+                }
+              ]
+            },
+            {
+              "id": "nda_long_02_q8",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_long_02_q9",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_long_03",
+      "title": "Uzun Yatırım İnceleme Gizlilik Sözleşmesi - Girişim Sermayesi",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), [GIRISIM_A_L03] (Bilgi Veren) ile [FON_B_L03] (Bilgi Alan) arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas bilgilerin korunması amacıyla 20.04.2026 tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\nMADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan finansal projeksiyon tabloları, ortaklık yapısı detayları, birim ekonomi verileri ve büyüme stratejileri ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\nMADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\nMADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\nMADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren 4 yıl boyunca yürürlükte kalır. Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital kopyalar en geç 14 gün içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha edilerek imha tutanağı paylaşılacaktır. Taraflar 30 gün önceden yazılı bildirimle sözleşmeyi feshedebilirler.\nMADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere 250.000 TL tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek tüm uyuşmazlıklarda İstanbul Anadolu Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_long_03_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "20.04.2026",
+                  "answer_start": 244
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "finansal projeksiyon tabloları, ortaklık yapısı detayları, birim ekonomi verileri ve büyüme stratejileri",
+                  "answer_start": 603
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q3",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "4 yıl",
+                  "answer_start": 2006
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q4",
+              "question": "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "14 gün",
+                  "answer_start": 2153
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q5",
+              "question": "Sözleşmenin fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 2280
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "250.000 TL",
+                  "answer_start": 2535
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q7",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri",
+                  "answer_start": 2657
+                }
+              ]
+            },
+            {
+              "id": "nda_long_03_q8",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_long_03_q9",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_long_04",
+      "title": "Uzun Sağlık Veri İşleme Gizlilik Sözleşmesi - Klinik Yapay Zeka",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), [HASTANE_A_L04] (Bilgi Veren) ile [YZ_SIRKET_B_L04] (Bilgi Alan) arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas bilgilerin korunması amacıyla 08.06.2026 tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\nMADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan anonimleştirilmiş radyoloji görüntüleri, klinik etiketleme kılavuzları ve model performans raporları ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\nMADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\nMADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\nMADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren 6 yıl boyunca yürürlükte kalır. Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital kopyalar en geç 5 iş günü içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha edilerek imha tutanağı paylaşılacaktır. Taraflar 20 gün önceden yazılı bildirimle sözleşmeyi feshedebilirler.\nMADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere 600.000 TL tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek tüm uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_long_04_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "08.06.2026",
+                  "answer_start": 250
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "anonimleştirilmiş radyoloji görüntüleri, klinik etiketleme kılavuzları ve model performans raporları",
+                  "answer_start": 609
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q3",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6 yıl",
+                  "answer_start": 2008
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q4",
+              "question": "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 iş günü",
+                  "answer_start": 2155
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q5",
+              "question": "Sözleşmenin fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "20 gün",
+                  "answer_start": 2285
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "600.000 TL",
+                  "answer_start": 2540
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q7",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İzmir Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 2662
+                }
+              ]
+            },
+            {
+              "id": "nda_long_04_q8",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_long_04_q9",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_long_05",
+      "title": "Uzun Ar-Ge İşbirliği Gizlilik Sözleşmesi - Enerji Depolama",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), [ENERJI_A_L05] (Bilgi Veren) ile [ARGE_B_L05] (Bilgi Alan) arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas bilgilerin korunması amacıyla 15.08.2026 tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\nMADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan batarya hücre kimyası formülleri, laboratuvar dayanım testleri ve prototip tasarım çizimleri ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\nMADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\nMADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\nMADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren 8 yıl boyunca yürürlükte kalır. Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital kopyalar en geç 15 gün içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha edilerek imha tutanağı paylaşılacaktır. Taraflar 45 gün önceden yazılı bildirimle sözleşmeyi feshedebilirler.\nMADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere 750.000 TL tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek tüm uyuşmazlıklarda Kocaeli Mahkemeleri ve İcra Müdürlükleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_long_05_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15.08.2026",
+                  "answer_start": 244
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "batarya hücre kimyası formülleri, laboratuvar dayanım testleri ve prototip tasarım çizimleri",
+                  "answer_start": 603
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q3",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "8 yıl",
+                  "answer_start": 1994
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q4",
+              "question": "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 2141
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q5",
+              "question": "Sözleşmenin fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "45 gün",
+                  "answer_start": 2268
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "750.000 TL",
+                  "answer_start": 2523
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q7",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kocaeli Mahkemeleri ve İcra Müdürlükleri",
+                  "answer_start": 2645
+                }
+              ]
+            },
+            {
+              "id": "nda_long_05_q8",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_long_05_q9",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_long_06",
+      "title": "Uzun Kurumsal Yazılım Entegrasyon Gizlilik Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), [BANKA_A_L06] (Bilgi Veren) ile [YAZILIM_B_L06] (Bilgi Alan) arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas bilgilerin korunması amacıyla 01.11.2026 tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\nMADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan API güvenlik protokolleri, sızma testi bulguları, şifreleme anahtarı politikaları ve sistem logları ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\nMADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\nMADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\nMADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren 5 yıl boyunca yürürlükte kalır. Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital kopyalar en geç 10 gün içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha edilerek imha tutanağı paylaşılacaktır. Taraflar 30 gün önceden yazılı bildirimle sözleşmeyi feshedebilirler.\nMADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere 850.000 TL tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek tüm uyuşmazlıklarda İstanbul Merkez Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_long_06_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.11.2026",
+                  "answer_start": 246
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "API güvenlik protokolleri, sızma testi bulguları, şifreleme anahtarı politikaları ve sistem logları",
+                  "answer_start": 605
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q3",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 2003
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q4",
+              "question": "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 gün",
+                  "answer_start": 2150
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q5",
+              "question": "Sözleşmenin fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 2277
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "850.000 TL",
+                  "answer_start": 2532
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q7",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Merkez Mahkemeleri",
+                  "answer_start": 2654
+                }
+              ]
+            },
+            {
+              "id": "nda_long_06_q8",
+              "question": "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "nda_long_06_q9",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
             }
           ]
         }

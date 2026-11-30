@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Dict, List
 
@@ -67,8 +68,15 @@ def load_standard_questions(
     return bank
 
 
+def _signal_matches(signal: str, text_low: str) -> bool:
+    """Kısa/kısaltma sinyallerde (`nda`) Türkçe eklerle (`arasında`) yanlış eşleşmeyi önler."""
+    if " " not in signal and len(signal) <= 4:
+        return re.search(rf"\b{re.escape(signal)}\b", text_low) is not None
+    return signal in text_low
+
+
 def detect_contract_type(contract: ContractInput) -> str:
-    """Sözleşme içeriğinden sözleşme türünü (`kira` veya `nda`) otomatik tespit eder."""
+    """Sözleşme içeriğinden sözleşme türünü (`kira`, `nda` veya `unknown`) tespit eder."""
     if isinstance(contract, ParsedContract):
         text = f"{contract.title}\n{contract.document.cleaned_text}"
     elif isinstance(contract, str):
@@ -77,9 +85,11 @@ def detect_contract_type(contract: ContractInput) -> str:
         text = "\n".join(f"{c.baslik} {c.metin}" for c in contract)
 
     low = turkish_lower(text)
-    kira_hits = sum(1 for kw in _KIRA_SIGNALS if kw in low)
-    nda_hits = sum(1 for kw in _NDA_SIGNALS if kw in low)
+    kira_hits = sum(1 for kw in _KIRA_SIGNALS if _signal_matches(kw, low))
+    nda_hits = sum(1 for kw in _NDA_SIGNALS if _signal_matches(kw, low))
 
+    if kira_hits == 0 and nda_hits == 0:
+        return "unknown"
     if nda_hits > kira_hits:
         return "nda"
     return "kira"
@@ -126,6 +136,8 @@ def run_standard_audit(
                 madde_baslik=ans.madde_baslik,
                 char_start=ans.char_start,
                 char_end=ans.char_end,
+                doc_char_start=ans.doc_char_start,
+                doc_char_end=ans.doc_char_end,
                 context_snippet=ans.context_snippet,
                 is_found=ans.is_found,
             )

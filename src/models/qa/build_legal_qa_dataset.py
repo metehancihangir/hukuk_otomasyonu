@@ -1,7 +1,8 @@
-"""Faz 4: Genişletilmiş Türkçe Hukuk QA (SQuAD) veri seti üreticisi.
+"""Faz 4: Genişletilmiş Türkçe Hukuk QA (SQuAD v2.0) veri seti üreticisi.
 
-36 anonimleştirilmiş, dilsel olarak çeşitlendirilmiş Kira ve Gizlilik (NDA)
-sözleşmesinden 216 adet karakter indeksli SQuAD soru-cevap kaydı üretir ve
+48 anonimleştirilmiş, dilsel olarak çeşitlendirilmiş Kira ve Gizlilik (NDA)
+sözleşmesinden (12 adedi >512 token'lık çok maddeli uzun sözleşme) cevaplanabilir
+ve cevaplanamaz (`is_impossible: true`) SQuAD v2.0 soru-cevap kayıtları üretir;
 Faz 1 `validate_qa_dataset` doğrulayıcısından geçirerek
 `data/annotated/legal_qa_squad.json` dosyasına yazar.
 """
@@ -10,15 +11,17 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from src.data_prep.validate_dataset import validate_qa_dataset
+from src.parser.text_cleaner import turkish_lower
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 OUTPUT_PATH = ROOT_DIR / "data" / "annotated" / "legal_qa_squad.json"
 
-# Her kayıt: (doc_id, title, context, [(qa_id, question, answer_text), ...])
-ContractQASpec = Tuple[str, str, str, List[Tuple[str, str, str]]]
+# Her kayıt: (doc_id, title, context, [(qa_id, question, answer_text | None), ...])
+# answer_text is None => is_impossible=True (cevaplanamaz soru)
+ContractQASpec = Tuple[str, str, str, List[Tuple[str, str, Optional[str]]]]
 
 
 LEGAL_QA_SPECS: List[ContractQASpec] = [
@@ -740,12 +743,379 @@ LEGAL_QA_SPECS: List[ContractQASpec] = [
 ]
 
 
+# ----------------------------------------------------------------------
+# UZUN ÇOK MADDELİ SÖZLEŞMELER (>512 BERTurk token — sliding window testi)
+# ----------------------------------------------------------------------
+def _build_long_kira_specs() -> List[ContractQASpec]:
+    """6 adet >550 token'lık çok maddeli Kira sözleşmesi üretir."""
+    variants = [
+        (
+            "kira_long_01",
+            "Uzun Konut Kira Sözleşmesi - Üsküdar Çok Maddeli",
+            "[TARAF_KV_L01]",
+            "[TARAF_KR_L01]",
+            "İstanbul ili Üsküdar ilçesi Altunizade mahallesindeki 4+1 bahçe katı daire",
+            "aile konutu",
+            "38.000 TL",
+            "her ayın en geç 5. günü",
+            "76.000 TL",
+            "01.02.2026",
+            "2 yıl",
+            "30 gün",
+            "aylık %3,5 gecikme faizi",
+            "İstanbul Anadolu Mahkemeleri ve İcra Daireleri",
+        ),
+        (
+            "kira_long_02",
+            "Uzun İşyeri Kira Sözleşmesi - Levent Ticari Plazası",
+            "[SIRKET_KV_L02]",
+            "[SIRKET_KR_L02]",
+            "İstanbul ili Beşiktaş ilçesi Levent bölgesindeki 320 m2 ticari ofis katı",
+            "hukuk ve danışmanlık bürosu",
+            "185.000 TL",
+            "her ayın ilk 3 iş günü içinde",
+            "555.000 TL",
+            "15.03.2026",
+            "5 yıl",
+            "90 gün",
+            "aylık %4 gecikme faizi",
+            "İstanbul Çağlayan Mahkemeleri ve İcra Daireleri",
+        ),
+        (
+            "kira_long_03",
+            "Uzun Konut Kira Sözleşmesi - Çayyolu Site İçi",
+            "[TARAF_KV_L03]",
+            "[TARAF_KR_L03]",
+            "Ankara ili Çankaya ilçesi Çayyolu bölgesindeki 3+1 güvenlikli site dairesi",
+            "mesken",
+            "29.500 TL",
+            "her ayın en geç 10. günü",
+            "59.000 TL",
+            "01.05.2026",
+            "1 yıl",
+            "45 gün",
+            "günlük binde iki gecikme cezası",
+            "Ankara Mahkemeleri ve İcra Müdürlükleri",
+        ),
+        (
+            "kira_long_04",
+            "Uzun Lojistik Depo Kira Sözleşmesi - Tuzla OSB",
+            "[SIRKET_KV_L04]",
+            "[SIRKET_KR_L04]",
+            "İstanbul ili Tuzla Organize Sanayi Bölgesindeki 2.400 m2 yüksek tavanlı depo",
+            "soğuk zincir depolama ve dağıtım merkezi",
+            "310.000 TL",
+            "her ayın 1. iş günü",
+            "620.000 TL",
+            "01.07.2026",
+            "4 yıl",
+            "60 gün",
+            "aylık %5 gecikme faizi",
+            "İstanbul Anadolu Mahkemeleri",
+        ),
+        (
+            "kira_long_05",
+            "Uzun Mağaza Kira Sözleşmesi - Bornova AVM",
+            "[SIRKET_KV_L05]",
+            "[SIRKET_KR_L05]",
+            "İzmir ili Bornova ilçesindeki alışveriş merkezinin zemin katındaki 210 m2 mağaza",
+            "hazır giyim perakende mağazası",
+            "140.000 TL",
+            "her ayın en geç 7. günü",
+            "280.000 TL",
+            "01.09.2026",
+            "3 yıl",
+            "60 gün",
+            "aylık %2,5 gecikme faizi",
+            "İzmir Mahkemeleri ve İcra Daireleri",
+        ),
+        (
+            "kira_long_06",
+            "Uzun Ofis Kira Sözleşmesi - Osmangazi İş Merkezi",
+            "[TARAF_KV_L06]",
+            "[SIRKET_KR_L06]",
+            "Bursa ili Osmangazi ilçesindeki modern iş merkezinin 5. katındaki 160 m2 ofis",
+            "mimarlık ve mühendislik stüdyosu",
+            "54.000 TL",
+            "her ayın en geç 4. günü",
+            "108.000 TL",
+            "15.10.2026",
+            "2 yıl",
+            "30 gün",
+            "aylık %3 gecikme faizi",
+            "Bursa Mahkemeleri ve İcra Daireleri",
+        ),
+    ]
+
+    specs: List[ContractQASpec] = []
+    for (
+        doc_id, title, kv, kr, desc, purpose, rent, pay_day,
+        deposit, start_date, duration, notice, penalty, court
+    ) in variants:
+        context = (
+            f"MADDE 1 - TARAFLAR VE TANIMLAR: İşbu kira sözleşmesi, bir tarafta malik ve kiraya veren sıfatıyla "
+            f"{kv} ile diğer tarafta kiracı sıfatıyla {kr} arasında aşağıda belirtilen hüküm ve şartlar dahilinde "
+            f"karşılıklı rıza ile düzenlenmiş ve imzalanmıştır. Taraflar sözleşmede belirtilen tebligat adreslerinin "
+            f"yasal ikametgahları olduğunu ve adres değişikliklerini en geç yedi iş günü içinde noter kanalıyla "
+            f"bildirmedikleri takdirde mevcut adreslere yapılan tebligatların geçerli sayılacağını beyan ederler.\n"
+            f"MADDE 2 - KİRALANAN TAŞINMAZIN NİTELİĞİ VE KULLANIM AMACI: {desc}, münhasıran {purpose} olarak "
+            f"kullanılmak üzere teslim edilmiştir. Kiracı taşınmazı sözleşmede yazılı kullanım amacı dışında başka "
+            f"bir ticari veya sınai faaliyet için kullanamaz, taşınmazın taşıyıcı sistemine zarar verecek herhangi "
+            f"bir esaslı tadilat veya mimari değişiklik yapamaz. Boya, badana ve rutin bakım haricindeki tüm yapısal "
+            f"düzenlemeler için malikin önceden yazılı muvafakati alınması zorunludur.\n"
+            f"MADDE 3 - KİRA BEDELİ VE ÖDEME KOŞULLARI: Aylık net kira bedeli {rent} olarak kararlaştırılmıştır. "
+            f"Kira ödemeleri {pay_day} mesai bitimine kadar Kiraya Veren'in bildirdiği banka hesabına eksiksiz "
+            f"havale veya EFT yoluyla yapılacaktır. Elektrik, su, doğalgaz, apartman veya site yönetim aidatı, "
+            f"çevre temizlik vergisi ve abonelik açma kapama masrafları kullanım dönemi boyunca tamamen Kiracı "
+            f"tarafından karşılanacaktır. Ödeme makbuzları talep halinde elektronik ortamda paylaşılacaktır.\n"
+            f"MADDE 4 - KİRA ARTIŞ ORANI VE GÜVENCE BEDELİ: Taraflar, yenilenecek kira dönemlerinde kira bedelinin "
+            f"TÜİK tarafından ilan edilen TÜFE on iki aylık ortalamalara göre değişim oranını aşmamak kaydıyla "
+            f"artırılacağını kabul ederler. Kiracı, sözleşmeden doğabilecek hasar ve ödenmemiş yan giderlere "
+            f"karşılık olmak üzere imza sırasında {deposit} tutarında güvence bedelini vadeli mevduat hesabına "
+            f"yatıracaktır. Taşınmazın sözleşme sonunda olağan yıpranma dışında hasarsız teslim edilmesi ve tüm "
+            f"abonelik borçlarının kapatılması üzerine güvence bedeli yasal mevzuat çerçevesinde iade edilir.\n"
+            f"MADDE 5 - DEMİRBAŞ, BAKIM VE DEVİR YASAĞI: Taşınmaz içindeki kombi, klima, ankastre cihazlar, "
+            f"aydınlatma armatürleri ve kapı kilitleri çalışır vaziyette teslim tutanağı ile devredilmiştir. "
+            f"Kiracı, kiralanan taşınmazı kısmen veya tamamen üçüncü kişilere alt kiraya veremez, kullanım hakkını "
+            f"devredemez ve ortak alamaz. Taşınmazın tahliyesi sırasında tüm anahtarlar ve giriş kartları eksiksiz "
+            f"biçimde tutanak karşılığında iade edilecektir.\n"
+            f"MADDE 6 - SÜRE, FESİH VE GECİKME HÜKÜMLERİ: İşbu sözleşme {start_date} tarihinde yürürlüğe girmek "
+            f"üzere {duration} süre ile geçerlidir. Taraflardan biri sözleşmeyi dönem sonunda yenilemek istemezse "
+            f"bitim tarihinden en az {notice} önce yazılı ihtar göndermek zorundadır. Kira bedelinin kararlaştırılan "
+            f"günde ödenmemesi ve yazılı ihtara rağmen temerrüdün sürmesi halinde {penalty} uygulanacaktır.\n"
+            f"MADDE 7 - MÜCBİR SEBEP VE UYUŞMAZLIKLARIN ÇÖZÜMÜ: Deprem, sel, yangın ve idari makamların genel "
+            f"kısıtlama kararları gibi tarafların kontrolü dışındaki mücbir sebeplerin otuz günü aşması halinde "
+            f"taraflar sözleşmenin uyarlanmasını iyi niyetle müzakere ederler. İşbu sözleşmenin yorumundan veya "
+            f"uygulanmasından doğabilecek her türlü uyuşmazlıkta Türk Hukuku uygulanır ve {court} yetkilidir."
+        )
+        specs.append(
+            (
+                doc_id,
+                title,
+                context,
+                [
+                    (f"{doc_id}_q1", "Kiralanan taşınmazın kullanım amacı nedir?", purpose),
+                    (f"{doc_id}_q2", "Aylık net kira bedeli ne kadardır?", rent),
+                    (f"{doc_id}_q3", "Kira bedeli hangi tarihe kadar ödenmelidir?", pay_day),
+                    (f"{doc_id}_q4", "Güvence bedeli tutarı ne kadardır?", deposit),
+                    (f"{doc_id}_q5", "Sözleşme hangi tarihte yürürlüğe girmektedir?", start_date),
+                    (f"{doc_id}_q6", "Kira sözleşmesinin süresi ne kadardır?", duration),
+                    (f"{doc_id}_q7", "Sözleşmeyi yenilememe bildirim süresi kaç gündür?", notice),
+                    (f"{doc_id}_q8", "Temerrüt halinde uygulanacak gecikme yaptırımı nedir?", penalty),
+                    (f"{doc_id}_q9", "Uyuşmazlıklarda yetkili mahkeme neresidir?", court),
+                    (f"{doc_id}_q10", "Sözleşmede müteselsil kefil belirlenmiş midir?", None),
+                    (f"{doc_id}_q11", "DASK ve konut sigortası primini hangi taraf ödeyecektir?", None),
+                ],
+            )
+        )
+    return specs
+
+
+def _build_long_nda_specs() -> List[ContractQASpec]:
+    """6 adet >550 token'lık çok maddeli Gizlilik (NDA) sözleşmesi üretir."""
+    variants = [
+        (
+            "nda_long_01",
+            "Uzun Karşılıklı Gizlilik Sözleşmesi - Bulut Bilişim Projesi",
+            "[SIRKET_A_L01]",
+            "[SIRKET_B_L01]",
+            "12.01.2026",
+            "mimari şemalar, kaynak kod depoları, müşteri veri tabanları ve fiyatlandırma modelleri",
+            "5 yıl",
+            "10 iş günü",
+            "30 gün",
+            "400.000 TL",
+            "İstanbul Çağlayan Mahkemeleri ve İcra Daireleri",
+        ),
+        (
+            "nda_long_02",
+            "Uzun Tedarikçi Gizlilik Sözleşmesi - Savunma Elektroniği",
+            "[SIRKET_A_L02]",
+            "[TEDARIKCI_B_L02]",
+            "04.03.2026",
+            "devre tasarım dosyaları, test kalibrasyon raporları, bileşen listeleri ve üretim reçeteleri",
+            "7 yıl",
+            "7 gün",
+            "15 gün",
+            "1.000.000 TL",
+            "Ankara Mahkemeleri ve İcra Daireleri",
+        ),
+        (
+            "nda_long_03",
+            "Uzun Yatırım İnceleme Gizlilik Sözleşmesi - Girişim Sermayesi",
+            "[GIRISIM_A_L03]",
+            "[FON_B_L03]",
+            "20.04.2026",
+            "finansal projeksiyon tabloları, ortaklık yapısı detayları, birim ekonomi verileri ve büyüme stratejileri",
+            "4 yıl",
+            "14 gün",
+            "30 gün",
+            "250.000 TL",
+            "İstanbul Anadolu Mahkemeleri",
+        ),
+        (
+            "nda_long_04",
+            "Uzun Sağlık Veri İşleme Gizlilik Sözleşmesi - Klinik Yapay Zeka",
+            "[HASTANE_A_L04]",
+            "[YZ_SIRKET_B_L04]",
+            "08.06.2026",
+            "anonimleştirilmiş radyoloji görüntüleri, klinik etiketleme kılavuzları ve model performans raporları",
+            "6 yıl",
+            "5 iş günü",
+            "20 gün",
+            "600.000 TL",
+            "İzmir Mahkemeleri ve İcra Daireleri",
+        ),
+        (
+            "nda_long_05",
+            "Uzun Ar-Ge İşbirliği Gizlilik Sözleşmesi - Enerji Depolama",
+            "[ENERJI_A_L05]",
+            "[ARGE_B_L05]",
+            "15.08.2026",
+            "batarya hücre kimyası formülleri, laboratuvar dayanım testleri ve prototip tasarım çizimleri",
+            "8 yıl",
+            "15 gün",
+            "45 gün",
+            "750.000 TL",
+            "Kocaeli Mahkemeleri ve İcra Müdürlükleri",
+        ),
+        (
+            "nda_long_06",
+            "Uzun Kurumsal Yazılım Entegrasyon Gizlilik Sözleşmesi",
+            "[BANKA_A_L06]",
+            "[YAZILIM_B_L06]",
+            "01.11.2026",
+            "API güvenlik protokolleri, sızma testi bulguları, şifreleme anahtarı politikaları ve sistem logları",
+            "5 yıl",
+            "10 gün",
+            "30 gün",
+            "850.000 TL",
+            "İstanbul Merkez Mahkemeleri",
+        ),
+    ]
+
+    specs: List[ContractQASpec] = []
+    for (
+        doc_id, title, pa, pb, eff_date, scope, conf_dur,
+        ret_days, notice_days, penalty, court
+    ) in variants:
+        context = (
+            f"MADDE 1 - TARAFLAR VE AMAÇ: İşbu Gizlilik Sözleşmesi (NDA), {pa} (Bilgi Veren) ile {pb} (Bilgi Alan) "
+            f"arasında yürütülecek ticari ve teknik değerlendirme görüşmeleri kapsamında paylaşılacak hassas "
+            f"bilgilerin korunması amacıyla {eff_date} tarihinde yürürlüğe girmek üzere akdedilmiştir. Taraflar "
+            f"işbu sözleşmenin tek başına herhangi bir ortaklık, acentelik veya ticari temsil yetkisi doğurmadığını "
+            f"ve yalnızca bilgi güvenliği çerçevesini düzenlediğini karşılıklı olarak kabul ederler.\n"
+            f"MADDE 2 - GİZLİ BİLGİNİN TANIMI VE KAPSAMI: Yazılı, sözlü, elektronik veya manyetik ortamda aktarılan "
+            f"{scope} ile bunlardan türetilen tüm analiz, özet ve çalışma notları Gizli Bilgi kapsamındadır. "
+            f"Bilgilerin üzerinde açıkça gizlidir ibaresi bulunmaması, niteliği gereği ticari sır sayılan verilerin "
+            f"koruma kapsamı dışında kaldığı şeklinde yorumlanamaz.\n"
+            f"MADDE 3 - GİZLİLİK YÜKÜMLÜLÜKLERİ VE ERİŞİM KISITLAMASI: Bilgi Alan, kendisine tevdi edilen Gizli "
+            f"Bilgileri kendi ticari sırlarını korurken gösterdiği özenin en az aynısını göstererek saklamakla "
+            f"yükümlüdür. Gizli Bilgiler yalnızca projenin icrası için bilmesi zorunlu olan çalışanlarla ve aynı "
+            f"gizlilik taahhüdüne bağlı hukuk veya finans danışmanlarıyla paylaşılabilir. Bilgi Alan, çalışanlarının "
+            f"ve alt yüklenicilerinin sözleşmeye aykırı davranışlarından müştereken sorumludur.\n"
+            f"MADDE 4 - GİZLİLİK İSTİSNALARI: Bilgi Alan'ın herhangi bir kusuru bulunmaksızın kamuya mal olmuş "
+            f"bilgiler, açıklama öncesinde Bilgi Alan'ın yasal yollarla elinde bulunduğu belgelenen veriler, bağımsız "
+            f"çalışma sonucu Gizli Bilgiye başvurmaksızın geliştirilen çıktılar ve kesinleşmiş mahkeme kararı ya da "
+            f"yetkili kamu otoritesinin emri gereği açıklanması zorunlu kayıtlar gizlilik yükümlülüğünün istisnasıdır.\n"
+            f"MADDE 5 - SÜRE, İADE VE İMHA YÜKÜMLÜLÜĞÜ: İşbu sözleşmedeki gizlilik yükümlülüğü, taraflar arasındaki "
+            f"ticari görüşmelerin veya ana sözleşmenin sona ermesinden itibaren {conf_dur} boyunca yürürlükte kalır. "
+            f"Bilgi Veren'in yazılı talebi üzerine veya işbirliğinin sona ermesi halinde tüm fiziksel ve dijital "
+            f"kopyalar en geç {ret_days} içinde Bilgi Veren'e iade edilecek veya geri döndürülemez biçimde imha "
+            f"edilerek imha tutanağı paylaşılacaktır. Taraflar {notice_days} önceden yazılı bildirimle sözleşmeyi "
+            f"feshedebilirler.\n"
+            f"MADDE 6 - CEZAİ ŞART VE YETKİLİ MAHKEME: Bilgi Alan'ın işbu sözleşmedeki gizlilik yükümlülüklerini "
+            f"ihlal etmesi halinde, Bilgi Veren'in ayrıca aşkın zararını talep etme hakkı saklı kalmak üzere "
+            f"{penalty} tutarında cezai şart ödeyecektir. İşbu sözleşmeye Türk Hukuku uygulanacak olup doğabilecek "
+            f"tüm uyuşmazlıklarda {court} yetkilidir."
+        )
+        specs.append(
+            (
+                doc_id,
+                title,
+                context,
+                [
+                    (f"{doc_id}_q1", "Sözleşme hangi tarihte yürürlüğe girmektedir?", eff_date),
+                    (f"{doc_id}_q2", "Gizli bilgi tanımı neleri kapsamaktadır?", scope),
+                    (f"{doc_id}_q3", "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl yürürlükte kalır?", conf_dur),
+                    (f"{doc_id}_q4", "Gizli belgeler en geç kaç gün içinde iade veya imha edilmelidir?", ret_days),
+                    (f"{doc_id}_q5", "Sözleşmenin fesih bildirim süresi kaç gündür?", notice_days),
+                    (f"{doc_id}_q6", "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?", penalty),
+                    (f"{doc_id}_q7", "Uyuşmazlıklarda yetkili mahkeme neresidir?", court),
+                    (f"{doc_id}_q8", "Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?", None),
+                    (f"{doc_id}_q9", "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?", None),
+                ],
+            )
+        )
+    return specs
+
+
+# Mevcut 36 kısa/orta sözleşme için bağlamda gerçekten YOKSA eklenecek cevaplanamaz sorular:
+# (soru_metni, yasak_anahtar_kelimeler)
+_KIRA_UNANSWERABLE_POOL: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("Sözleşmede müteselsil kefil belirlenmiş midir?", ("kefil",)),
+    ("DASK veya taşınmaz sigorta primini hangi taraf ödeyecektir?", ("dask", "sigorta")),
+    ("Geç ödeme halinde uygulanacak gecikme faizi oranı nedir?", ("faiz", "gecikme", "ceza")),
+    ("Alt kiralama veya devir yasağı var mıdır?", ("alt kira", "devir", "devred")),
+    ("Depozito tahliyeden kaç gün içinde iade edilecektir?", ("iade",)),
+    ("Sözleşmede tahkim şartı veya uygulanacak yabancı hukuk belirtilmiş midir?", ("tahkim", "yabancı hukuk")),
+)
+
+_NDA_UNANSWERABLE_POOL: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("Sözleşmede rekabet yasağı süresi kaç yıl olarak belirlenmiştir?", ("rekabet",)),
+    ("Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?", ("denetim",)),
+    ("Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?", ("fikri", "mülkiyet", "patent", "telif")),
+    ("Uyuşmazlıklarda hangi tahkim merkezi yetkilidir?", ("tahkim", "istac")),
+    ("Gizli belgeler kaç gün içinde iade veya imha edilmelidir?", ("iade", "imha", "teslim")),
+    ("Fesih bildirim süresi kaç gündür?", ("fesih", "ihbar")),
+)
+
+
+def _select_unanswerables_for_doc(doc_id: str, context: str, count: int = 2) -> List[Tuple[str, str, None]]:
+    """Belge bağlamında kesinlikle yer almayan `count` adet cevaplanamaz soru seçer."""
+    low = turkish_lower(context)
+    pool = _KIRA_UNANSWERABLE_POOL if doc_id.startswith("kira") else _NDA_UNANSWERABLE_POOL
+    # Deterministik çeşitlilik için belge indeksine göre havuzu kaydır
+    shift = sum(ord(ch) for ch in doc_id) % len(pool)
+    rotated = pool[shift:] + pool[:shift]
+    selected: List[Tuple[str, str, None]] = []
+    for question, forbidden in rotated:
+        if any(term in low for term in forbidden):
+            continue
+        selected.append((f"{doc_id}_unans_{len(selected) + 1}", question, None))
+        if len(selected) >= count:
+            break
+    if len(selected) < count:
+        raise RuntimeError(f"[{doc_id}] Yeterli sayıda geçerli cevaplanamaz soru bulunamadı.")
+    return selected
+
+
 def build_legal_qa_payload() -> Dict[str, Any]:
-    """`LEGAL_QA_SPECS` listesinden tam karakter hizalı SQuAD JSON sözlüğü üretir."""
-    data: List[Dict[str, Any]] = []
+    """Kısa/orta + uzun (>512 token) sözleşmelerden SQuAD v2.0 JSON üretir."""
+    all_specs: List[ContractQASpec] = []
     for doc_id, title, context, qa_items in LEGAL_QA_SPECS:
+        augmented_qas: List[Tuple[str, str, Optional[str]]] = list(qa_items)
+        augmented_qas.extend(_select_unanswerables_for_doc(doc_id, context, count=2))
+        all_specs.append((doc_id, title, context, augmented_qas))
+
+    all_specs.extend(_build_long_kira_specs())
+    all_specs.extend(_build_long_nda_specs())
+
+    data: List[Dict[str, Any]] = []
+    for doc_id, title, context, qa_items in all_specs:
         qas: List[Dict[str, Any]] = []
         for qa_id, question, answer_text in qa_items:
+            if answer_text is None:
+                qas.append(
+                    {
+                        "id": qa_id,
+                        "question": question,
+                        "is_impossible": True,
+                        "answers": [],
+                    }
+                )
+                continue
+
             start = context.find(answer_text)
             if start == -1:
                 raise ValueError(
@@ -766,7 +1136,7 @@ def build_legal_qa_payload() -> Dict[str, Any]:
                 "paragraphs": [{"context": context, "qas": qas}],
             }
         )
-    return {"version": "2.0.0", "data": data}
+    return {"version": "2.1.0", "data": data}
 
 
 def main(output_path: Path = OUTPUT_PATH) -> None:
@@ -780,9 +1150,16 @@ def main(output_path: Path = OUTPUT_PATH) -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    impossible_count = sum(
+        1
+        for doc in payload["data"]
+        for p in doc["paragraphs"]
+        for qa in p["qas"]
+        if qa.get("is_impossible")
+    )
     print(
         f"Üretildi ve doğrulandı: {len(payload['data'])} sözleşme, "
-        f"{report.total_records} QA kaydı -> {output_path}"
+        f"{report.total_records} QA kaydı ({impossible_count} cevaplanamaz) -> {output_path}"
     )
 
 

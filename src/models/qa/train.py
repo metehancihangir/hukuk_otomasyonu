@@ -1,11 +1,12 @@
 """Faz 4: Türkçe Hukuk Extractive QA Transfer Learning & Fine-Tuning eğitim scripti.
 
 İki aşamalı transfer learning akışını destekler:
-1. (Opsiyonel / Önerilen) Genel Türkçe QA veri seti (örn. `xquad` `xquad.tr` veya TQuAD JSON)
-   üzerinde ön-eğitim (`--pretrain-dataset` veya doğrudan önceden Türkçe SQuAD eğitilmiş
-   `savasy/bert-base-turkish-squad` / `dbmdz/bert-base-turkish-cased` başlangıç modeli).
-2. Hukuk sözleşmesi SQuAD JSON veri seti (`data/annotated/sample_qa_squad.json` veya
-   genişletilmiş ekip veri seti) üzerinde belge bazlı train/val/test bölmesi ile fine-tuning.
+1. (Opsiyonel) Genel Türkçe QA veri seti (örn. `google/xquad` `xquad.tr`) üzerinde ön-eğitim
+   veya doğrudan önceden Türkçe SQuAD eğitilmiş `savasy/bert-base-turkish-squad` başlangıcı.
+2. Hukuk sözleşmesi SQuAD v2.0 veri seti (`data/annotated/legal_qa_squad.json`) üzerinde
+   tabakalı belge-bazlı train/val/test bölmesi, eğitim öncesi zero-shot baseline ölçümü,
+   validation seti üzerinden `null_score_diff_threshold` kalibrasyonu ve cevaplanabilir /
+   cevaplanamaz kırılımlı EM + F1 değerlendirmesi.
 
 Google Colab (T4 16 GB VRAM) ayarları (`fp16=True`, `max_length=512`, `doc_stride=128`,
 `save_strategy="epoch"`, `load_best_model_at_end=True`) ile doğrudan uyumludur.
@@ -18,7 +19,7 @@ import inspect
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Sequence
+from typing import Any, Dict, List, Sequence, Tuple
 
 import torch
 
@@ -30,7 +31,7 @@ from src.models.qa.dataset_utils import (
     prepare_validation_features,
     split_qa_examples_by_document,
 )
-from src.models.qa.metrics import evaluate_qa_predictions
+from src.models.qa.metrics import evaluate_qa_breakdown, evaluate_qa_predictions
 
 DEFAULT_BASE_MODEL = "dbmdz/bert-base-turkish-cased"
 DEFAULT_TURKISH_QA_MODEL = "savasy/bert-base-turkish-squad"
@@ -48,7 +49,7 @@ class QATrainingConfig:
     pretrain_hf_dataset: str | None = None
     pretrain_hf_config: str | None = None
     pretrain_epochs: float = 2.0
-    num_train_epochs: float = 4.0
+    num_train_epochs: float = 5.0
     learning_rate: float = 3e-5
     per_device_train_batch_size: int = 16
     per_device_eval_batch_size: int = 16
@@ -57,6 +58,8 @@ class QATrainingConfig:
     max_length: int = 512
     doc_stride: int = 128
     seed: int = 42
+    max_steps: int = -1
+    eval_baseline: bool = True
     fp16: bool | None = None
 
 
@@ -72,16 +75,19 @@ def _build_training_args(
     seed: int,
     use_fp16: bool,
     has_eval: bool,
+    max_steps: int = -1,
 ) -> Any:
     """`transformers` 4.x ve 5.x sürümleriyle uyumlu `TrainingArguments` oluşturur."""
     from transformers import TrainingArguments
 
     sig = inspect.signature(TrainingArguments.__init__)
     params = sig.parameters
+    is_dry_run = max_steps > 0
 
     kwargs: Dict[str, Any] = {
         "output_dir": str(output_dir),
         "num_train_epochs": num_train_epochs,
+        "max_steps": max_steps,
         "learning_rate": learning_rate,
         "per_device_train_batch_size": train_batch_size,
         "per_device_eval_batch_size": eval_batch_size,
@@ -89,7 +95,7 @@ def _build_training_args(
         "seed": seed,
         "fp16": use_fp16,
         "logging_steps": 10,
-        "save_strategy": "epoch" if has_eval else "no",
+        "save_strategy": "no" if is_dry_run else ("epoch" if has_eval else "no"),
         "save_total_limit": 2,
         "report_to": "none",
     }
@@ -98,9 +104,9 @@ def _build_training_args(
         kwargs["warmup_ratio"] = warmup_ratio
 
     eval_key = "eval_strategy" if "eval_strategy" in params else "evaluation_strategy"
-    kwargs[eval_key] = "epoch" if has_eval else "no"
+    kwargs[eval_key] = "no" if is_dry_run else ("epoch" if has_eval else "no")
 
-    if has_eval:
+    if has_eval and not is_dry_run:
         kwargs["load_best_model_at_end"] = True
         kwargs["metric_for_best_model"] = "eval_loss"
 
@@ -139,18 +145,14 @@ def _examples_to_hf_dataset(examples: Sequence[QAExample]) -> Any:
     return Dataset.from_list([ex.to_hf_dict() for ex in examples])
 
 
-def evaluate_model_on_examples(
+def _predict_raw_logits(
     trainer: Any,
     tokenizer: Any,
     eval_examples: Sequence[QAExample],
     *,
     max_length: int = 512,
     doc_stride: int = 128,
-) -> Dict[str, Any]:
-    """Eğitilen modeli doğrulama/test örneklerinde çalıştırıp Exact Match ve F1 hesaplar."""
-    if not eval_examples:
-        return {"metrics": evaluate_qa_predictions({}, {}), "predictions": {}}
-
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Any, Any]:
     raw_ds = _examples_to_hf_dataset(eval_examples)
     val_features = raw_ds.map(
         lambda batch: prepare_validation_features(
@@ -162,7 +164,6 @@ def evaluate_model_on_examples(
         batched=True,
         remove_columns=raw_ds.column_names,
     )
-
     predict_ds = val_features.remove_columns(["example_id", "offset_mapping"])
     raw_preds = trainer.predict(predict_ds)
     start_logits, end_logits = raw_preds.predictions
@@ -175,24 +176,117 @@ def evaluate_model_on_examples(
         }
         for i in range(len(val_features))
     ]
+    return examples_dicts, features_meta, start_logits, end_logits
+
+
+def calibrate_null_threshold(
+    examples_dicts: Sequence[Dict[str, Any]],
+    features_meta: Sequence[Dict[str, Any]],
+    start_logits: Any,
+    end_logits: Any,
+    references: Dict[str, List[str]],
+) -> float:
+    """Validation seti üzerinde EM'i maksimize eden `null_score_diff_threshold` değerini bulur."""
+    decoded_raw = postprocess_qa_predictions(
+        examples=examples_dicts,
+        features=features_meta,
+        start_logits_list=start_logits,
+        end_logits_list=end_logits,
+        allow_unanswerable=False,
+    )
+    # Aday eşikler: (null_score - best_raw_score) = -null_score_diff
+    candidate_thresholds = sorted(
+        {0.0}
+        | {
+            round(-float(info.get("null_score_diff", 0.0)), 4)
+            for info in decoded_raw.values()
+            if isinstance(info.get("null_score_diff"), (int, float))
+        }
+    )
+
+    best_threshold = 0.0
+    best_em = -1.0
+    best_f1 = -1.0
+    for thr in candidate_thresholds:
+        # thr'nin hemen üstünde/altında karar sınırını dene
+        for probe in (thr - 1e-4, thr + 1e-4):
+            preds = {
+                qid: ("" if (-float(info.get("null_score_diff", 0.0))) > probe else info["text"])
+                for qid, info in decoded_raw.items()
+            }
+            scores = evaluate_qa_predictions(preds, references)
+            if (scores["exact_match"], scores["f1"]) > (best_em, best_f1):
+                best_em = scores["exact_match"]
+                best_f1 = scores["f1"]
+                best_threshold = round(probe, 4)
+    return best_threshold
+
+
+def evaluate_model_on_examples(
+    trainer: Any,
+    tokenizer: Any,
+    eval_examples: Sequence[QAExample],
+    *,
+    max_length: int = 512,
+    doc_stride: int = 128,
+    allow_unanswerable: bool = True,
+    null_score_diff_threshold: float | None = None,
+    tune_threshold: bool = False,
+) -> Dict[str, Any]:
+    """Eğitilen modeli doğrulama/test örneklerinde çalıştırıp EM, F1 ve kırılımı hesaplar."""
+    if not eval_examples:
+        empty = evaluate_qa_predictions({}, {})
+        return {
+            "metrics": empty,
+            "breakdown": {"overall": empty, "has_answer": empty, "no_answer": empty},
+            "null_score_diff_threshold": 0.0,
+            "predictions": {},
+        }
+
+    examples_dicts, features_meta, start_logits, end_logits = _predict_raw_logits(
+        trainer,
+        tokenizer,
+        eval_examples,
+        max_length=max_length,
+        doc_stride=doc_stride,
+    )
+    references = {ex.id: (ex.answers_text if ex.answers_text else [""]) for ex in eval_examples}
+
+    resolved_threshold = 0.0 if null_score_diff_threshold is None else float(null_score_diff_threshold)
+    if allow_unanswerable and tune_threshold and any(ex.is_impossible for ex in eval_examples):
+        resolved_threshold = calibrate_null_threshold(
+            examples_dicts,
+            features_meta,
+            start_logits,
+            end_logits,
+            references,
+        )
+
     decoded = postprocess_qa_predictions(
         examples=examples_dicts,
         features=features_meta,
         start_logits_list=start_logits,
         end_logits_list=end_logits,
+        allow_unanswerable=allow_unanswerable,
+        null_score_diff_threshold=resolved_threshold,
     )
 
     pred_texts = {qid: info["text"] for qid, info in decoded.items()}
-    references = {ex.id: ex.answers_text for ex in eval_examples}
-    metrics = evaluate_qa_predictions(pred_texts, references)
-    return {"metrics": metrics, "predictions": decoded}
+    breakdown = evaluate_qa_breakdown(pred_texts, references)
+    return {
+        "metrics": breakdown["overall"],
+        "breakdown": breakdown,
+        "null_score_diff_threshold": resolved_threshold,
+        "predictions": decoded,
+    }
 
 
 def run_qa_training(config: QATrainingConfig) -> Dict[str, Any]:
     """İki aşamalı Türkçe QA transfer learning + hukuk QA fine-tuning sürecini çalıştırır."""
     from datasets import load_dataset
-    from transformers import AutoModelForQuestionAnswering, AutoTokenizer
+    from transformers import AutoModelForQuestionAnswering, AutoTokenizer, set_seed
 
+    set_seed(config.seed)
     output_dir = Path(config.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     use_fp16 = config.fp16 if config.fp16 is not None else torch.cuda.is_available()
@@ -200,7 +294,7 @@ def run_qa_training(config: QATrainingConfig) -> Dict[str, Any]:
     current_model_ref = config.model_name_or_path
     stage_reports: Dict[str, Any] = {}
 
-    # Aşama 1 (Opsiyonel): Genel Türkçe QA (örn. TQuAD / XQuAD-tr) ile Transfer Learning
+    # Aşama 1 (Opsiyonel): Genel Türkçe QA (örn. XQuAD-tr) ile Transfer Learning
     if config.pretrain_hf_dataset:
         stage1_dir = output_dir / "stage1_general_tr"
         stage1_dir.mkdir(parents=True, exist_ok=True)
@@ -235,6 +329,7 @@ def run_qa_training(config: QATrainingConfig) -> Dict[str, Any]:
             seed=config.seed,
             use_fp16=use_fp16,
             has_eval=False,
+            max_steps=config.max_steps,
         )
         s1_trainer = _build_trainer(
             model=model,
@@ -258,6 +353,7 @@ def run_qa_training(config: QATrainingConfig) -> Dict[str, Any]:
     model = AutoModelForQuestionAnswering.from_pretrained(current_model_ref)
 
     all_examples = load_squad_examples(config.train_file)
+    has_unanswerable = any(ex.is_impossible for ex in all_examples)
     if config.val_file:
         train_examples = all_examples
         val_examples = load_squad_examples(config.val_file)
@@ -303,6 +399,7 @@ def run_qa_training(config: QATrainingConfig) -> Dict[str, Any]:
         seed=config.seed,
         use_fp16=use_fp16,
         has_eval=eval_hf is not None,
+        max_steps=config.max_steps,
     )
 
     trainer = _build_trainer(
@@ -312,35 +409,102 @@ def run_qa_training(config: QATrainingConfig) -> Dict[str, Any]:
         eval_dataset=eval_hf,
         tokenizer=tokenizer,
     )
-    trainer.train()
+
+    # Fine-tune öncesi zero-shot baseline değerlendirmesi (aynı val/test üzerinde adil kıyaslama)
+    baseline_report: Dict[str, Any] = {}
+    if config.eval_baseline:
+        base_val = evaluate_model_on_examples(
+            trainer,
+            tokenizer,
+            val_examples,
+            max_length=config.max_length,
+            doc_stride=config.doc_stride,
+            allow_unanswerable=has_unanswerable,
+            tune_threshold=has_unanswerable,
+        )
+        base_thr = base_val["null_score_diff_threshold"]
+        base_test = evaluate_model_on_examples(
+            trainer,
+            tokenizer,
+            test_examples,
+            max_length=config.max_length,
+            doc_stride=config.doc_stride,
+            allow_unanswerable=has_unanswerable,
+            null_score_diff_threshold=base_thr,
+            tune_threshold=False,
+        )
+        baseline_report = {
+            "null_score_diff_threshold": base_thr,
+            "val_metrics": base_val["metrics"],
+            "val_breakdown": base_val["breakdown"],
+            "test_metrics": base_test["metrics"],
+            "test_breakdown": base_test["breakdown"],
+        }
+
+    train_result = trainer.train()
     trainer.save_model(str(output_dir))
     tokenizer.save_pretrained(str(output_dir))
 
+    # Fine-tune sonrası: eşik YALNIZCA validation setinde kalibre edilir, test setinde sabit uygulanır
     val_eval = evaluate_model_on_examples(
         trainer,
         tokenizer,
         val_examples,
         max_length=config.max_length,
         doc_stride=config.doc_stride,
+        allow_unanswerable=has_unanswerable,
+        tune_threshold=has_unanswerable,
     )
+    calibrated_thr = val_eval["null_score_diff_threshold"]
     test_eval = evaluate_model_on_examples(
         trainer,
         tokenizer,
         test_examples,
         max_length=config.max_length,
         doc_stride=config.doc_stride,
+        allow_unanswerable=has_unanswerable,
+        null_score_diff_threshold=calibrated_thr,
+        tune_threshold=False,
+    )
+
+    # Çıkarım servisi (`from_pretrained`) için kalibre eşik ayarını checkpoint'e kaydet
+    (output_dir / "qa_inference_config.json").write_text(
+        json.dumps(
+            {
+                "allow_unanswerable": has_unanswerable,
+                "null_score_diff_threshold": calibrated_thr,
+                "max_length": config.max_length,
+                "doc_stride": config.doc_stride,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
     )
 
     summary = {
         "config": asdict(config),
+        "train_runtime_sec": round(float(train_result.metrics.get("train_runtime", 0.0)), 2),
+        "train_loss": round(float(train_result.metrics.get("train_loss", 0.0)), 4),
         "splits": {
             "train_count": len(train_examples),
+            "train_docs": len({ex.doc_id for ex in train_examples}),
+            "train_unanswerable": sum(1 for ex in train_examples if ex.is_impossible),
             "val_count": len(val_examples),
+            "val_docs": len({ex.doc_id for ex in val_examples}),
+            "val_unanswerable": sum(1 for ex in val_examples if ex.is_impossible),
             "test_count": len(test_examples),
+            "test_docs": len({ex.doc_id for ex in test_examples}),
+            "test_unanswerable": sum(1 for ex in test_examples if ex.is_impossible),
         },
         "stages": stage_reports,
+        "baseline": baseline_report,
+        "calibrated_null_threshold": calibrated_thr,
         "val_metrics": val_eval["metrics"],
+        "val_breakdown": val_eval["breakdown"],
         "test_metrics": test_eval["metrics"],
+        "test_breakdown": test_eval["breakdown"],
         "model_dir": str(output_dir),
     }
     (output_dir / "eval_metrics.json").write_text(
@@ -369,7 +533,7 @@ def main() -> None:
     parser.add_argument(
         "--pretrain-hf-dataset",
         default=None,
-        help="Aşama-1 genel Türkçe QA HF veri seti (örn. google/xquad veya ucsahin/TR-Extractive-QA-82K)",
+        help="Aşama-1 genel Türkçe QA HF veri seti (örn. google/xquad)",
     )
     parser.add_argument(
         "--pretrain-hf-config",
@@ -377,12 +541,14 @@ def main() -> None:
         help="Aşama-1 veri seti alt yapılandırması (örn. xquad.tr)",
     )
     parser.add_argument("--pretrain-epochs", type=float, default=2.0)
-    parser.add_argument("--epochs", type=float, default=4.0)
+    parser.add_argument("--epochs", type=float, default=5.0)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=3e-5)
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--doc-stride", type=int, default=128)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--max-steps", type=int, default=-1, help="Dry-run adım sınırı (-1 = tam eğitim)")
+    parser.add_argument("--skip-baseline", action="store_true", help="Zero-shot baseline ölçümünü atla")
     args = parser.parse_args()
 
     cfg = QATrainingConfig(
@@ -400,6 +566,8 @@ def main() -> None:
         max_length=args.max_length,
         doc_stride=args.doc_stride,
         seed=args.seed,
+        max_steps=args.max_steps,
+        eval_baseline=not args.skip_baseline,
     )
     summary = run_qa_training(cfg)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

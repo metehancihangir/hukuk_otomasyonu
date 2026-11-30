@@ -81,11 +81,12 @@ def split_qa_examples_by_document(
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
     seed: int = 42,
+    stratify: bool = True,
 ) -> Tuple[List[QAExample], List[QAExample], List[QAExample]]:
     """Örnekleri aynı sözleşme hem train hem test'e düşmeyecek şekilde belge bazlı böler.
 
-    Az sayıda belge (ör. başlangıç örnek setinde 2 belge) varsa, eğitim ve
-    doğrulama setlerinin ikisinin de boş kalmamasını garanti eder.
+    `stratify=True` olduğunda belgeleri uzunluk/tür kovalarına (kısa/uzun + önek) göre
+    tabakalı bölerek train/val/test kümelerinin her birinde dengeli dağılım sağlar.
     """
     if not examples:
         return [], [], []
@@ -96,23 +97,52 @@ def split_qa_examples_by_document(
 
     doc_ids = sorted(by_doc.keys())
     rng = random.Random(seed)
-    rng.shuffle(doc_ids)
 
     n_docs = len(doc_ids)
     if n_docs == 1:
         return list(examples), [], []
     if n_docs == 2:
+        rng.shuffle(doc_ids)
         return list(by_doc[doc_ids[0]]), list(by_doc[doc_ids[1]]), []
 
-    n_train = max(1, int(round(n_docs * train_ratio)))
-    n_val = max(1, int(round(n_docs * val_ratio)))
-    if n_train + n_val >= n_docs:
-        n_train = max(1, n_docs - 2)
-        n_val = 1
+    def _split_group(group_docs: List[str]) -> Tuple[List[str], List[str], List[str]]:
+        shuffled = list(group_docs)
+        rng.shuffle(shuffled)
+        m = len(shuffled)
+        n_tr = max(1, int(round(m * train_ratio)))
+        n_va = max(1, int(round(m * val_ratio)))
+        if n_tr + n_va >= m:
+            n_tr = max(1, m - 2)
+            n_va = 1
+        return shuffled[:n_tr], shuffled[n_tr : n_tr + n_va], shuffled[n_tr + n_va :]
 
-    train_docs = set(doc_ids[:n_train])
-    val_docs = set(doc_ids[n_train : n_train + n_val])
-    test_docs = set(doc_ids[n_train + n_val :])
+    train_docs: set[str] = set()
+    val_docs: set[str] = set()
+    test_docs: set[str] = set()
+
+    if stratify:
+        buckets: Dict[Tuple[str, bool], List[str]] = defaultdict(list)
+        for did in doc_ids:
+            prefix = did.split("_", 1)[0] if "_" in did else "doc"
+            is_long = any(len(ex.context) >= 2000 for ex in by_doc[did])
+            buckets[(prefix, is_long)].append(did)
+
+        if len(buckets) > 1 and all(len(b) >= 3 for b in buckets.values()):
+            for b_key in sorted(buckets.keys()):
+                tr_g, va_g, te_g = _split_group(buckets[b_key])
+                train_docs.update(tr_g)
+                val_docs.update(va_g)
+                test_docs.update(te_g)
+        else:
+            tr_g, va_g, te_g = _split_group(doc_ids)
+            train_docs.update(tr_g)
+            val_docs.update(va_g)
+            test_docs.update(te_g)
+    else:
+        tr_g, va_g, te_g = _split_group(doc_ids)
+        train_docs.update(tr_g)
+        val_docs.update(va_g)
+        test_docs.update(te_g)
 
     train = [ex for ex in examples if ex.doc_id in train_docs]
     val = [ex for ex in examples if ex.doc_id in val_docs]
@@ -186,13 +216,16 @@ def prepare_train_features(
             end_positions.append(cls_index)
             continue
 
-        while token_start_index < len(offsets) and offsets[token_start_index][0] <= start_char:
-            token_start_index += 1
-        start_positions.append(token_start_index - 1)
+        ctx_start = token_start_index
+        ctx_end = token_end_index
 
-        while token_end_index >= 0 and offsets[token_end_index][1] >= end_char:
+        while token_start_index <= ctx_end and offsets[token_start_index][0] <= start_char:
+            token_start_index += 1
+        start_positions.append(max(ctx_start, token_start_index - 1))
+
+        while token_end_index >= ctx_start and offsets[token_end_index][1] >= end_char:
             token_end_index -= 1
-        end_positions.append(token_end_index + 1)
+        end_positions.append(min(ctx_end, token_end_index + 1))
 
     tokenized["start_positions"] = start_positions
     tokenized["end_positions"] = end_positions
@@ -331,8 +364,12 @@ def postprocess_qa_predictions(
             results[ex_id] = {
                 "text": "",
                 "score": 0.0,
+                "raw_score": float("-inf"),
+                "null_score": round(float(min_null_score), 4) if min_null_score is not None else 0.0,
+                "null_score_diff": float("-inf"),
                 "char_start": None,
                 "char_end": None,
+                "is_unanswerable": True,
             }
             continue
 
@@ -341,6 +378,9 @@ def postprocess_qa_predictions(
         probs = _softmax([c["raw_score"] for c in top_candidates])
         best = top_candidates[0]
         best_prob = probs[0]
+        null_score_val = float(min_null_score) if min_null_score is not None else 0.0
+        # Pozitif null_score_diff => span CLS (cevap yok) skorundan daha güçlü
+        null_score_diff = float(best["raw_score"]) - null_score_val
 
         if (
             allow_unanswerable
@@ -350,16 +390,24 @@ def postprocess_qa_predictions(
             results[ex_id] = {
                 "text": "",
                 "score": 0.0,
+                "raw_score": round(float(best["raw_score"]), 4),
+                "null_score": round(null_score_val, 4),
+                "null_score_diff": round(null_score_diff, 4),
                 "char_start": None,
                 "char_end": None,
+                "is_unanswerable": True,
             }
             continue
 
         results[ex_id] = {
             "text": best["text"],
             "score": round(float(best_prob), 4),
+            "raw_score": round(float(best["raw_score"]), 4),
+            "null_score": round(null_score_val, 4),
+            "null_score_diff": round(null_score_diff, 4),
             "char_start": best["char_start"],
             "char_end": best["char_end"],
+            "is_unanswerable": False,
         }
 
     return results
