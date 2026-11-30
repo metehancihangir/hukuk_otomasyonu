@@ -18,6 +18,7 @@ from transformers import (
     AutoModelForTokenClassification,
     AutoTokenizer,
     DataCollatorForTokenClassification,
+    EarlyStoppingCallback,
     Trainer,
     TrainingArguments,
     set_seed,
@@ -75,6 +76,7 @@ def _build_training_arguments(
     fp16: bool,
     seed: int,
     max_steps: int = -1,
+    warmup_ratio: float = 0.1,
 ) -> TrainingArguments:
     """transformers v4 ve v5 ile uyumlu TrainingArguments oluşturur.
 
@@ -89,8 +91,10 @@ def _build_training_arguments(
         "num_train_epochs": epochs,
         "max_steps": max_steps,
         "weight_decay": 0.01,
+        "warmup_ratio": warmup_ratio,
         "logging_steps": 5,
         "save_strategy": "no" if max_steps > 0 else ("epoch" if has_eval else "no"),
+        "save_total_limit": 2,
         "load_best_model_at_end": False if max_steps > 0 else has_eval,
         "metric_for_best_model": None if max_steps > 0 else ("f1" if has_eval else None),
         "greater_is_better": None if max_steps > 0 else (True if has_eval else None),
@@ -114,6 +118,8 @@ def train_ner_model(
     epochs: int = 5,
     batch_size: int = 8,
     learning_rate: float = 5e-5,
+    warmup_ratio: float = 0.1,
+    early_stopping_patience: int = 3,
     max_length: int = 512,
     seed: int = 42,
     max_steps: int = -1,
@@ -168,10 +174,15 @@ def train_ner_model(
         fp16=use_fp16,
         seed=seed,
         max_steps=max_steps,
+        warmup_ratio=warmup_ratio,
     )
 
     trainer_params = inspect.signature(Trainer.__init__).parameters
     tok_arg = "processing_class" if "processing_class" in trainer_params else "tokenizer"
+    callbacks = []
+    if val_items and max_steps <= 0 and early_stopping_patience > 0:
+        callbacks.append(EarlyStoppingCallback(early_stopping_patience=early_stopping_patience))
+
     trainer_kwargs: Dict[str, Any] = {
         "model": model,
         "args": training_args,
@@ -179,6 +190,7 @@ def train_ner_model(
         "eval_dataset": ListDataset(val_items) if val_items else None,
         "data_collator": data_collator,
         "compute_metrics": _compute_metrics if val_items else None,
+        "callbacks": callbacks,
         tok_arg: tokenizer,
     }
     trainer = Trainer(**trainer_kwargs)
@@ -225,6 +237,8 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--lr", type=float, default=5e-5)
+    parser.add_argument("--warmup-ratio", type=float, default=0.1)
+    parser.add_argument("--early-stopping-patience", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--max-steps",
@@ -242,6 +256,8 @@ def main() -> None:
         epochs=args.epochs,
         batch_size=args.batch_size,
         learning_rate=args.lr,
+        warmup_ratio=args.warmup_ratio,
+        early_stopping_patience=args.early_stopping_patience,
         seed=args.seed,
         max_steps=args.max_steps,
     )

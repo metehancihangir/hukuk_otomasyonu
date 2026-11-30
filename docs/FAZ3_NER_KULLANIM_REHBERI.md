@@ -9,19 +9,19 @@ Bu rehber, Faz 3 kapsamında kodlanan NER pipeline'ını **Google Colab** üzeri
   - `split_by_document`: Aynı sözleşmedeki cümlelerin hem eğitim hem test setine düşmesini (**data leakage**) önleyerek `%70 / %15 / %15` böler.
   - `align_labels_with_tokens`: BERT subword tokenization sonrası `-100` maskelemesi ve etiket hizalaması yapar.
   - `label_studio_to_bio`: Label Studio JSON export dosyasını doğrudan eğitim formatına çevirir.
-- [train_ner.py](../src/models/ner/train_ner.py): `dbmdz/bert-base-turkish-cased` modelini fine-tune eder ve `seqeval` metriklerini hesaplar (`--max-steps` ile CPU dry-run desteği içerir).
+- [train_ner.py](../src/models/ner/train_ner.py): `dbmdz/bert-base-turkish-cased` modelini fine-tune eder (`warmup_ratio=0.1`, `EarlyStoppingCallback`, `--max-steps` CPU dry-run ve `seqeval` metrikleri).
 - [evaluate_ner.py](../src/models/ner/evaluate_ner.py): Entity bazlı F1 skorlarını çıkarır, en zayıf varlık tipini ve en sık karıştırılan etiket çiftlerini listeler.
 - [plot_metrics.py](../src/models/ner/plot_metrics.py): `error_analysis.json` çıktısından `entity_f1_bar.png` ve `confusion_heatmap.png` grafiklerini üretir.
 - [augment_ner.py](../src/data_prep/augment_ner.py): Az örnekli varlık sınıfları için entity-swap yöntemiyle ek BIO kayıtları (`data/annotated/augmented_ner_bio.json`) üretir.
 - [dry_run_ner.py](../scripts/dry_run_ner.py): Tam Colab eğitimi öncesinde CPU üzerinde kısa adımlı (`--steps 10`) boru hattı doğrulaması yapar.
-- [ner_inference.py](../src/models/ner/ner_inference.py): Eğitilen modeli yükleyip Faz 2'deki `src/parser` çıktısı üzerinde madde madde varlık çıkarımı yapar (kelime-bazlı subword hizalama, KVKK `[...]` yer tutucu filtreleme ve `--min-score` güven eşiği içerir).
+- [ner_inference.py](../src/models/ner/ner_inference.py): Eğitilen modeli yükleyip Faz 2'deki `src/parser` çıktısı veya `.json` sözleşme dosyaları üzerinde madde madde varlık çıkarımı yapar (subword-bütçeli örtüşmeli chunking, kelime-bazlı subword hizalama, KVKK `[...]` yer tutucu filtreleme ve `--min-score` güven eşiği içerir).
 
 ---
 
 ## 2. Sizin Yapmanız Gerekenler (Adım Adım)
 
 1. **Veri Setini Seçin / Büyütün:**
-   - Başlangıç eğitimi için `data/annotated/expanded_ner_bio.json` (40 sözleşme, 200 çeşitlendirilmiş Kira/NDA maddesi) hazır olarak üretilmiştir.
+   - Başlangıç eğitimi için `data/annotated/expanded_ner_bio.json` (60 sözleşme, 300 benzersiz Kira/NDA maddesi, train/val/test arası 0 verbatim tekrar) hazır olarak üretilmiştir.
    - Gerçek/baro sözleşmeleriyle doğruluğu daha da artırmak için `data/raw/` içine ek sözleşmeler koyup Label Studio'da etiketleyerek `data/annotated/label_studio_export.json` olarak dışa aktarabilirsiniz.
 2. **GitHub'a Push Edin:**
    - Güncel kodları ve etiketli veriyi GitHub'a (`https://github.com/metehancihangir/hukuk_otomasyonu`) gönderin ki Google Colab doğrudan çekebilsin.

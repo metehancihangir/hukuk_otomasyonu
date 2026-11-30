@@ -45,6 +45,8 @@ hukuk_otomasyonu/
 │   ├── hybrid_engine/        # Eksik madde, risk skorlama ve çelişki motoru
 │   └── api/                  # FastAPI backend servisleri
 ├── frontend/                 # Risk renklendirmeli web arayüzü
+├── notebooks/                # Google Colab T4 GPU eğitim defterleri (Faz 3 NER & Faz 4 QA)
+├── scripts/                  # Yardımcı doğrulama ve dry-run betikleri
 ├── tests/                    # Birim ve entegrasyon testleri
 ├── docs/                     # Kurulum, GPU planı ve etiketleme rehberleri
 ├── YOL_HARITASI.md           # Aşama aşama proje yol haritası
