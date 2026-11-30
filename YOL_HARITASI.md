@@ -1,0 +1,231 @@
+# ⚖️ Hukukta YZ: Sözleşme Analizi ve Risk Değerlendirme Otomasyonu — Yol Haritası
+
+> **Proje Kapsamı:** Proje 1 & Bitirme Projesi 1 (2 Kişilik Ekip)  
+> **Amaç:** Türkçe sözleşme ve hukuk metinlerini (PDF/Word) otomatik analiz ederek **kritik maddeleri etiketleyen (NER)**, **soru-cevap yapabilen (QA)**, **eksik maddeleri ve mantıksal çelişkileri** derin öğrenme + kural tabanlı **hibrit** bir yapıyla tespit eden ve **riskleri önem derecesine göre renklendirerek** sunan dijital bir hukuk asistanı geliştirmek.
+
+---
+
+## 🎯 1. Projenin Temel Bileşenleri (Büyük Resim)
+
+Sistem uçtan uca şu akışla çalışacaktır:
+
+```text
+[PDF / DOCX Yükleme]
+        │
+        ▼
+[1. Belge İşleme & Madde Segmentasyonu]  ──► Metin temizleme, madde madde bölme
+        │
+        ├──► [2. Türkçe Hukuk NER Modeli] ──► Taraf, Tutar, Süre, Yükümlülük, Ceza, Mahkeme etiketleme
+        ├──► [3. Türkçe Hukuk QA Modeli]  ──► "Fesih süresi nedir?" gibi sorulara sözleşmeden yanıt
+        └──► [4. Hibrit Kural + DL Motoru]──► Eksik madde kontrolü + maddeler arası çelişki + risk skoru
+        │
+        ▼
+[5. Web Arayüzü (Dashboard)] ──► Kırmızı/Turuncu/Yeşil renklendirilmiş maddeler + Risk Raporu + QA Paneli
+```
+
+---
+
+## 👥 2. İki Kişilik Ekip İş Bölümü ve Öğrenme Modeli
+
+İkinizin de hem projeyi zamanında bitirmesi hem de jüride sistemin her parçasını savunabilmesi için **paralel ama çapraz öğrenmeli** bir rol dağılımı önerilir:
+
+| Rol | Ana Sorumluluk Alanları | Öğreneceği Ana Yetkinlikler |
+| :--- | :--- | :--- |
+| **Kişi A (NLP & Yapay Zeka Odağı)** | Veri seti hazırlama/etiketleme, Türkçe BERT tabanlı **NER** ve **QA** modellerinin fine-tuning'i, model metrikleri (F1, EM), Hugging Face pipeline | Tokenization, BIO etiketleme, Transformer mimarisi, PyTorch / Hugging Face, model değerlendirme |
+| **Kişi B (Sistem, Hibrit Motor & Arayüz Odağı)** | PDF/DOCX metin çıkarımı, madde parçalama, **kural tabanlı çelişki & eksik madde motoru**, FastAPI backend, risk renklendirmeli web arayüzü | Python belge işleme, Regex/kural motorları, REST API (FastAPI), veritabanı/JSON şeması, Frontend (React veya Streamlit) |
+
+> **Altın Kural (Çapraz Öğrenme):** Her faz sonunda 30 dakikalık **"Kod & Mantık Aktarımı"** yapın. Kişi A, NER modelinin nasıl eğitildiğini Kişi B'ye anlatsın; Kişi B, kural motorunu ve API'yi Kişi A'ya anlatsın. Git'te her PR'ı (Pull Request) diğer kişi incelesin.
+
+---
+
+## 🤖 3. Yapay Zekayı "Öğrenerek" Kullanma Kuralları
+
+Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorularında zorlanırsınız. Bunun yerine şu 3 adımlı yöntemi uygulayın:
+
+1. **Önce Kendi Tasarımını Kur:** AI'a *"Bana tüm projeyi yaz"* demek yerine, *"Sözleşme maddelerini bölmek için 3 farklı yaklaşım öner ve avantaj/dezavantajlarını açıkla"* deyin.
+2. **Satır Satır Açıklama İste:** AI'ın yazdığı her kritik fonksiyonda *"Burada neden `offset_mapping` kullandık? Kullanmasaydık ne bozulurdu?"* gibi sorular sorun.
+3. **Sıfırdan Küçük Deney Yap:** Büyük veriyi eğitmeden önce 5 cümlelik kendi yazdığınız sahte veri üzerinde kodu çalıştırıp mantığını gözünüzle görün.
+
+---
+
+## 🗺️ AŞAMA AŞAMA YOL HARİTASI
+
+### Faz 0: Kurulum, Kapsam Daraltma ve Literatür (Hafta 1–2)
+**Hedef:** Hangi sözleşme türleriyle çalışılacağına karar vermek, geliştirme ortamını kurmak ve temel kavramları oturtmak.
+
+- **Ortak Görevler:**
+  - [ ] **Sözleşme Türünü Sınırlandırın:** İlk aşamada tüm hukuk metinlerini almak yerine **2–3 net sözleşme türü** seçin (Önerilen: *Gizlilik Sözleşmesi (NDA)*, *İş Sözleşmesi*, *Kira / Hizmet Sözleşmesi*). Bu türlerde standart maddeler ve çelişkiler çok nettir.
+  - [ ] GitHub/GitLab deposu açın, `main` ve özellik branch'leri (`feat/pdf-parser`, `feat/ner-model`) oluşturun.
+  - [ ] Python sanal ortamı (`venv` veya `conda`), PyTorch, Hugging Face `transformers`, `datasets`, `fastapi`, `pymupdf`, `python-docx` kurulumlarını yapın.
+  - [ ] GPU erişimi planlayın (Google Colab, Kaggle veya üniversite GPU sunucusu).
+- **Ne Öğreneceksiniz?** Git temel akışı (branch/PR), Türkçe NLP modelleri (`dbmdz/bert-base-turkish-cased` vb.), hukuki sözleşme anatomisi (Taraflar, Konu, Süre, Bedel, Cezai Şart, Fesih, Yetkili Mahkeme).
+- **AI Öğrenme Promptu:** *"Türkçe sözleşmelerde en sık bulunan 10 zorunlu maddeyi ve bunlarda avukatların aradığı tipik riskleri tablo halinde anlat."*
+- **Çıktı (DoD):** Seçilen sözleşme türlerinin listesi, çalışan Python ortamı ve Git reposu.
+
+---
+
+### Faz 1: Veri Toplama, Anonimleştirme ve Etiketleme Şeması (Hafta 3–4)
+**Hedef:** Modellerin eğitileceği ve kuralların test edileceği temiz, anonimleştirilmiş Türkçe sözleşme veri setini oluşturmak.
+
+- **Kişi A:**
+  - [ ] Açık kaynak Türkçe sözleşme şablonları toplayın (Baro şablonları, kamuya açık örnek sözleşmeler). *Gerçek kişi/şirket verisi varsa KVKK gereği mutlaka sahte isim/TC/IBAN ile anonimleştirin!*
+  - [ ] **NER Etiket Setini** tanımlayın (örnek 7-9 etiket):
+    - `TARAF` (Sözleşme tarafları)
+    - `TARIH` / `SURE` (Başlangıç, bitiş, fesih ihbar süresi)
+    - `TUTAR` / `PARA_BIRIMI` (Sözleşme bedeli, tazminat miktarı)
+    - `CEZAI_SART` (Gecikme faizi, ceza ifadeleri)
+    - `YUKUMLULUK` (Tarafların yapması gereken edimler)
+    - `YETKILI_MAHKEME` (İstanbul Mahkemeleri vb.)
+    - `RISKLI_IFADE` (Tek taraflı fesih, sınırsız sorumluluk vb.)
+  - [ ] Etiketleme aracı kurun (**Label Studio** veya **Doccano**) ve ilk 30–50 sözleşmeyi etiketlemeye başlayın.
+- **Kişi B:**
+  - [ ] **QA (Soru-Cevap) soru seti** hazırlayın (her sözleşme türü için 10–15 standart soru: *"Fesih bildirim süresi kaç gündür?"*, *"Cezai şart tutarı nedir?"*, *"Yetkili mahkeme neresidir?"*).
+  - [ ] **Eksik Madde Kontrol Listesi (Checklist)** çıkarın (örn. NDA içinde "Gizlilik Süresi", "İstisnalar", "Cezai Şart", "Yetkili Mahkeme" yoksa eksik uyarısı verilecek).
+- **Ne Öğreneceksiniz?** BIO etiketleme formatı (`B-TARAF`, `I-TARAF`, `O`), SQuAD formatında QA veri yapısı (`context`, `question`, `answers`), KVKK/veri anonimleştirme.
+- **Çıktı (DoD):** En az 30–50 anonimleştirilmiş sözleşme, tanımlı NER etiket rehberi (Annotation Guideline) ve ilk etiketli JSON verisi.
+
+---
+
+### Faz 2: Belge İşleme (PDF & Word Parser) ve Madde Segmentasyonu (Hafta 5–6)
+**Hedef:** Yüklenen `.pdf` ve `.docx` dosyalarından düzgün Türkçe metin çıkarmak ve bunu "Madde 1, Madde 2..." şeklinde parçalara bölmek.
+
+- **Kişi B (Ana Sorumlu) + Kişi A (Test/Destek):**
+  - [ ] `.docx` okuyucu yazın (`python-docx` ile paragrafları ve tabloları sırayla alma).
+  - [ ] `.pdf` okuyucu yazın (`PyMuPDF / fitz` veya `pdfplumber` ile metin çıkarma; satır sonu kırılmalarını ve üstbilgi/altbilgi gürültüsünü temizleme).
+  - [ ] *(Opsiyonel İleri Özellik)* Taranmış (resim) PDF gelirse uyarı verme veya `tesseract-ocr` (`tur` dil paketi) ile OCR fallback ekleme.
+  - [ ] **Madde Segmentasyonu:** Regex + kural yapısıyla metni `Madde 1 - Taraflar`, `Madde 2 - Konu` gibi yapısal JSON objelerine bölme.
+- **Ne Öğreneceksiniz?** PDF içindeki gizli karakter/encoding sorunları (`ı, İ, ş, ğ`), Regex ile Türkçe madde başlığı yakalama, temiz metin ön işleme (preprocessing).
+- **Çıktı (DoD):** Verilen herhangi bir örnek PDF/DOCX sözleşmesini `[{"madde_no": "1", "baslik": "...", "metin": "..."}]` JSON formatına dönüştüren modül + birim testleri.
+
+---
+
+### Faz 3: Türkçe Hukuk NER Modelinin Eğitilmesi (Hafta 7–9)
+**Hedef:** Sözleşme maddelerindeki varlıkları (taraflar, tutarlar, yükümlülükler, süreler) otomatik etiketleyen NER modelini eğitmek.
+
+- **Kişi A (Ana Sorumlu):**
+  - [ ] Etiketlenen veriyi `train / validation / test` (%70 / %15 / %15) olarak ayırın (aynı sözleşmenin parçalarının hem train hem test'e düşmemesine dikkat — *data leakage* önleme!).
+  - [ ] Türkçe önceden eğitilmiş model seçin (ör. `dbmdz/bert-base-turkish-cased` veya Hugging Face'deki Türkçe hukuk/haber modelleri).
+  - [ ] Tokenization sırasında kelimelerin alt-parçalara bölünmesiyle (`subword`) etiket hizalamasını (`align_labels_with_tokens`) yazın.
+  - [ ] Modeli eğitin (`Trainer` API veya PyTorch döngüsü) ve `seqeval` kütüphanesi ile **Precision, Recall, F1-Score** ölçün.
+  - [ ] Hata analizi yapın: Model hangi etikette zorlanıyor? Gerekirse zor sınıflar için veri artırımı (data augmentation) / ek etiketleme yapın.
+- **Kişi B:**
+  - [ ] Kişi A'nın eğittiği modeli alıp örnek bir sözleşme JSON'ı üzerinde çalıştıran `ner_inference.py` servis fonksiyonunu yazın.
+- **Ne Öğreneceksiniz?** Subword tokenization hizalaması, Overfitting tespiti, Entity-level F1 skoru (`seqeval`), Confusion Matrix yorumlama.
+- **Çıktı (DoD):** Test setinde ölçülmüş F1 skoruna sahip kayıtlı NER modeli ve metinden etiket çıkaran Python modülü.
+
+---
+
+### Faz 4: Türkçe Hukuk Soru-Cevap (QA) Modelinin Eğitilmesi (Hafta 10–11)
+**Hedef:** Kullanıcının veya sistemin sözleşmeye sorduğu soruların cevabını metin içinden bulan QA modelini eğitmek.
+
+- **Kişi A (Ana Sorumlu):**
+  - [ ] Türkçe genel QA veri seti (örn. TQuAD / XQuAD-tr gibi açık Türkçe QA verileri) ile **ön-eğitim/transfer learning** yapıp ardından kendi hazırladığınız **hukuk QA verisiyle fine-tune** edin (bu adım küçük veri setinde performansı ciddi artırır).
+  - [ ] Uzun sözleşmelerde BERT'in 512 token sınırını aşmamak için **Sliding Window (`stride`)** veya **önce ilgili maddeyi bul → sonra QA modeline ver** (Retriever + Reader) yapısını kurun.
+  - [ ] **Exact Match (EM)** ve **F1** metriklerini hesaplayın.
+- **Kişi B:**
+  - [ ] Sözleşme yüklendiğinde otomatik sorulacak **"Standart Hukuk Denetim Soruları"** listesini sisteme entegre edin (örn. *"Sözleşme süresi ne kadardır?"*, *"Cezai şart oranı nedir?"* → kullanıcı sormadan özet kart çıkar!).
+- **Ne Öğreneceksiniz?** Extractive QA mantığı (`start_logits`, `end_logits`), 512 token limiti çözümü, Transfer Learning stratejisi.
+- **Çıktı (DoD):** Uzun sözleşmelerde bile soruya doğru madde ve karakter aralığıyla yanıt döndüren QA modülü.
+
+---
+
+### Faz 5: Hibrit Motor — Eksik Madde, Risk Skorlama ve Mantıksal Çelişki Tespiti (Hafta 12–14)
+**Hedef:** Projenin en ayırt edici mühendislik kısmı olan **"kural tabanlı sistem + derin öğrenme"** hibrit yapısını kurmak.
+
+- **Kişi B (Kural Motoru) + Kişi A (DL/Anlamsal Katman) Birlikte:**
+  - [ ] **1. Eksik Madde Tespiti:** Sözleşme türüne göre zorunlu madde şablonuyla karşılaştırma (Semantik benzerlik + anahtar kelime + NER kontrolü). Örn: *"İş sözleşmesinde deneme süresi veya fesih şartı bulunamadı → Yüksek Risk"*.
+  - [ ] **2. Riskli İfade Skorlama:**
+    - Kural katmanı: *"herhangi bir gerekçe göstermeksizin tek taraflı fesih"*, *"sınırsız tazminat"*, *"tüm masraflar karşı tarafa aittir"* gibi kalıplar.
+    - DL katmanı: NER'den gelen `RISKLI_IFADE` veya madde risk sınıflandırıcısı.
+    - Çıktı: **Düşük (Yeşil)**, **Orta (Turuncu)**, **Yüksek (Kırmızı)** risk seviyesi + **neden riskli olduğunun açıklaması**.
+  - [ ] **3. Mantıksal Çelişki Tespiti (Hibrit Zeka):**
+    NER ve QA çıktılarından yapısal değerler çıkarıp kurallarla kıyaslama:
+    - *Tarih/Süre Çelişkisi:* Madde 3'te sözleşme süresi "1 yıl", Madde 11'de "24 ay geçerlidir" denmesi.
+    - *Para/Tutar Çelişkisi:* Üstte toplam bedel `100.000 TL`, ödeme tablosu toplamı `120.000 TL` çıkması.
+    - *Yetki/Hukuk Çelişkisi:* Bir maddede "İstanbul Mahkemeleri", başka maddede "Ankara Tahkim" veya "yabancı hukuk" yazması.
+    - *Fesih Çelişkisi:* Bir maddede "30 gün önceden bildirim", diğerinde "derhal fesih" haklarının çakışması.
+- **Ne Öğreneceksiniz?** Sembolik YZ (kural motoru) ile istatistiksel YZ'nin (DL) birbirinin açığını nasıl kapattığı (Explainable AI — Açıklanabilir Yapay Zeka).
+- **Çıktı (DoD):** JSON formatında tam analiz raporu üreten hibrit motor (`eksikler`, `celiskiler`, `riskli_maddeler`, `genel_risk_skoru`).
+
+---
+
+### Faz 6: Backend API & Risk Renklendirmeli Kullanıcı Arayüzü (Hafta 15–17)
+**Hedef:** Avukatların / noterlik çalışanlarının kullanabileceği, riskleri renklendiren anlaşılır bir arayüz sunmak.
+
+- **Kişi B (Backend & UI) + Kişi A (Model Entegrasyon & Hızlı İyileştirme):**
+  - [ ] **Backend (FastAPI):**
+    - `POST /analyze`: PDF/DOCX yükle → parser → NER → QA → hibrit motor → JSON sonuç dön.
+    - `POST /ask`: Yüklü sözleşme hakkında serbest soru sor → QA cevabı dön.
+    - Analiz süresini ve işlem adımlarını loglayın.
+  - [ ] **Frontend (React/Next.js veya hızlı prototip için Streamlit):**
+    - Sol panel: Sözleşme metni, **riskli maddeler önem derecesine göre vurgulanmış** (🔴 Yüksek Risk, 🟠 Orta Risk, 🟢 Güvenli/Bilgi) ve **NER etiketleri** renklendirilmiş.
+    - Sağ panel:
+      1. Genel Risk Puanı (0–100) ve Özet Kartı
+      2. Eksik Maddeler Listesi
+      3. Tespit Edilen Mantıksal Çelişkiler (ilgili iki maddeyi yan yana gösterme!)
+      4. Sözleşmeye Soru Sor (QA Chat kutusu)
+    - *(Bonus)* Analiz raporunu PDF/HTML olarak dışa aktarma.
+- **Ne Öğreneceksiniz?** FastAPI dosya yükleme & CORS, asenkron/senkron model çıkarımı, kullanıcı deneyimi (UX) tasarımı.
+- **Çıktı (DoD):** Uçtan uca çalışan web uygulaması.
+
+---
+
+### Faz 7: Değerlendirme, %70 Süre Azaltma Testi ve Sunum (Hafta 18+)
+**Hedef:** Projenin hedefini sayısal verilerle kanıtlamak ve akademik raporu/sunumu hazırlamak.
+
+- **Ortak Görevler:**
+  - [ ] **Model Performans Tablosu:** NER F1 skoru, QA EM/F1 skoru, Çelişki tespit Doğruluk (Accuracy/Recall) oranı.
+  - [ ] **Süre Azaltma Deneyi (Proje Hedefi: %70):** 5–10 örnek sözleşme üzerinde manuel inceleme süresi vs. sistem destekli inceleme süresini ölçüp tablo/grafik haline getirin (örn. 18 dk → 4.5 dk = %75 azalma).
+  - [ ] **Ablation (Karşılaştırma) Testi:** Sadece kural tabanlı vs. sadece DL vs. Hibrit sistemin hata oranlarını kıyaslayın (hocanız buna bayılacaktır!).
+  - [ ] Proje raporu, sistem mimari diyagramı ve canlı demo senaryosu hazırlayın (içinde bilerek oluşturulmuş 2 çelişki, 1 eksik madde ve 2 yüksek riskli ifade barındıran bir "Demo Sözleşmesi" hazırlayın).
+
+---
+
+## 📅 Proje 1 vs. Bitirme Projesi 1 Dönem Planı (Öneri)
+
+Projeniz iki dönemlik (**Proje 1** + **Bitirme Projesi 1**) göründüğü için teslim sınırını şöyle bölebilirsiniz:
+
+| Dönem | Tamamlanacak Fazlar | Ara Teslimde Elinizde Olacak Somut Çıktı |
+| :--- | :--- | :--- |
+| **1. Dönem (Proje 1)** | **Faz 0 → Faz 3 (+ Basit Prototip)** | Çalışan PDF/DOCX okuyucu, etiketlenmiş Türkçe sözleşme veri seti, eğitilmiş **NER modeli** (F1 metrikleriyle) ve basit bir demo arayüzü. |
+| **2. Dönem (Bitirme Projesi 1)** | **Faz 4 → Faz 7** | Türkçe hukuk **QA modeli**, **hibrit mantıksal çelişki & eksik madde motoru**, risk renklendirmeli tam **web arayüzü** ve %70 süre azaltma deney raporu. |
+
+---
+
+## 📁 Önerilen Klasör Yapısı
+
+```text
+hukuk_otomasyonu/
+├── data/
+│   ├── raw/                  # Anonimleştirilmiş ham PDF/DOCX sözleşmeler
+│   ├── annotated/            # Label Studio / Doccano çıktıları (NER & QA)
+│   └── rules/                # Sözleşme türüne göre zorunlu madde ve risk kuralları (YAML/JSON)
+├── src/
+│   ├── parser/               # PDF, DOCX okuma ve madde segmentasyonu
+│   ├── models/
+│   │   ├── ner/              # NER eğitim, değerlendirme ve inference kodları
+│   │   └── qa/               # QA eğitim, değerlendirme ve inference kodları
+│   ├── hybrid_engine/        # Eksik madde, risk skorlama ve çelişki kuralları
+│   └── api/                  # FastAPI backend endpoints
+├── frontend/                 # Web arayüzü (React veya Streamlit)
+├── tests/                    # Birim ve entegrasyon testleri (sentetik çelişkili sözleşmeler dahil)
+├── docs/                     # Mimari notlar, etiketleme rehberi, deney sonuçları
+├── YOL_HARITASI.md           # Bu yol haritası
+└── requirements.txt
+```
+
+---
+
+## ⚠️ En Sık Yapılan Hatalar (Bunlardan Kaçının!)
+
+1. **Veri setini büyütmeden modele geçmek:** 500 karışık ve kötü etiketli cümle yerine, tutarlı etiketlenmiş 50 temiz sözleşme çok daha iyi sonuç verir.
+2. **Gerçek müvekkil/kişi verisi yüklemek:** Her zaman isimleri, TC kimlik ve adresleri sahte verilerle değiştirin.
+3. **Çelişki tespitini sadece LLM/DL'ye bırakmak:** "Madde 2'de 100.000 TL, Madde 8'de 120.000 TL" gibi sayısal ve tarihsel çelişkileri kural motoru %100 kesinlikle yakalar; hibrit yaklaşımın gücü buradadır.
+4. **Tek kişinin kod yazıp diğerinin sunum yapması:** Jüride bireysel soru sorulur; ikiniz de hem `ner` hem `hybrid_engine` kodunu okuyup açıklayabiliyor olmalısınız.
+
+---
+
+### 🚀 Bugün İlk Adım Olarak Ne Yapalım?
+1. Hangi **2–3 sözleşme türüyle** başlayacağınıza karar verin (örn. Kira + NDA + İş).
+2. Kişi A ve Kişi B rollerini aranızda seçin.
+3. Bir sonraki adımda isterseniz klasör yapısını, `requirements.txt` dosyasını ve **Faz 1 için NER Etiketleme Rehberi**ni birlikte oluşturalım.
