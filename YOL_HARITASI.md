@@ -119,7 +119,7 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Kullanıcının veya sistemin sözleşmeye sorduğu soruların cevabını metin içinden bulan QA modelini eğitmek.
 
 - **Kişi A (Ana Sorumlu):**
-  - [ ] Türkçe genel QA veri seti (örn. TQuAD / XQuAD-tr gibi açık Türkçe QA verileri) ile **ön-eğitim/transfer learning** yapıp ardından kendi hazırladığınız **hukuk QA verisiyle fine-tune** edin. *(`src/models/qa/train.py` ve `notebooks/faz4_qa_colab_egitim.ipynb` hazır; Colab T4 GPU üzerinde genişletilmiş hukuk QA verisiyle eğitim çalıştırılacak.)*
+  - [ ] Türkçe genel QA veri seti (örn. TQuAD / XQuAD-tr gibi açık Türkçe QA verileri) ile **ön-eğitim/transfer learning** yapıp ardından kendi hazırladığınız **hukuk QA verisiyle fine-tune** edin. *(`src/models/qa/train.py`, `notebooks/faz4_qa_colab_egitim.ipynb` ve 36 sözleşme / 216 soru-cevaplık `data/annotated/legal_qa_squad.json` hazır; Colab T4 GPU üzerinde eğitim çalıştırılacak.)*
   - [x] Uzun sözleşmelerde BERT'in 512 token sınırını aşmamak için **Sliding Window (`stride`)** ve **Retriever + Reader** yapısını kurun (`src/models/qa/retriever.py`, `src/models/qa/dataset_utils.py`, `src/models/qa/qa_inference.py`).
   - [x] **Exact Match (EM)** ve **F1** metriklerini hesaplayın (`src/models/qa/metrics.py` ve `tests/test_qa.py`).
 - **Kişi B:**

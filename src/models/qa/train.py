@@ -34,7 +34,7 @@ from src.models.qa.metrics import evaluate_qa_predictions
 
 DEFAULT_BASE_MODEL = "dbmdz/bert-base-turkish-cased"
 DEFAULT_TURKISH_QA_MODEL = "savasy/bert-base-turkish-squad"
-DEFAULT_LEGAL_QA_PATH = Path("data/annotated/sample_qa_squad.json")
+DEFAULT_LEGAL_QA_PATH = Path("data/annotated/legal_qa_squad.json")
 
 
 @dataclass

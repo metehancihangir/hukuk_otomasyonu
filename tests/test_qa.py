@@ -29,12 +29,15 @@ from src.models.qa import (
     run_standard_audit,
     split_qa_examples_by_document,
 )
+from src.data_prep.anonymizer import anonymize_contract_text
+from src.data_prep.validate_dataset import validate_qa_dataset
 from src.models.qa.dataset_utils import QAExample
 from src.parser import Clause, parse_document
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT_DIR / "data" / "raw"
 SQUAD_SAMPLE_PATH = ROOT_DIR / "data" / "annotated" / "sample_qa_squad.json"
+LEGAL_QA_PATH = ROOT_DIR / "data" / "annotated" / "legal_qa_squad.json"
 NOTEBOOK_PATH = ROOT_DIR / "notebooks" / "faz4_qa_colab_egitim.ipynb"
 
 
@@ -417,11 +420,39 @@ def test_standard_audit_end_to_end_with_docx_and_raw_contracts(tmp_path: Path) -
     assert "İstanbul Çağlayan" in nda_by_id["nda_q12"].answer
 
 
+def test_expanded_legal_qa_dataset_is_valid_anonymized_and_splittable() -> None:
+    payload = json.loads(LEGAL_QA_PATH.read_text(encoding="utf-8"))
+    report = validate_qa_dataset(payload)
+    assert report.is_valid, report.errors
+    assert len(payload["data"]) >= 30
+    assert report.total_records >= 180
+
+    # KVKK kontrolü: hiçbir bağlamda maskelenmemiş kişisel veri (TCKN/IBAN/e-posta/tel) kalmamalı
+    for doc in payload["data"]:
+        for para in doc["paragraphs"]:
+            pii_res = anonymize_contract_text(para["context"], strict_tckn_checksum=False)
+            assert not pii_res.counts_by_label, (
+                f"{doc['id']} içinde maskelenmemiş PII bulundu: {pii_res.counts_by_label}"
+            )
+
+    examples = load_squad_examples(LEGAL_QA_PATH)
+    train, val, test = split_qa_examples_by_document(examples, seed=42)
+    train_docs = {e.doc_id for e in train}
+    val_docs = {e.doc_id for e in val}
+    test_docs = {e.doc_id for e in test}
+    assert train_docs and val_docs and test_docs
+    assert train_docs.isdisjoint(val_docs)
+    assert train_docs.isdisjoint(test_docs)
+    assert val_docs.isdisjoint(test_docs)
+    assert len(train) + len(val) + len(test) == len(examples)
+
+
 def test_training_config_and_colab_notebook_defaults() -> None:
     cfg = QATrainingConfig()
     assert cfg.max_length == 512
     assert cfg.doc_stride == 128
     assert cfg.per_device_train_batch_size == 16
+    assert cfg.train_file.endswith("legal_qa_squad.json")
 
     nb = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
     assert nb["nbformat"] == 4
@@ -429,4 +460,5 @@ def test_training_config_and_colab_notebook_defaults() -> None:
     assert len(code_cells) >= 4
     all_source = "\n".join("".join(c["source"]) for c in code_cells)
     assert "src.models.qa.train" in all_source
+    assert "legal_qa_squad.json" in all_source
     assert "run_standard_audit" in all_source
