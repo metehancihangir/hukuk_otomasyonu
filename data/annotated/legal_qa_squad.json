@@ -1,0 +1,2777 @@
+{
+  "version": "2.0.0",
+  "data": [
+    {
+      "id": "kira_doc_01",
+      "title": "Konut Kira Sözleşmesi - Kadıköy Standart",
+      "paragraphs": [
+        {
+          "context": "Kiraya Veren [TARAF_KV_01] ile Kiracı [TARAF_KR_01] arasında Kadıköy ilçesindeki 3+1 mesken, yalnızca konut olarak kullanılmak üzere kiraya verilmiştir. Aylık net kira bedeli 25.000 TL olup her ayın en geç 5. günü mesai bitimine kadar ödenecektir. Yeni kira döneminde artış oranı TÜİK tarafından açıklanan TÜFE on iki aylık ortalamalarını geçemez. Kiracı sözleşme imza tarihinde 50.000 TL tutarında depozito yatıracaktır. İşbu sözleşme 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı, dönem sonundan en az 15 gün önce yazılı bildirimde bulunarak sözleşmeyi feshedebilir. Uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_01_q1",
+              "question": "Aylık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "25.000 TL",
+                  "answer_start": 175
+                }
+              ]
+            },
+            {
+              "id": "kira_01_q2",
+              "question": "Kira bedeli hangi tarihe kadar ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 5. günü",
+                  "answer_start": 190
+                }
+              ]
+            },
+            {
+              "id": "kira_01_q3",
+              "question": "Depozito tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "50.000 TL",
+                  "answer_start": 379
+                }
+              ]
+            },
+            {
+              "id": "kira_01_q4",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.01.2026",
+                  "answer_start": 436
+                }
+              ]
+            },
+            {
+              "id": "kira_01_q5",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 528
+                }
+              ]
+            },
+            {
+              "id": "kira_01_q6",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 609
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_02",
+      "title": "Konut Kira Sözleşmesi - Çankaya Riskli",
+      "paragraphs": [
+        {
+          "context": "Ankara ili Çankaya ilçesindeki daire, Kiraya Veren [TARAF_KV_02] tarafından Kiracı [TARAF_KR_02] kullanımına mesken amacıyla tahsis edilmiştir. Aylık kira bedeli 20.000 TL olup her ayın 1. günü peşin ödenir. Ödemenin 5 gün gecikmesi halinde kalan tüm yılın kirası muaccel hale gelir ve aylık %10 gecikme faizi uygulanır. Yeni dönem kira bedeli Kiraya Veren'in tek taraflı olarak belirleyeceği oran üzerinden sınırsız artış ile güncellenecektir. Kiracı 100.000 TL güvence bedeli ödeyecektir. Sözleşme 01.03.2026 tarihinde yürürlüğe girer ve 1 yıl sürelidir. Uyuşmazlıklarda İzmir Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_02_q1",
+              "question": "Aylık kira ücreti kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "20.000 TL",
+                  "answer_start": 162
+                }
+              ]
+            },
+            {
+              "id": "kira_02_q2",
+              "question": "Geç ödeme halinde uygulanacak gecikme faizi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %10 gecikme faizi",
+                  "answer_start": 286
+                }
+              ]
+            },
+            {
+              "id": "kira_02_q3",
+              "question": "Kira artış oranı nasıl belirlenmiştir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kiraya Veren'in tek taraflı olarak belirleyeceği oran",
+                  "answer_start": 344
+                }
+              ]
+            },
+            {
+              "id": "kira_02_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "100.000 TL",
+                  "answer_start": 452
+                }
+              ]
+            },
+            {
+              "id": "kira_02_q5",
+              "question": "Kira sözleşmesi hangi tarihte yürürlüğe girer?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.03.2026",
+                  "answer_start": 500
+                }
+              ]
+            },
+            {
+              "id": "kira_02_q6",
+              "question": "Yetkili yargı mercii neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İzmir Mahkemeleri",
+                  "answer_start": 573
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_03",
+      "title": "İşyeri Kira Sözleşmesi - Beşiktaş Ofis",
+      "paragraphs": [
+        {
+          "context": "Malik [SIRKET_KV_03] ile Kiracı [SIRKET_KR_03] arasında Beşiktaş'ta bulunan 180 m2 bağımsız bölüm yazılım ofisi olarak kullanılmak üzere kiralanmıştır. Aylık brüt kira bedeli 75.000 TL olarak belirlenmiş olup her ayın 3. iş gününe kadar [IBAN_1] hesabına havale edilecektir. Sözleşme 15.02.2026 tarihinde başlar ve 3 yıl boyunca yürürlükte kalır. Kiracı, kiralanan ofisi Kiraya Veren'in yazılı izni olmaksızın kısmen veya tamamen alt kiraya veremez ve devredemez. Depozito bedeli 150.000 TL olarak vadeli hesapta tutulacaktır. Erken tahliye için 60 gün önceden noter ihtarı şarttır. İhtilaflarda İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_03_q1",
+              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "yazılım ofisi",
+                  "answer_start": 98
+                }
+              ]
+            },
+            {
+              "id": "kira_03_q2",
+              "question": "Aylık brüt kira tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "75.000 TL",
+                  "answer_start": 175
+                }
+              ]
+            },
+            {
+              "id": "kira_03_q3",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 315
+                }
+              ]
+            },
+            {
+              "id": "kira_03_q4",
+              "question": "Alt kiralama veya devir yasağı var mıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "yazılı izni olmaksızın kısmen veya tamamen alt kiraya veremez ve devredemez",
+                  "answer_start": 387
+                }
+              ]
+            },
+            {
+              "id": "kira_03_q5",
+              "question": "Erken tahliye bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "60 gün",
+                  "answer_start": 546
+                }
+              ]
+            },
+            {
+              "id": "kira_03_q6",
+              "question": "İhtilaflarda hangi mahkeme yetkilidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Çağlayan Mahkemeleri",
+                  "answer_start": 596
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_04",
+      "title": "Eşyalı Konut Kira Sözleşmesi - Karşıyaka",
+      "paragraphs": [
+        {
+          "context": "İzmir Karşıyaka'da yer alan eşyalı 2+1 daire, Kiraya Veren [TARAF_KV_04] ile Kiracı [TARAF_KR_04] arasında 01.06.2026 başlangıç tarihli olarak 12 ay süreyle kiralanmıştır. Aylık kira tutarı 32.500 TL'dir ve her ayın en geç 10. günü ödenir. Eşya hasarlarına karşı alınan depozito 65.000 TL tutarındadır. Kira ödemesinin gecikmesi durumunda günlük %0,2 gecikme cezası işletilir. Taraflar sözleşmeyi yenilemek istemezse 30 gün önce yazılı bildirim yapmalıdır. Uyuşmazlıkların çözümünde İzmir Karşıyaka Mahkemeleri ve İcra Müdürlükleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_04_q1",
+              "question": "Sözleşme ne zaman başlamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.06.2026",
+                  "answer_start": 107
+                }
+              ]
+            },
+            {
+              "id": "kira_04_q2",
+              "question": "Kira sözleşmesi kaç ay sürelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "12 ay",
+                  "answer_start": 143
+                }
+              ]
+            },
+            {
+              "id": "kira_04_q3",
+              "question": "Aylık kira tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "32.500 TL",
+                  "answer_start": 190
+                }
+              ]
+            },
+            {
+              "id": "kira_04_q4",
+              "question": "Eşya depozitosu kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "65.000 TL",
+                  "answer_start": 279
+                }
+              ]
+            },
+            {
+              "id": "kira_04_q5",
+              "question": "Ödeme gecikmesinde hangi ceza uygulanır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "günlük %0,2 gecikme cezası",
+                  "answer_start": 339
+                }
+              ]
+            },
+            {
+              "id": "kira_04_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İzmir Karşıyaka Mahkemeleri ve İcra Müdürlükleri",
+                  "answer_start": 483
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_05",
+      "title": "Mağaza ve Dükkan Kira Sözleşmesi - Nilüfer",
+      "paragraphs": [
+        {
+          "context": "Bursa Nilüfer ilçesindeki cadde üzeri dükkan, Kiraya Veren [TARAF_KV_05] tarafından Kiracı [SIRKET_KR_05] adına perakende satış mağazası olarak kullanılmak üzere kiraya verilmiştir. Sözleşme 01.09.2026 tarihinde başlayıp 5 yıl sürecektir. Aylık net kira 90.000 TL olup her ayın 1'i ile 5'i arasında ödenir. Yıllık artış TÜFE on iki aylık ortalaması esas alınarak yapılır. Kiracı 180.000 TL banka teminat mektubu şeklinde güvence bedeli sunacaktır. Kiracı üçüncü kişilere devir yapamaz. Uyuşmazlıklarda Bursa Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_05_q1",
+              "question": "Dükkanın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "perakende satış mağazası",
+                  "answer_start": 112
+                }
+              ]
+            },
+            {
+              "id": "kira_05_q2",
+              "question": "Kira süresi kaç yıldır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 221
+                }
+              ]
+            },
+            {
+              "id": "kira_05_q3",
+              "question": "Aylık net kira bedeli nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "90.000 TL",
+                  "answer_start": 254
+                }
+              ]
+            },
+            {
+              "id": "kira_05_q4",
+              "question": "Yıllık kira artışı neye göre yapılır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "TÜFE on iki aylık ortalaması",
+                  "answer_start": 320
+                }
+              ]
+            },
+            {
+              "id": "kira_05_q5",
+              "question": "Güvence bedeli tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "180.000 TL",
+                  "answer_start": 379
+                }
+              ]
+            },
+            {
+              "id": "kira_05_q6",
+              "question": "Uyuşmazlıklarda yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Bursa Mahkemeleri",
+                  "answer_start": 502
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_06",
+      "title": "Depo ve Lojistik Alan Kira Sözleşmesi - Gebze",
+      "paragraphs": [
+        {
+          "context": "Kocaeli Gebze Organize Sanayi Bölgesi'ndeki 1.200 m2 kapalı depo, [SIRKET_KV_06] ile [SIRKET_KR_06] arasında depolama ve lojistik faaliyetleri amacıyla 2 yıl süreyle kiralanmıştır. Başlangıç tarihi 01.04.2026 olarak belirlenmiştir. Aylık kira bedeli 240.000 TL + KDV olup her ayın 7. gününe kadar ödenir. Kiracı 480.000 TL tutarında depozito yatırır. Kira bedelinin zamanında ödenmemesi halinde aylık %4 gecikme faizi uygulanır. Sözleşme bitiminden 45 gün önce bildirim yapılmazsa sözleşme aynı koşullarla 1 yıl uzar. Yetkili merci Gebze Mahkemeleri ve İcra Daireleridir.",
+          "qas": [
+            {
+              "id": "kira_06_q1",
+              "question": "Kiralanan deponun kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "depolama ve lojistik faaliyetleri",
+                  "answer_start": 109
+                }
+              ]
+            },
+            {
+              "id": "kira_06_q2",
+              "question": "Sözleşme süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 152
+                }
+              ]
+            },
+            {
+              "id": "kira_06_q3",
+              "question": "Aylık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "240.000 TL",
+                  "answer_start": 250
+                }
+              ]
+            },
+            {
+              "id": "kira_06_q4",
+              "question": "Depozito tutarı kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "480.000 TL",
+                  "answer_start": 312
+                }
+              ]
+            },
+            {
+              "id": "kira_06_q5",
+              "question": "Geç ödeme faiz oranı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %4 gecikme faizi",
+                  "answer_start": 395
+                }
+              ]
+            },
+            {
+              "id": "kira_06_q6",
+              "question": "Sözleşme yenilememe bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "45 gün",
+                  "answer_start": 449
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_07",
+      "title": "Öğrenci Konut Kira Sözleşmesi - Eskişehir",
+      "paragraphs": [
+        {
+          "context": "Eskişehir Tepebaşı ilçesinde bulunan 1+1 daire, Kiraya Veren [TARAF_KV_07] tarafından Kiracı [TARAF_KR_07] kullanımına öğrenci konutu olarak 10 ay süreyle kiraya verilmiştir. Sözleşme 15.09.2026 tarihinde yürürlüğe girecektir. Aylık kira 14.000 TL olup her ayın en geç 15. günü banka hesabına yatırılacaktır. Depozito bedeli 14.000 TL'dir ve hasarsız teslimde 7 gün içinde iade edilir. Kiracı daireyi başka bir öğrenciye devredemez veya alt kiraya veremez. Fesih için en az 20 gün önceden yazılı bildirim gerekir. Eskişehir Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_07_q1",
+              "question": "Kira sözleşmesinin süresi kaç aydır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 ay",
+                  "answer_start": 141
+                }
+              ]
+            },
+            {
+              "id": "kira_07_q2",
+              "question": "Sözleşme hangi tarihte yürürlüğe girecektir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15.09.2026",
+                  "answer_start": 184
+                }
+              ]
+            },
+            {
+              "id": "kira_07_q3",
+              "question": "Aylık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "14.000 TL",
+                  "answer_start": 238
+                }
+              ]
+            },
+            {
+              "id": "kira_07_q4",
+              "question": "Depozito kaç gün içinde iade edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 gün",
+                  "answer_start": 360
+                }
+              ]
+            },
+            {
+              "id": "kira_07_q5",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "20 gün",
+                  "answer_start": 474
+                }
+              ]
+            },
+            {
+              "id": "kira_07_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Eskişehir Mahkemeleri",
+                  "answer_start": 514
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_08",
+      "title": "Sezonluk Villa Kira Sözleşmesi - Bodrum",
+      "paragraphs": [
+        {
+          "context": "Muğla Bodrum ilçesindeki müstakil villa, [TARAF_KV_08] ile [TARAF_KR_08] arasında yazlık konut amacıyla 01.05.2026 tarihinden itibaren 6 ay süreyle kiralanmıştır. Aylık kira bedeli 110.000 TL olup her ayın 1. günü ödenir. Kiracı girişte 110.000 TL güvenlik depozitosu öder. Villanın günlük veya haftalık olarak üçüncü kişilere alt kiralanması kesinlikle yasaktır; ihlal halinde 200.000 TL cezai şart uygulanır. Uyuşmazlıklarda Bodrum Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_08_q1",
+              "question": "Villa kira başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.05.2026",
+                  "answer_start": 104
+                }
+              ]
+            },
+            {
+              "id": "kira_08_q2",
+              "question": "Kira süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6 ay",
+                  "answer_start": 135
+                }
+              ]
+            },
+            {
+              "id": "kira_08_q3",
+              "question": "Aylık villa kira bedeli nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "110.000 TL",
+                  "answer_start": 181
+                }
+              ]
+            },
+            {
+              "id": "kira_08_q4",
+              "question": "Alt kiralama yasağı ihlalinde cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "200.000 TL",
+                  "answer_start": 378
+                }
+              ]
+            },
+            {
+              "id": "kira_08_q5",
+              "question": "Ödeme hangi gün yapılmalıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın 1. günü",
+                  "answer_start": 197
+                }
+              ]
+            },
+            {
+              "id": "kira_08_q6",
+              "question": "Yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Bodrum Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 427
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_09",
+      "title": "Plaza Ofis Kira Sözleşmesi - Maslak",
+      "paragraphs": [
+        {
+          "context": "İstanbul Sarıyer Maslak bölgesindeki A sınıfı plaza ofisi, [SIRKET_KV_09] tarafından [SIRKET_KR_09] şirketine genel merkez ofisi olarak kullanılmak üzere kiraya verilmiştir. Kira başlangıcı 01.07.2026 olup sözleşme süresi 4 yıldır. Aylık kira bedeli 165.000 TL olarak kararlaştırılmış, ödeme günü her ayın en geç 2. iş günü olarak belirlenmiştir. Güvence bedeli üç aylık kira karşılığı 495.000 TL olarak tahsil edilmiştir. Yıllık kira artışı TÜFE on iki aylık ortalaması ile sınırlıdır. Erken fesih için 90 gün önce noter kanalıyla bildirim yapılmalıdır. İstanbul Merkez Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_09_q1",
+              "question": "Taşınmazın kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "genel merkez ofisi",
+                  "answer_start": 110
+                }
+              ]
+            },
+            {
+              "id": "kira_09_q2",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.07.2026",
+                  "answer_start": 190
+                }
+              ]
+            },
+            {
+              "id": "kira_09_q3",
+              "question": "Kira sözleşmesi kaç yıl sürelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "4 yıl",
+                  "answer_start": 222
+                }
+              ]
+            },
+            {
+              "id": "kira_09_q4",
+              "question": "Aylık kira tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "165.000 TL",
+                  "answer_start": 250
+                }
+              ]
+            },
+            {
+              "id": "kira_09_q5",
+              "question": "Güvence bedeli kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "495.000 TL",
+                  "answer_start": 386
+                }
+              ]
+            },
+            {
+              "id": "kira_09_q6",
+              "question": "Erken fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "90 gün",
+                  "answer_start": 504
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_10",
+      "title": "Konut Kira Sözleşmesi - Antalya Muratpaşa",
+      "paragraphs": [
+        {
+          "context": "Antalya Muratpaşa'daki 3+1 mesken, Kiraya Veren [TARAF_KV_10] ile Kiracı [TARAF_KR_10] arasında 10.08.2026 tarihinde başlamak üzere 1 yıl süreyle akdedilmiştir. Aylık kira 28.000 TL olup her ayın en geç 8. günü ödenir. Depozito bedeli 56.000 TL'dir. Ödemenin 10 günden fazla gecikmesi durumunda aylık %3 gecikme faizi işletilir. Kira artış oranı TÜFE on iki aylık ortalamasını aşamaz. Kiracı taşınmazı konut dışı ticari amaçla kullanamaz. Uyuşmazlıklarda Antalya Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_10_q1",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10.08.2026",
+                  "answer_start": 96
+                }
+              ]
+            },
+            {
+              "id": "kira_10_q2",
+              "question": "Aylık kira tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "28.000 TL",
+                  "answer_start": 172
+                }
+              ]
+            },
+            {
+              "id": "kira_10_q3",
+              "question": "Kira ödemesi en geç hangi gün yapılmalıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 8. günü",
+                  "answer_start": 187
+                }
+              ]
+            },
+            {
+              "id": "kira_10_q4",
+              "question": "Depozito tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "56.000 TL",
+                  "answer_start": 235
+                }
+              ]
+            },
+            {
+              "id": "kira_10_q5",
+              "question": "Gecikme faizi oranı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %3 gecikme faizi",
+                  "answer_start": 295
+                }
+              ]
+            },
+            {
+              "id": "kira_10_q6",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Antalya Mahkemeleri",
+                  "answer_start": 455
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_11",
+      "title": "Atölye ve İmalathane Kira Sözleşmesi - İkitelli",
+      "paragraphs": [
+        {
+          "context": "İstanbul Başakşehir İkitelli Sanayi Sitesi'ndeki 450 m2 atölye, [TARAF_KV_11] ile [SIRKET_KR_11] arasında mobilya üretimi amacıyla 01.10.2026 tarihinde başlamak üzere 3 yıl süreyle kiralanmıştır. Aylık kira bedeli 62.000 TL'dir ve her ayın 4. günü ödenir. Kiracı 124.000 TL depozito ödeyecektir. Kira artışı her yıl Ekim ayında TÜİK TÜFE on iki aylık ortalaması oranında yapılır. Kiracı işyerini üçüncü şahıslara devredemez. Fesih ihbar süresi 30 gün olarak belirlenmiştir. Küçükçekmece Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_11_q1",
+              "question": "Atölyenin kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "mobilya üretimi",
+                  "answer_start": 106
+                }
+              ]
+            },
+            {
+              "id": "kira_11_q2",
+              "question": "Sözleşme süresi kaç yıldır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 167
+                }
+              ]
+            },
+            {
+              "id": "kira_11_q3",
+              "question": "Aylık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "62.000 TL",
+                  "answer_start": 214
+                }
+              ]
+            },
+            {
+              "id": "kira_11_q4",
+              "question": "Depozito bedeli kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "124.000 TL",
+                  "answer_start": 263
+                }
+              ]
+            },
+            {
+              "id": "kira_11_q5",
+              "question": "Fesih ihbar süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 444
+                }
+              ]
+            },
+            {
+              "id": "kira_11_q6",
+              "question": "Yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Küçükçekmece Mahkemeleri",
+                  "answer_start": 474
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_12",
+      "title": "Klinik ve Muayenehane Kira Sözleşmesi - Nişantaşı",
+      "paragraphs": [
+        {
+          "context": "İstanbul Şişli Nişantaşı'ndaki 220 m2 bağımsız bölüm, [TARAF_KV_12] tarafından [TARAF_KR_12] adına diş kliniği ve sağlık muayenehanesi olarak kullanılmak üzere kiraya verilmiştir. Sözleşme 01.11.2026 tarihinde başlar ve 5 yıl geçerlidir. Aylık kira tutarı 135.000 TL olup her ayın en geç 5. günü ödenir. Güvence bedeli 270.000 TL'dir. Ödemenin gecikmesi halinde aylık %2,5 gecikme faizi uygulanır. Kiracı en az 60 gün önce yazılı bildirimle sözleşmeyi feshedebilir. İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_12_q1",
+              "question": "Bağımsız bölümün kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "diş kliniği ve sağlık muayenehanesi",
+                  "answer_start": 99
+                }
+              ]
+            },
+            {
+              "id": "kira_12_q2",
+              "question": "Sözleşme kaç yıl geçerlidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 220
+                }
+              ]
+            },
+            {
+              "id": "kira_12_q3",
+              "question": "Aylık kira bedeli nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "135.000 TL",
+                  "answer_start": 256
+                }
+              ]
+            },
+            {
+              "id": "kira_12_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "270.000 TL",
+                  "answer_start": 319
+                }
+              ]
+            },
+            {
+              "id": "kira_12_q5",
+              "question": "Geç ödeme halinde uygulanacak faiz nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %2,5 gecikme faizi",
+                  "answer_start": 362
+                }
+              ]
+            },
+            {
+              "id": "kira_12_q6",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "60 gün",
+                  "answer_start": 411
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_13",
+      "title": "Konut Kira Sözleşmesi - Üsküdar Riskli Tek Taraflı",
+      "paragraphs": [
+        {
+          "context": "İstanbul Üsküdar'daki 2+1 konut, Kiraya Veren [TARAF_KV_13] ile Kiracı [TARAF_KR_13] arasında 01.12.2026 tarihinde başlamak üzere 1 yıl süreyle imzalanmıştır. Aylık kira bedeli 27.500 TL olup her ayın 2. günü ödenir. Kiracı 82.500 TL depozito ödeyecektir. Kiraya Veren hiçbir gerekçe göstermeksizin 7 gün içinde tek taraflı fesih ve tahliye talep edebilir. Gecikme halinde aylık %12 gecikme faizi ve 50.000 TL cezai şart uygulanır. Uyuşmazlıklarda İstanbul Anadolu Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_13_q1",
+              "question": "Aylık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "27.500 TL",
+                  "answer_start": 177
+                }
+              ]
+            },
+            {
+              "id": "kira_13_q2",
+              "question": "Depozito tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "82.500 TL",
+                  "answer_start": 224
+                }
+              ]
+            },
+            {
+              "id": "kira_13_q3",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.12.2026",
+                  "answer_start": 94
+                }
+              ]
+            },
+            {
+              "id": "kira_13_q4",
+              "question": "Tek taraflı fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 gün",
+                  "answer_start": 299
+                }
+              ]
+            },
+            {
+              "id": "kira_13_q5",
+              "question": "Gecikme halinde uygulanacak faiz ve ceza nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %12 gecikme faizi ve 50.000 TL cezai şart",
+                  "answer_start": 373
+                }
+              ]
+            },
+            {
+              "id": "kira_13_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri",
+                  "answer_start": 448
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_14",
+      "title": "Kafe ve Restoran Kira Sözleşmesi - Moda",
+      "paragraphs": [
+        {
+          "context": "Kadıköy Moda'daki bahçeli zemin kat işyeri, [TARAF_KV_14] ile [SIRKET_KR_14] arasında kafe ve restoran işletmesi olarak kullanılmak üzere 01.05.2026 tarihinden itibaren 3 yıl süreyle kiralanmıştır. Aylık net kira bedeli 85.000 TL olup her ayın en geç 6. günü ödenir. Kiracı 170.000 TL depozito yatırmıştır. Kira artış oranı TÜFE on iki aylık ortalaması olarak uygulanır. Kiracı işletmeyi Kiraya Veren'in yazılı onayı olmadan devredemez. Sözleşme bitiminden 45 gün önce bildirim yapılmazsa yenilenir. Yetkili mahkeme İstanbul Anadolu Mahkemeleridir.",
+          "qas": [
+            {
+              "id": "kira_14_q1",
+              "question": "İşyerinin kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kafe ve restoran işletmesi",
+                  "answer_start": 86
+                }
+              ]
+            },
+            {
+              "id": "kira_14_q2",
+              "question": "Aylık net kira bedeli nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "85.000 TL",
+                  "answer_start": 220
+                }
+              ]
+            },
+            {
+              "id": "kira_14_q3",
+              "question": "Kira ödemesi hangi güne kadar yapılır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "her ayın en geç 6. günü",
+                  "answer_start": 235
+                }
+              ]
+            },
+            {
+              "id": "kira_14_q4",
+              "question": "Depozito tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "170.000 TL",
+                  "answer_start": 274
+                }
+              ]
+            },
+            {
+              "id": "kira_14_q5",
+              "question": "Bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "45 gün",
+                  "answer_start": 457
+                }
+              ]
+            },
+            {
+              "id": "kira_14_q6",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri",
+                  "answer_start": 516
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_15",
+      "title": "Konut Kira Sözleşmesi - Trabzon Ortahisar",
+      "paragraphs": [
+        {
+          "context": "Trabzon Ortahisar'daki 3+1 daire, Kiraya Veren [TARAF_KV_15] ile Kiracı [TARAF_KR_15] arasında 15.01.2026 başlangıç tarihli ve 1 yıl süreli olarak konut amacıyla kiralanmıştır. Aylık kira bedeli 18.500 TL olup her ayın en geç 5. günü ödenecektir. Depozito bedeli 37.000 TL olarak banka hesabına bloke edilmiştir. Yeni dönem artışı TÜİK TÜFE on iki aylık ortalamasını geçemez. Kiracı tahliye talebinde en az 15 gün önce yazılı bildirim yapacaktır. Trabzon Mahkemeleri ve İcra Daireleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_15_q1",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15.01.2026",
+                  "answer_start": 95
+                }
+              ]
+            },
+            {
+              "id": "kira_15_q2",
+              "question": "Aylık kira tutarı kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "18.500 TL",
+                  "answer_start": 195
+                }
+              ]
+            },
+            {
+              "id": "kira_15_q3",
+              "question": "Depozito bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "37.000 TL",
+                  "answer_start": 263
+                }
+              ]
+            },
+            {
+              "id": "kira_15_q4",
+              "question": "Kira artış oranı nasıl belirlenmiştir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "TÜİK TÜFE on iki aylık ortalamasını geçemez",
+                  "answer_start": 331
+                }
+              ]
+            },
+            {
+              "id": "kira_15_q5",
+              "question": "Tahliye bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 407
+                }
+              ]
+            },
+            {
+              "id": "kira_15_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Trabzon Mahkemeleri ve İcra Daireleri",
+                  "answer_start": 447
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_16",
+      "title": "Paylaşımlı Ofis Kira Sözleşmesi - Teknopark Ankara",
+      "paragraphs": [
+        {
+          "context": "Ankara ODTÜ Teknokent yerleşkesindeki 60 m2 Ar-Ge ofisi, [SIRKET_KV_16] ile [SIRKET_KR_16] arasında yazılım ve yapay zeka Ar-Ge çalışmaları amacıyla 01.02.2026 tarihinden itibaren 2 yıl süreyle kiralanmıştır. Aylık kira bedeli 42.000 TL olup her ayın 10. gününe kadar ödenir. Güvence bedeli 84.000 TL'dir. Ödeme gecikmesinde aylık %3,5 gecikme faizi uygulanır. Taraflar 30 gün önceden yazılı bildirimle sözleşmeyi sonlandırabilir. Uyuşmazlıklarda Ankara Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_16_q1",
+              "question": "Ofisin kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "yazılım ve yapay zeka Ar-Ge çalışmaları",
+                  "answer_start": 100
+                }
+              ]
+            },
+            {
+              "id": "kira_16_q2",
+              "question": "Kira süresi kaç yıldır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 180
+                }
+              ]
+            },
+            {
+              "id": "kira_16_q3",
+              "question": "Aylık kira bedeli nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "42.000 TL",
+                  "answer_start": 227
+                }
+              ]
+            },
+            {
+              "id": "kira_16_q4",
+              "question": "Güvence bedeli tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "84.000 TL",
+                  "answer_start": 291
+                }
+              ]
+            },
+            {
+              "id": "kira_16_q5",
+              "question": "Geç ödeme faizi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "aylık %3,5 gecikme faizi",
+                  "answer_start": 325
+                }
+              ]
+            },
+            {
+              "id": "kira_16_q6",
+              "question": "Yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ankara Mahkemeleri",
+                  "answer_start": 447
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_17",
+      "title": "Konut Kira Sözleşmesi - Gaziantep Şehitkamil",
+      "paragraphs": [
+        {
+          "context": "Gaziantep Şehitkamil'deki 4+1 mesken, [TARAF_KV_17] tarafından [TARAF_KR_17] kiracısına aile konutu olarak kullanılmak üzere 01.08.2026 tarihinden başlamak üzere 2 yıl süreyle kiraya verilmiştir. Aylık net kira 22.000 TL olup her ayın en geç 7. günü ödenir. Kiracı 44.000 TL depozito ödeyecektir. Kiracı taşınmazı üçüncü kişilere alt kiraya veremez. Yıllık kira artışı yasal TÜFE tavan oranına tabidir. Fesih bildirimi en az 30 gün önceden yapılır. Gaziantep Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_17_q1",
+              "question": "Sözleşme başlangıç tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.08.2026",
+                  "answer_start": 125
+                }
+              ]
+            },
+            {
+              "id": "kira_17_q2",
+              "question": "Kira sözleşmesi süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 162
+                }
+              ]
+            },
+            {
+              "id": "kira_17_q3",
+              "question": "Aylık net kira bedeli nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "22.000 TL",
+                  "answer_start": 211
+                }
+              ]
+            },
+            {
+              "id": "kira_17_q4",
+              "question": "Depozito tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "44.000 TL",
+                  "answer_start": 265
+                }
+              ]
+            },
+            {
+              "id": "kira_17_q5",
+              "question": "Alt kiralama yasağı var mıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "taşınmazı üçüncü kişilere alt kiraya veremez",
+                  "answer_start": 304
+                }
+              ]
+            },
+            {
+              "id": "kira_17_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Gaziantep Mahkemeleri",
+                  "answer_start": 449
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kira_doc_18",
+      "title": "Tarım Arazisi ve Sera Kira Sözleşmesi - Mersin",
+      "paragraphs": [
+        {
+          "context": "Mersin Tarsus ilçesindeki 8 dönümlük modern sera alanı, [TARAF_KV_18] ile [SIRKET_KR_18] arasında tarımsal üretim amacıyla 01.03.2026 tarihinde başlamak üzere 5 yıl süreyle kiralanmıştır. Yıllık kira bedeli 360.000 TL olup iki eşit taksitte Mart ve Eylül aylarının 15. günü ödenir. Depozito bedeli 120.000 TL'dir. Erken fesih için en az 90 gün önce noter ihtarnamesi gönderilmelidir. Ödemelerin gecikmesi halinde aylık %4 gecikme faizi uygulanır. Mersin Tarsus Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "kira_18_q1",
+              "question": "Kiralanan arazinin kullanım amacı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "tarımsal üretim",
+                  "answer_start": 98
+                }
+              ]
+            },
+            {
+              "id": "kira_18_q2",
+              "question": "Kira sözleşmesi kaç yıl sürelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 159
+                }
+              ]
+            },
+            {
+              "id": "kira_18_q3",
+              "question": "Yıllık kira bedeli ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "360.000 TL",
+                  "answer_start": 207
+                }
+              ]
+            },
+            {
+              "id": "kira_18_q4",
+              "question": "Depozito bedeli kaç TL'dir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "120.000 TL",
+                  "answer_start": 298
+                }
+              ]
+            },
+            {
+              "id": "kira_18_q5",
+              "question": "Erken fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "90 gün",
+                  "answer_start": 337
+                }
+              ]
+            },
+            {
+              "id": "kira_18_q6",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Mersin Tarsus Mahkemeleri",
+                  "answer_start": 447
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_01",
+      "title": "Gizlilik Sözleşmesi (NDA) - Yazılım İş Birliği",
+      "paragraphs": [
+        {
+          "context": "İşbu Gizlilik Sözleşmesi [SIRKET_A_01] ile [SIRKET_B_01] arasında 10.02.2026 tarihinde akdedilmiştir. Taraflar arasında paylaşılan kaynak kodlar, yazılım mimarisi, müşteri listeleri ve ticari sırlar Gizli Bilgi kapsamındadır. Kamuya mal olmuş bilgiler ile mahkeme kararı gereği açıklanması gereken veriler gizlilik istisnasıdır. Gizlilik yükümlülüğü sözleşmenin sona ermesinden itibaren 3 yıl süreyle devam eder. Sözleşme bitiminde tüm kopyalar 15 gün içinde iade veya imha edilecektir. İhlal halinde 150.000 TL cezai şart uygulanacaktır. İşbu sözleşme Türk Hukukuna tabi olup uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_01_q1",
+              "question": "Sözleşme hangi tarihte yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10.02.2026",
+                  "answer_start": 66
+                }
+              ]
+            },
+            {
+              "id": "nda_01_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kaynak kodlar, yazılım mimarisi, müşteri listeleri ve ticari sırlar",
+                  "answer_start": 131
+                }
+              ]
+            },
+            {
+              "id": "nda_01_q3",
+              "question": "Hangi bilgiler gizlilik yükümlülüğünün istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kamuya mal olmuş bilgiler ile mahkeme kararı gereği açıklanması gereken veriler",
+                  "answer_start": 226
+                }
+              ]
+            },
+            {
+              "id": "nda_01_q4",
+              "question": "Gizlilik yükümlülüğü sözleşme bitiminden sonra kaç yıl devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 387
+                }
+              ]
+            },
+            {
+              "id": "nda_01_q5",
+              "question": "Gizli belgeler kaç gün içinde iade veya imha edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 445
+                }
+              ]
+            },
+            {
+              "id": "nda_01_q6",
+              "question": "Gizlilik ihlali halinde uygulanacak cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "150.000 TL",
+                  "answer_start": 501
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_02",
+      "title": "Gizlilik Sözleşmesi (NDA) - Riskli Tek Taraflı",
+      "paragraphs": [
+        {
+          "context": "İşbu sözleşme [SIRKET_A_02] ile [SIRKET_B_02] arasında 01.04.2026 tarihinde imzalanmıştır. Paylaşılan tüm teknik veriler gizli bilgi sayılır. Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı olarak bilgi paylaşımını durdurabilir ve paylaşılan geliştirme sonuçları üzerindeki tüm fikri mülkiyet hakları devredilmiş sayılır. Bilgi Alan gizli bilgileri süresiz olarak korumakla yükümlüdür ve kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır. İhlal durumunda 250.000 TL cezai şart uygulanacaktır. Uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_02_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.04.2026",
+                  "answer_start": 55
+                }
+              ]
+            },
+            {
+              "id": "nda_02_q2",
+              "question": "Fikri mülkiyet hakları konusunda nasıl bir düzenleme vardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "tüm fikri mülkiyet hakları devredilmiş sayılır",
+                  "answer_start": 280
+                }
+              ]
+            },
+            {
+              "id": "nda_02_q3",
+              "question": "Gizlilik yükümlülüğü ne kadar süre devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "süresiz",
+                  "answer_start": 355
+                }
+              ]
+            },
+            {
+              "id": "nda_02_q4",
+              "question": "Tazminat sorumluluğunun sınırı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "sınırsız tazmin sorumluluğu",
+                  "answer_start": 416
+                }
+              ]
+            },
+            {
+              "id": "nda_02_q5",
+              "question": "Cezai şart tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "250.000 TL",
+                  "answer_start": 467
+                }
+              ]
+            },
+            {
+              "id": "nda_02_q6",
+              "question": "Uyuşmazlıklarda yetkili merci neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "ISTAC Tahkim Merkezi",
+                  "answer_start": 521
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_03",
+      "title": "Karşılıklı Gizlilik Sözleşmesi - Yatırımcı Görüşmesi",
+      "paragraphs": [
+        {
+          "context": "Yatırımcı [FON_03] ile Girişim [SIRKET_03] arasında 20.01.2026 tarihinde karşılıklı gizlilik sözleşmesi imzalanmıştır. Finansal tablolar, büyüme projeksiyonları, değerleme raporları ve ürün yol haritası Gizli Bilgi sayılır. Bilgi Alan, gizli bilgileri yazılı onay olmaksızın üçüncü kişilere paylaşamaz. Gizlilik süresi sözleşme bitiminden sonra 5 yıl olarak belirlenmiştir. İade veya imha süresi 10 gün olup tarafların mevcut fikri mülkiyet hakları kendilerinde saklı kalır. İhlal halinde 500.000 TL cezai şart ödenir. Sözleşme Türk Hukukuna tabidir ve Ankara Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_03_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "20.01.2026",
+                  "answer_start": 52
+                }
+              ]
+            },
+            {
+              "id": "nda_03_q2",
+              "question": "Gizli bilgi neleri içerir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Finansal tablolar, büyüme projeksiyonları, değerleme raporları ve ürün yol haritası",
+                  "answer_start": 119
+                }
+              ]
+            },
+            {
+              "id": "nda_03_q3",
+              "question": "Gizlilik süresi kaç yıldır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 345
+                }
+              ]
+            },
+            {
+              "id": "nda_03_q4",
+              "question": "Belgelerin iade veya imha süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 gün",
+                  "answer_start": 396
+                }
+              ]
+            },
+            {
+              "id": "nda_03_q5",
+              "question": "Cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "500.000 TL",
+                  "answer_start": 489
+                }
+              ]
+            },
+            {
+              "id": "nda_03_q6",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ankara Mahkemeleri",
+                  "answer_start": 553
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_04",
+      "title": "Tedarikçi Gizlilik Sözleşmesi - Otomotiv Yan Sanayi",
+      "paragraphs": [
+        {
+          "context": "Ana Sanayi [SIRKET_A_04] ile Tedarikçi [SIRKET_B_04] arasında 05.03.2026 tarihinde yürürlüğe giren işbu sözleşme kapsamındaki CAD çizimleri, kalıp tasarımları, üretim reçeteleri ve birim maliyet tabloları Gizli Bilgi olarak tanımlanır. Tedarikçi, gizli bilgileri yalnızca teklif hazırlama ve üretim amacıyla kullanabilir, alt yüklenicilere yazılı izin olmadan aktaramaz. Gizlilik yükümlülüğü 7 yıl süreyle geçerlidir. Sözleşme feshinde 14 gün içinde tüm dijital ve basılı kopyalar imha edilecektir. İhlal halinde 750.000 TL cezai şart ödenir. Bursa Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_04_q1",
+              "question": "Sözleşme yürürlük tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "05.03.2026",
+                  "answer_start": 62
+                }
+              ]
+            },
+            {
+              "id": "nda_04_q2",
+              "question": "Gizli bilgi tanımına neler dahildir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "CAD çizimleri, kalıp tasarımları, üretim reçeteleri ve birim maliyet tabloları",
+                  "answer_start": 126
+                }
+              ]
+            },
+            {
+              "id": "nda_04_q3",
+              "question": "Gizlilik yükümlülüğü kaç yıl geçerlidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 yıl",
+                  "answer_start": 392
+                }
+              ]
+            },
+            {
+              "id": "nda_04_q4",
+              "question": "Kopyalar kaç gün içinde imha edilecektir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "14 gün",
+                  "answer_start": 436
+                }
+              ]
+            },
+            {
+              "id": "nda_04_q5",
+              "question": "Gizlilik ihlalinde cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "750.000 TL",
+                  "answer_start": 513
+                }
+              ]
+            },
+            {
+              "id": "nda_04_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Bursa Mahkemeleri",
+                  "answer_start": 543
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_05",
+      "title": "Danışmanlık Gizlilik Sözleşmesi - Hukuk ve Finans",
+      "paragraphs": [
+        {
+          "context": "Müşteri [SIRKET_A_05] ile Danışman [DANISMAN_05] arasında 12.05.2026 tarihinde imzalanan gizlilik taahhütnamesi gereğince vergi kayıtları, denetim raporları ve personel ücret listeleri Gizli Bilgi niteliğindedir. Danışmanın sözleşme öncesinde hukuka uygun biçimde bildiği veriler gizlilik istisnasıdır. Gizlilik yükümlülüğü danışmanlık ilişkisinin bitiminden itibaren 4 yıl devam eder. Taraflar 30 gün önceden yazılı bildirimle sözleşmeyi feshedebilir. İhlal durumunda 100.000 TL cezai şart uygulanır. Türk Hukuku uygulanır ve İzmir Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_05_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "12.05.2026",
+                  "answer_start": 58
+                }
+              ]
+            },
+            {
+              "id": "nda_05_q2",
+              "question": "Gizlilik yükümlülüğünün istisnası nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "sözleşme öncesinde hukuka uygun biçimde bildiği veriler",
+                  "answer_start": 224
+                }
+              ]
+            },
+            {
+              "id": "nda_05_q3",
+              "question": "Gizlilik yükümlülüğü kaç yıl devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "4 yıl",
+                  "answer_start": 368
+                }
+              ]
+            },
+            {
+              "id": "nda_05_q4",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 395
+                }
+              ]
+            },
+            {
+              "id": "nda_05_q5",
+              "question": "İhlal halinde cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "100.000 TL",
+                  "answer_start": 469
+                }
+              ]
+            },
+            {
+              "id": "nda_05_q6",
+              "question": "Sözleşmede uygulanacak hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Hukuku",
+                  "answer_start": 502
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_06",
+      "title": "Yapay Zeka Veri Paylaşımı NDA - Sağlık Teknolojileri",
+      "paragraphs": [
+        {
+          "context": "Araştırma Merkezi [KURUM_A_06] ile Teknoloji Firması [SIRKET_B_06] arasında 18.06.2026 tarihinde akdedilen sözleşmede anonimleştirilmiş medikal veri setleri, model ağırlıkları ve eğitim protokolleri Gizli Bilgi sayılır. Bilgi Alan, verileri üçüncü taraf bulut servislerine aktaramaz. Gizlilik süresi 5 yıl olup fesih halinde tüm veri kopyaları 7 gün içinde güvenli şekilde silinecektir. Fikri mülkiyet hakları her iki tarafın kendi katkısı oranında saklı kalır. İhlal halinde 400.000 TL cezai şart ödenir. Uyuşmazlıklarda İstanbul Anadolu Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_06_q1",
+              "question": "Sözleşme hangi tarihte akdedilmiştir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "18.06.2026",
+                  "answer_start": 76
+                }
+              ]
+            },
+            {
+              "id": "nda_06_q2",
+              "question": "Gizli bilgi kapsamındaki unsurlar nelerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "anonimleştirilmiş medikal veri setleri, model ağırlıkları ve eğitim protokolleri",
+                  "answer_start": 118
+                }
+              ]
+            },
+            {
+              "id": "nda_06_q3",
+              "question": "Gizlilik süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 300
+                }
+              ]
+            },
+            {
+              "id": "nda_06_q4",
+              "question": "Veri kopyaları kaç gün içinde silinecektir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 gün",
+                  "answer_start": 344
+                }
+              ]
+            },
+            {
+              "id": "nda_06_q5",
+              "question": "İhlal cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "400.000 TL",
+                  "answer_start": 476
+                }
+              ]
+            },
+            {
+              "id": "nda_06_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri",
+                  "answer_start": 522
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_07",
+      "title": "Şirket Birleşme ve Devralma (M&A) NDA",
+      "paragraphs": [
+        {
+          "context": "Satıcı [HOLDING_A_07] ile Alıcı Adayı [YATIRIM_B_07] arasında 01.07.2026 tarihinde imzalanan işbu sözleşme, veri odasında (data room) paylaşılan ticari sözleşmeler, borç-alacak listeleri ve marka değerlemelerini kapsar. Kamu otoritelerinin bağlayıcı emriyle yapılan açıklamalar istisnadır. Gizlilik yükümlülüğü 5 yıl süreyle bağlayıcıdır. Görüşmelerin sonlanması halinde tüm belgeler 10 gün içinde iade edilir. Gizlilik ihlali halinde 1.000.000 TL cezai şart ödenir. Uyuşmazlıklarda ISTAC Tahkim Merkezi münhasıran yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_07_q1",
+              "question": "Sözleşme ne zaman imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.07.2026",
+                  "answer_start": 62
+                }
+              ]
+            },
+            {
+              "id": "nda_07_q2",
+              "question": "Hangi açıklamalar gizlilik istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kamu otoritelerinin bağlayıcı emriyle yapılan açıklamalar",
+                  "answer_start": 220
+                }
+              ]
+            },
+            {
+              "id": "nda_07_q3",
+              "question": "Gizlilik yükümlülüğü kaç yıl bağlayıcıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 311
+                }
+              ]
+            },
+            {
+              "id": "nda_07_q4",
+              "question": "Belgeler kaç gün içinde iade edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 gün",
+                  "answer_start": 384
+                }
+              ]
+            },
+            {
+              "id": "nda_07_q5",
+              "question": "Gizlilik ihlali cezai şartı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "1.000.000 TL",
+                  "answer_start": 435
+                }
+              ]
+            },
+            {
+              "id": "nda_07_q6",
+              "question": "Yetkili uyuşmazlık çözüm mercii neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "ISTAC Tahkim Merkezi",
+                  "answer_start": 483
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_08",
+      "title": "Serbest Yazılımcı (Freelancer) Gizlilik Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "İşveren [SIRKET_A_08] ile Yüklenici [TARAF_B_08] arasında 25.02.2026 tarihinde yürürlüğe giren sözleşme kapsamında API anahtarları, veritabanı şemaları ve uygulama kaynak kodları Gizli Bilgi kabul edilir. Yüklenici gizli bilgileri proje bitiminden itibaren 2 yıl boyunca saklı tutacaktır. Proje tesliminden sonra en geç 5 gün içinde yerel bilgisayardaki tüm kopyalar silinecektir. Yüklenicinin fesih bildirim süresi 15 gün olarak kararlaştırılmıştır. İhlal halinde 75.000 TL cezai şart uygulanır. İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_08_q1",
+              "question": "Sözleşme yürürlük tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "25.02.2026",
+                  "answer_start": 58
+                }
+              ]
+            },
+            {
+              "id": "nda_08_q2",
+              "question": "Gizli bilgi neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "API anahtarları, veritabanı şemaları ve uygulama kaynak kodları",
+                  "answer_start": 115
+                }
+              ]
+            },
+            {
+              "id": "nda_08_q3",
+              "question": "Gizlilik yükümlülüğü kaç yıl sürer?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 257
+                }
+              ]
+            },
+            {
+              "id": "nda_08_q4",
+              "question": "Yerel kopyalar kaç gün içinde silinecektir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 gün",
+                  "answer_start": 320
+                }
+              ]
+            },
+            {
+              "id": "nda_08_q5",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 416
+                }
+              ]
+            },
+            {
+              "id": "nda_08_q6",
+              "question": "Cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "75.000 TL",
+                  "answer_start": 465
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_09",
+      "title": "Üniversite-Sanayi Ar-Ge İş Birliği NDA",
+      "paragraphs": [
+        {
+          "context": "[UNIVERSITE_09] ile [SANAYI_09] arasında 14.09.2026 tarihinde imzalanan işbu gizlilik sözleşmesi TÜBİTAK destekli proje kapsamındaki laboratuvar deney sonuçları, patent taslakları ve prototip çizimlerini koruma altına alır. Bilimsel yayın onayı alınan akademik makaleler istisna kapsamındadır. Gizlilik yükümlülüğü proje kapanışından sonra 4 yıl geçerlidir. İade ve imha süresi 20 gün olarak belirlenmiştir. İhlal halinde 200.000 TL cezai şart ödenir. Türk Hukuku geçerli olup Ankara Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_09_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "14.09.2026",
+                  "answer_start": 41
+                }
+              ]
+            },
+            {
+              "id": "nda_09_q2",
+              "question": "Hangi içerikler gizlilik istisnası kapsamındadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Bilimsel yayın onayı alınan akademik makaleler",
+                  "answer_start": 224
+                }
+              ]
+            },
+            {
+              "id": "nda_09_q3",
+              "question": "Gizlilik yükümlülüğü kaç yıl geçerlidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "4 yıl",
+                  "answer_start": 340
+                }
+              ]
+            },
+            {
+              "id": "nda_09_q4",
+              "question": "İade ve imha süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "20 gün",
+                  "answer_start": 378
+                }
+              ]
+            },
+            {
+              "id": "nda_09_q5",
+              "question": "İhlal halinde uygulanacak cezai şart nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "200.000 TL",
+                  "answer_start": 422
+                }
+              ]
+            },
+            {
+              "id": "nda_09_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ankara Mahkemeleri",
+                  "answer_start": 477
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_10",
+      "title": "E-Ticaret Pazarlama Ajansı Gizlilik Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "Marka [SIRKET_A_10] ile Ajans [AJANS_B_10] arasında 03.04.2026 tarihinde imzalanan sözleşmede reklam bütçeleri, müşteri segmentasyonu, satış dönüşüm oranları ve kampanya stratejileri Gizli Bilgi olarak kabul edilir. Ajans bu bilgileri rakip firmalarla paylaşamaz. Gizlilik süresi sözleşme bitiminden itibaren 2 yıl devam eder. Sözleşme sona erdiğinde erişim yetkileri ve dosyalar 7 gün içinde teslim veya imha edilir. İhlal halinde 120.000 TL cezai şart uygulanır. Uyuşmazlıklarda İstanbul Anadolu Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_10_q1",
+              "question": "Sözleşme imza tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "03.04.2026",
+                  "answer_start": 52
+                }
+              ]
+            },
+            {
+              "id": "nda_10_q2",
+              "question": "Gizli bilgi kapsamındaki veriler nelerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "reklam bütçeleri, müşteri segmentasyonu, satış dönüşüm oranları ve kampanya stratejileri",
+                  "answer_start": 94
+                }
+              ]
+            },
+            {
+              "id": "nda_10_q3",
+              "question": "Gizlilik süresi kaç yıldır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2 yıl",
+                  "answer_start": 309
+                }
+              ]
+            },
+            {
+              "id": "nda_10_q4",
+              "question": "Dosyalar kaç gün içinde teslim veya imha edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 gün",
+                  "answer_start": 380
+                }
+              ]
+            },
+            {
+              "id": "nda_10_q5",
+              "question": "Cezai şart miktarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "120.000 TL",
+                  "answer_start": 432
+                }
+              ]
+            },
+            {
+              "id": "nda_10_q6",
+              "question": "Yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Anadolu Mahkemeleri",
+                  "answer_start": 481
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_11",
+      "title": "İnsan Kaynakları ve Çalışan Gizlilik Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "İşveren [SIRKET_A_11] ile Çalışan [TARAF_B_11] arasında 01.08.2026 tarihinde akdedilen işbu gizlilik eki uyarınca müşteri portföyü, fiyatlandırma algoritmaları ve şirket içi operasyonel kılavuzlar Gizli Bilgi sayılır. Çalışanın işten ayrılması halinde gizlilik yükümlülüğü 3 yıl süreyle devam eder. İş akdinin sona ermesiyle birlikte tüm kurumsal belgeler 3 gün içinde teslim edilmelidir. İhlal durumunda 90.000 TL cezai şart uygulanacaktır. Uyuşmazlıklarda Kocaeli Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_11_q1",
+              "question": "Sözleşme hangi tarihte akdedilmiştir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "01.08.2026",
+                  "answer_start": 56
+                }
+              ]
+            },
+            {
+              "id": "nda_11_q2",
+              "question": "Gizli bilgi olarak sayılan unsurlar nelerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "müşteri portföyü, fiyatlandırma algoritmaları ve şirket içi operasyonel kılavuzlar",
+                  "answer_start": 114
+                }
+              ]
+            },
+            {
+              "id": "nda_11_q3",
+              "question": "İşten ayrılma sonrası gizlilik kaç yıl devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 273
+                }
+              ]
+            },
+            {
+              "id": "nda_11_q4",
+              "question": "Kurumsal belgeler kaç gün içinde teslim edilmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 gün",
+                  "answer_start": 356
+                }
+              ]
+            },
+            {
+              "id": "nda_11_q5",
+              "question": "İhlal cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "90.000 TL",
+                  "answer_start": 405
+                }
+              ]
+            },
+            {
+              "id": "nda_11_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kocaeli Mahkemeleri",
+                  "answer_start": 458
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_12",
+      "title": "Savunma ve Havacılık Alt Yüklenici NDA",
+      "paragraphs": [
+        {
+          "context": "Ana Yüklenici [SIRKET_A_12] ile Alt Yüklenici [SIRKET_B_12] arasında 15.10.2026 tarihinde imzalanan sözleşme kapsamında teknik şartnameler, test verileri, elektronik devre şemaları ve yazılım kodları Gizli Bilgi olarak korunur. Gizlilik yükümlülüğü sözleşme bitiminden sonra 10 yıl boyunca geçerlidir. Sözleşme feshinde tüm materyaller 5 gün içinde tutanakla iade edilir. Gizlilik ihlali halinde 2.000.000 TL cezai şart tahsil edilir. Türk Hukuku uygulanır ve Ankara Mahkemeleri münhasıran yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_12_q1",
+              "question": "Sözleşme imza tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15.10.2026",
+                  "answer_start": 69
+                }
+              ]
+            },
+            {
+              "id": "nda_12_q2",
+              "question": "Gizlilik yükümlülüğü kaç yıl geçerlidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 yıl",
+                  "answer_start": 275
+                }
+              ]
+            },
+            {
+              "id": "nda_12_q3",
+              "question": "Materyaller kaç gün içinde iade edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 gün",
+                  "answer_start": 336
+                }
+              ]
+            },
+            {
+              "id": "nda_12_q4",
+              "question": "Cezai şart tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "2.000.000 TL",
+                  "answer_start": 396
+                }
+              ]
+            },
+            {
+              "id": "nda_12_q5",
+              "question": "Uygulanacak hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Hukuku",
+                  "answer_start": 435
+                }
+              ]
+            },
+            {
+              "id": "nda_12_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ankara Mahkemeleri",
+                  "answer_start": 460
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_13",
+      "title": "SaaS Müşteri Veri Gizliliği Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "Hizmet Sağlayıcı [SIRKET_A_13] ile Kurumsal Müşteri [SIRKET_B_13] arasında 02.11.2026 tarihinde yürürlüğe giren sözleşmede bulut sistemine yüklenen finansal kayıtlar, kullanıcı verileri ve işlem logları Gizli Bilgi kapsamındadır. Yasal düzenleyici kurumların yazılı talepleri istisnadır. Gizlilik süresi sözleşme bitiminden itibaren 3 yıl olup fesih bildirim süresi 30 gün olarak kararlaştırılmıştır. Fesih sonrasında müşteri verileri 15 gün içinde kalıcı olarak imha edilir. İhlal halinde 300.000 TL cezai şart ödenir. İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_13_q1",
+              "question": "Sözleşme ne zaman yürürlüğe girmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "02.11.2026",
+                  "answer_start": 75
+                }
+              ]
+            },
+            {
+              "id": "nda_13_q2",
+              "question": "Gizlilik istisnası nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Yasal düzenleyici kurumların yazılı talepleri",
+                  "answer_start": 230
+                }
+              ]
+            },
+            {
+              "id": "nda_13_q3",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 366
+                }
+              ]
+            },
+            {
+              "id": "nda_13_q4",
+              "question": "Müşteri verileri kaç gün içinde imha edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 435
+                }
+              ]
+            },
+            {
+              "id": "nda_13_q5",
+              "question": "Cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "300.000 TL",
+                  "answer_start": 490
+                }
+              ]
+            },
+            {
+              "id": "nda_13_q6",
+              "question": "Yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Çağlayan Mahkemeleri",
+                  "answer_start": 520
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_14",
+      "title": "Uluslararası Distribütörlük NDA - Yabancı Hukuk Riskli",
+      "paragraphs": [
+        {
+          "context": "Üretici [SIRKET_A_14] ile Distribütör [SIRKET_B_14] arasında 22.07.2026 tarihinde imzalanan işbu gizlilik sözleşmesi bayilik fiyat listeleri, tedarikçi sözleşmeleri ve bölgesel satış hedeflerini kapsar. Distribütör gizli bilgileri yazılı izin almadan üçüncü kişilere aktaramaz. Gizlilik yükümlülüğü 5 yıl devam eder ve sözleşme bitiminde belgeler 30 gün içinde iade edilir. İhlal durumunda 350.000 TL cezai şart uygulanır. Sözleşmeye yabancı hukuk uygulanacak olup uyuşmazlıklarda ICC Tahkim Merkezi yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_14_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "22.07.2026",
+                  "answer_start": 61
+                }
+              ]
+            },
+            {
+              "id": "nda_14_q2",
+              "question": "Gizlilik yükümlülüğü kaç yıl devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 299
+                }
+              ]
+            },
+            {
+              "id": "nda_14_q3",
+              "question": "Belgeler kaç gün içinde iade edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "30 gün",
+                  "answer_start": 347
+                }
+              ]
+            },
+            {
+              "id": "nda_14_q4",
+              "question": "Cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "350.000 TL",
+                  "answer_start": 390
+                }
+              ]
+            },
+            {
+              "id": "nda_14_q5",
+              "question": "Sözleşmede uygulanacak hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "yabancı hukuk",
+                  "answer_start": 434
+                }
+              ]
+            },
+            {
+              "id": "nda_14_q6",
+              "question": "Yetkili tahkim mercii neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "ICC Tahkim Merkezi",
+                  "answer_start": 481
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_15",
+      "title": "Mimarlık ve İnşaat Projesi Gizlilik Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "Proje Sahibi [SIRKET_A_15] ile Mimarlık Ofisi [OFIS_B_15] arasında 08.05.2026 tarihinde akdedilen sözleşmede avan projeler, statik hesaplamalar, ihale keşif bedelleri ve arsa geliştirme planları Gizli Bilgi sayılır. Kamuya açık imar planları gizlilik istisnasıdır. Gizlilik yükümlülüğü proje tamamlandıktan sonra 3 yıl sürer. Proje iptali halinde tüm çizimler 10 gün içinde iade edilir. İhlal halinde 180.000 TL cezai şart ödenir. Uyuşmazlıklarda Antalya Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_15_q1",
+              "question": "Sözleşme hangi tarihte akdedilmiştir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "08.05.2026",
+                  "answer_start": 67
+                }
+              ]
+            },
+            {
+              "id": "nda_15_q2",
+              "question": "Gizli bilgi tanımı neleri kapsar?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "avan projeler, statik hesaplamalar, ihale keşif bedelleri ve arsa geliştirme planları",
+                  "answer_start": 109
+                }
+              ]
+            },
+            {
+              "id": "nda_15_q3",
+              "question": "Hangi bilgiler gizlilik istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kamuya açık imar planları",
+                  "answer_start": 216
+                }
+              ]
+            },
+            {
+              "id": "nda_15_q4",
+              "question": "Gizlilik yükümlülüğü kaç yıl sürer?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 313
+                }
+              ]
+            },
+            {
+              "id": "nda_15_q5",
+              "question": "Çizimler kaç gün içinde iade edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 gün",
+                  "answer_start": 360
+                }
+              ]
+            },
+            {
+              "id": "nda_15_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Antalya Mahkemeleri",
+                  "answer_start": 447
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_16",
+      "title": "Fintech Ödeme Sistemleri Entegrasyon NDA",
+      "paragraphs": [
+        {
+          "context": "Ödeme Kuruluşu [FINTECH_A_16] ile Üye İşyeri [SIRKET_B_16] arasında 19.03.2026 tarihinde imzalanan sözleşmede entegrasyon dokümanları, güvenlik sertifikaları, komisyon oranları ve işlem hacmi istatistikleri Gizli Bilgi kabul edilir. Gizlilik süresi sözleşme bitiminden itibaren 5 yıl boyunca devam eder. Fesih halinde taraflar 15 gün önceden bildirim yapar ve tüm dokümanlar 10 gün içinde imha edilir. İhlal halinde 500.000 TL cezai şart uygulanır. İstanbul Çağlayan Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_16_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "19.03.2026",
+                  "answer_start": 68
+                }
+              ]
+            },
+            {
+              "id": "nda_16_q2",
+              "question": "Gizlilik süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "5 yıl",
+                  "answer_start": 278
+                }
+              ]
+            },
+            {
+              "id": "nda_16_q3",
+              "question": "Fesih bildirim süresi kaç gündür?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "15 gün",
+                  "answer_start": 327
+                }
+              ]
+            },
+            {
+              "id": "nda_16_q4",
+              "question": "Dokümanlar kaç gün içinde imha edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "10 gün",
+                  "answer_start": 375
+                }
+              ]
+            },
+            {
+              "id": "nda_16_q5",
+              "question": "İhlal halinde cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "500.000 TL",
+                  "answer_start": 416
+                }
+              ]
+            },
+            {
+              "id": "nda_16_q6",
+              "question": "Yetkili mahkeme hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Çağlayan Mahkemeleri",
+                  "answer_start": 449
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_17",
+      "title": "İlaç ve Biyoteknoloji Klinik Araştırma NDA",
+      "paragraphs": [
+        {
+          "context": "Sponsor [SIRKET_A_17] ile Araştırma Kuruluşu [KURUM_B_17] arasında 11.09.2026 tarihinde yürürlüğe giren sözleşmede formülasyon verileri, klinik deney protokolleri ve biyoeşdeğerlik raporları Gizli Bilgi kapsamındadır. Sağlık Bakanlığının zorunlu bildirim talepleri istisnadır. Gizlilik yükümlülüğü 8 yıl süreyle geçerlidir. Sözleşme sona erdiğinde tüm örnekler ve kayıtlar 14 gün içinde iade veya imha edilir. İhlal halinde 900.000 TL cezai şart uygulanır. İzmir Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_17_q1",
+              "question": "Sözleşme yürürlük tarihi nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "11.09.2026",
+                  "answer_start": 67
+                }
+              ]
+            },
+            {
+              "id": "nda_17_q2",
+              "question": "Gizlilik istisnası nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Sağlık Bakanlığının zorunlu bildirim talepleri",
+                  "answer_start": 218
+                }
+              ]
+            },
+            {
+              "id": "nda_17_q3",
+              "question": "Gizlilik yükümlülüğü kaç yıl geçerlidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "8 yıl",
+                  "answer_start": 298
+                }
+              ]
+            },
+            {
+              "id": "nda_17_q4",
+              "question": "Kayıtlar kaç gün içinde iade veya imha edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "14 gün",
+                  "answer_start": 373
+                }
+              ]
+            },
+            {
+              "id": "nda_17_q5",
+              "question": "Cezai şart tutarı ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "900.000 TL",
+                  "answer_start": 424
+                }
+              ]
+            },
+            {
+              "id": "nda_17_q6",
+              "question": "Yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İzmir Mahkemeleri",
+                  "answer_start": 457
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nda_doc_18",
+      "title": "Medya ve Yapım Şirketi Senaryo Gizlilik Sözleşmesi",
+      "paragraphs": [
+        {
+          "context": "Yapım Şirketi [YAPIM_A_18] ile Senarist [TARAF_B_18] arasında 28.08.2026 tarihinde imzalanan işbu sözleşmede dizi senaryoları, karakter öyküleri, oyuncu kadrosu ve yayın bütçesi Gizli Bilgi olarak tanımlanır. Yapım yayına girdikten sonra kamuoyuna duyurulan tanıtım bilgileri istisnadır. Gizlilik yükümlülüğü 3 yıl devam eder. Sözleşme bitiminde taslak metinler 7 gün içinde teslim edilir. Fikri mülkiyet hakları ayrıca düzenlenecek eser sözleşmesine tabidir. İhlal halinde 160.000 TL cezai şart ödenir. İstanbul Anadolu Mahkemeleri yetkilidir.",
+          "qas": [
+            {
+              "id": "nda_18_q1",
+              "question": "Sözleşme hangi tarihte imzalanmıştır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "28.08.2026",
+                  "answer_start": 62
+                }
+              ]
+            },
+            {
+              "id": "nda_18_q2",
+              "question": "Gizli bilgi tanımı neleri kapsamaktadır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "dizi senaryoları, karakter öyküleri, oyuncu kadrosu ve yayın bütçesi",
+                  "answer_start": 109
+                }
+              ]
+            },
+            {
+              "id": "nda_18_q3",
+              "question": "Hangi bilgiler gizlilik istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kamuoyuna duyurulan tanıtım bilgileri",
+                  "answer_start": 238
+                }
+              ]
+            },
+            {
+              "id": "nda_18_q4",
+              "question": "Gizlilik yükümlülüğü kaç yıl devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 309
+                }
+              ]
+            },
+            {
+              "id": "nda_18_q5",
+              "question": "Taslak metinler kaç gün içinde teslim edilir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "7 gün",
+                  "answer_start": 362
+                }
+              ]
+            },
+            {
+              "id": "nda_18_q6",
+              "question": "Cezai şart tutarı nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "160.000 TL",
+                  "answer_start": 474
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

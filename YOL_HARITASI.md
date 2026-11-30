@@ -119,11 +119,11 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Kullanıcının veya sistemin sözleşmeye sorduğu soruların cevabını metin içinden bulan QA modelini eğitmek.
 
 - **Kişi A (Ana Sorumlu):**
-  - [ ] Türkçe genel QA veri seti (örn. TQuAD / XQuAD-tr gibi açık Türkçe QA verileri) ile **ön-eğitim/transfer learning** yapıp ardından kendi hazırladığınız **hukuk QA verisiyle fine-tune** edin (bu adım küçük veri setinde performansı ciddi artırır).
-  - [ ] Uzun sözleşmelerde BERT'in 512 token sınırını aşmamak için **Sliding Window (`stride`)** veya **önce ilgili maddeyi bul → sonra QA modeline ver** (Retriever + Reader) yapısını kurun.
-  - [ ] **Exact Match (EM)** ve **F1** metriklerini hesaplayın.
+  - [ ] Türkçe genel QA veri seti (örn. TQuAD / XQuAD-tr gibi açık Türkçe QA verileri) ile **ön-eğitim/transfer learning** yapıp ardından kendi hazırladığınız **hukuk QA verisiyle fine-tune** edin. *(`src/models/qa/train.py`, `notebooks/faz4_qa_colab_egitim.ipynb` ve 36 sözleşme / 216 soru-cevaplık `data/annotated/legal_qa_squad.json` hazır; Colab T4 GPU üzerinde eğitim çalıştırılacak.)*
+  - [x] Uzun sözleşmelerde BERT'in 512 token sınırını aşmamak için **Sliding Window (`stride`)** ve **Retriever + Reader** yapısını kurun (`src/models/qa/retriever.py`, `src/models/qa/dataset_utils.py`, `src/models/qa/qa_inference.py`).
+  - [x] **Exact Match (EM)** ve **F1** metriklerini hesaplayın (`src/models/qa/metrics.py` ve `tests/test_qa.py`).
 - **Kişi B:**
-  - [ ] Sözleşme yüklendiğinde otomatik sorulacak **"Standart Hukuk Denetim Soruları"** listesini sisteme entegre edin (örn. *"Sözleşme süresi ne kadardır?"*, *"Cezai şart oranı nedir?"* → kullanıcı sormadan özet kart çıkar!).
+  - [x] Sözleşme yüklendiğinde otomatik sorulacak **"Standart Hukuk Denetim Soruları"** listesini sisteme entegre edin (`src/models/qa/standard_audit.py` — `data/annotated/qa_questions.yaml` ile otomatik tür tespiti ve özet kart üretimi + `python -m src.models.qa` CLI).
 - **Ne Öğreneceksiniz?** Extractive QA mantığı (`start_logits`, `end_logits`), 512 token limiti çözümü, Transfer Learning stratejisi.
 - **Çıktı (DoD):** Uzun sözleşmelerde bile soruya doğru madde ve karakter aralığıyla yanıt döndüren QA modülü.
 
