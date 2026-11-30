@@ -14,7 +14,7 @@ Bu rehber, Faz 3 kapsamında kodlanan NER pipeline'ını **Google Colab** üzeri
 - [plot_metrics.py](../src/models/ner/plot_metrics.py): `error_analysis.json` çıktısından `entity_f1_bar.png` ve `confusion_heatmap.png` grafiklerini üretir.
 - [augment_ner.py](../src/data_prep/augment_ner.py): Az örnekli varlık sınıfları için entity-swap yöntemiyle ek BIO kayıtları (`data/annotated/augmented_ner_bio.json`) üretir.
 - [dry_run_ner.py](../scripts/dry_run_ner.py): Tam Colab eğitimi öncesinde CPU üzerinde kısa adımlı (`--steps 10`) boru hattı doğrulaması yapar.
-- [ner_inference.py](../src/models/ner/ner_inference.py): Eğitilen modeli yükleyip Faz 2'deki `src/parser` çıktısı üzerinde madde madde varlık çıkarımı yapar.
+- [ner_inference.py](../src/models/ner/ner_inference.py): Eğitilen modeli yükleyip Faz 2'deki `src/parser` çıktısı üzerinde madde madde varlık çıkarımı yapar (kelime-bazlı subword hizalama, KVKK `[...]` yer tutucu filtreleme ve `--min-score` güven eşiği içerir).
 
 ---
 

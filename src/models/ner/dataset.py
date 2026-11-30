@@ -26,7 +26,7 @@ def load_label_mappings(
 
 def resolve_doc_group(record: Dict[str, Any]) -> str:
     """Data leakage'ı önlemek için kaydın ait olduğu belge grubunu çıkarır."""
-    for key in ("doc_id", "contract_id", "source_file"):
+    for key in ("source_doc_id", "doc_id", "contract_id", "source_file"):
         if record.get(key):
             return str(record[key])
     rec_id = str(record.get("id", "unknown"))
@@ -79,16 +79,21 @@ def split_by_document(
     else:
         train_groups, val_groups, test_groups = [groups[0]], [], []
 
-    def _collect(selected: Sequence[str]) -> List[Dict[str, Any]]:
+    def _collect(selected: Sequence[str], *, exclude_augmented: bool = False) -> List[Dict[str, Any]]:
         out: List[Dict[str, Any]] = []
         for g in selected:
-            out.extend(grouped[g])
+            items = grouped[g]
+            if exclude_augmented:
+                originals = [rec for rec in items if not rec.get("is_augmented")]
+                out.extend(originals if originals else items)
+            else:
+                out.extend(items)
         return out
 
     return {
-        "train": _collect(train_groups),
-        "validation": _collect(val_groups),
-        "test": _collect(test_groups),
+        "train": _collect(train_groups, exclude_augmented=False),
+        "validation": _collect(val_groups, exclude_augmented=True),
+        "test": _collect(test_groups, exclude_augmented=True),
     }
 
 

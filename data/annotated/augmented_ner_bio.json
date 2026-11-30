@@ -8870,6 +8870,8 @@
   {
     "id": "aug_kira_syn_001_m1_tarih_0",
     "doc_id": "aug_kira_syn_001_tarih_0",
+    "source_doc_id": "kira_syn_001",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Fatma Demir ile Kiracı Mehmet Kaya arasında 20.12.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -8916,6 +8918,8 @@
   {
     "id": "aug_kira_syn_001_m2_tutar_0",
     "doc_id": "aug_kira_syn_001_tutar_0",
+    "source_doc_id": "kira_syn_001",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 15.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -8958,6 +8962,8 @@
   {
     "id": "aug_kira_syn_001_m2_tutar_1",
     "doc_id": "aug_kira_syn_001_tutar_1",
+    "source_doc_id": "kira_syn_001",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 22.000 TL olup kiracı sözleşme başlangıcında 15.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9000,6 +9006,8 @@
   {
     "id": "aug_kira_syn_001_m4_cezai_sart_0",
     "doc_id": "aug_kira_syn_001_cezai_sart_0",
+    "source_doc_id": "kira_syn_001",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 50.000 TL sabit cezai şart uygulanacak olup uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -9048,6 +9056,8 @@
   {
     "id": "aug_kira_syn_001_m4_yetkili_mahkeme_0",
     "doc_id": "aug_kira_syn_001_yetkili_mahkeme_0",
+    "source_doc_id": "kira_syn_001",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -9094,6 +9104,8 @@
   {
     "id": "aug_kira_syn_002_m1_tarih_1",
     "doc_id": "aug_kira_syn_002_tarih_1",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Fatma Demir ile Kiracı Oğuzhan Doğan arasında 30.06.2026 tarihinde 1 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -9140,6 +9152,8 @@
   {
     "id": "aug_kira_syn_002_m2_tutar_2",
     "doc_id": "aug_kira_syn_002_tutar_2",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 25.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9182,6 +9196,8 @@
   {
     "id": "aug_kira_syn_002_m2_tutar_3",
     "doc_id": "aug_kira_syn_002_tutar_3",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 18.500 TL olup kiracı sözleşme başlangıcında 25.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9224,6 +9240,8 @@
   {
     "id": "aug_kira_syn_002_m4_cezai_sart_1",
     "doc_id": "aug_kira_syn_002_cezai_sart_1",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 50.000 TL sabit cezai şart uygulanacak olup uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -9272,6 +9290,8 @@
   {
     "id": "aug_kira_syn_002_m4_yetkili_mahkeme_1",
     "doc_id": "aug_kira_syn_002_yetkili_mahkeme_1",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -9318,6 +9338,8 @@
   {
     "id": "aug_kira_syn_002_m5_riskli_ifade_0",
     "doc_id": "aug_kira_syn_002_riskli_ifade_0",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde sebep göstermeksizin ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -9360,6 +9382,8 @@
   {
     "id": "aug_kira_syn_002_m5_riskli_ifade_1",
     "doc_id": "aug_kira_syn_002_riskli_ifade_1",
+    "source_doc_id": "kira_syn_002",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren tek taraflı olarak oranda artış yapar .",
     "tokens": [
@@ -9408,6 +9432,8 @@
   {
     "id": "aug_kira_syn_003_m1_tarih_2",
     "doc_id": "aug_kira_syn_003_tarih_2",
+    "source_doc_id": "kira_syn_003",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Ahmet Yılmaz ile Kiracı Deniz Polat arasında 20.12.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -9454,6 +9480,8 @@
   {
     "id": "aug_kira_syn_003_m2_tutar_4",
     "doc_id": "aug_kira_syn_003_tutar_4",
+    "source_doc_id": "kira_syn_003",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 100.000 TL olup kiracı sözleşme başlangıcında 120.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9496,6 +9524,8 @@
   {
     "id": "aug_kira_syn_003_m2_tutar_5",
     "doc_id": "aug_kira_syn_003_tutar_5",
+    "source_doc_id": "kira_syn_003",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 32.000 TL olup kiracı sözleşme başlangıcında 15.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9538,6 +9568,8 @@
   {
     "id": "aug_kira_syn_003_m4_cezai_sart_2",
     "doc_id": "aug_kira_syn_003_cezai_sart_2",
+    "source_doc_id": "kira_syn_003",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık kira bedelinin üç katı cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir .",
     "tokens": [
@@ -9586,6 +9618,8 @@
   {
     "id": "aug_kira_syn_003_m4_yetkili_mahkeme_2",
     "doc_id": "aug_kira_syn_003_yetkili_mahkeme_2",
+    "source_doc_id": "kira_syn_003",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -9632,6 +9666,8 @@
   {
     "id": "aug_kira_syn_004_m1_tarih_3",
     "doc_id": "aug_kira_syn_004_tarih_3",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Emre Aydın ile Kiracı Merve Özkan arasında 15.03.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -9678,6 +9714,8 @@
   {
     "id": "aug_kira_syn_004_m2_tutar_6",
     "doc_id": "aug_kira_syn_004_tutar_6",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 25.000 TL olup kiracı sözleşme başlangıcında 50.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9720,6 +9758,8 @@
   {
     "id": "aug_kira_syn_004_m2_tutar_7",
     "doc_id": "aug_kira_syn_004_tutar_7",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 22.000 TL olup kiracı sözleşme başlangıcında 200.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -9762,6 +9802,8 @@
   {
     "id": "aug_kira_syn_004_m4_cezai_sart_3",
     "doc_id": "aug_kira_syn_004_cezai_sart_3",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde toplam bedelin iki katı tutarında ceza uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri yetkilidir .",
     "tokens": [
@@ -9806,6 +9848,8 @@
   {
     "id": "aug_kira_syn_004_m4_yetkili_mahkeme_3",
     "doc_id": "aug_kira_syn_004_yetkili_mahkeme_3",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -9852,6 +9896,8 @@
   {
     "id": "aug_kira_syn_004_m5_riskli_ifade_2",
     "doc_id": "aug_kira_syn_004_riskli_ifade_2",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde sebep göstermeksizin ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -9894,6 +9940,8 @@
   {
     "id": "aug_kira_syn_004_m5_riskli_ifade_3",
     "doc_id": "aug_kira_syn_004_riskli_ifade_3",
+    "source_doc_id": "kira_syn_004",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren önceden bildirim yapmaksızın oranda artış yapar .",
     "tokens": [
@@ -9942,6 +9990,8 @@
   {
     "id": "aug_kira_syn_005_m1_tarih_4",
     "doc_id": "aug_kira_syn_005_tarih_4",
+    "source_doc_id": "kira_syn_005",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Fatma Demir ile Kiracı Merve Özkan arasında 20.12.2026 tarihinde 3 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -9988,6 +10038,8 @@
   {
     "id": "aug_kira_syn_005_m2_tutar_8",
     "doc_id": "aug_kira_syn_005_tutar_8",
+    "source_doc_id": "kira_syn_005",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 200.000 TL olup kiracı sözleşme başlangıcında 150.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10030,6 +10082,8 @@
   {
     "id": "aug_kira_syn_005_m2_tutar_9",
     "doc_id": "aug_kira_syn_005_tutar_9",
+    "source_doc_id": "kira_syn_005",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 18.500 TL olup kiracı sözleşme başlangıcında 200.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10072,6 +10126,8 @@
   {
     "id": "aug_kira_syn_005_m4_cezai_sart_4",
     "doc_id": "aug_kira_syn_005_cezai_sart_4",
+    "source_doc_id": "kira_syn_005",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde toplam bedelin iki katı tutarında ceza uygulanacak olup uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -10124,6 +10180,8 @@
   {
     "id": "aug_kira_syn_005_m4_yetkili_mahkeme_4",
     "doc_id": "aug_kira_syn_005_yetkili_mahkeme_4",
+    "source_doc_id": "kira_syn_005",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda Bursa Nöbetçi Mahkemeleri yetkilidir .",
     "tokens": [
@@ -10166,6 +10224,8 @@
   {
     "id": "aug_kira_syn_006_m1_tarih_5",
     "doc_id": "aug_kira_syn_006_tarih_5",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Emre Aydın ile Kiracı Selin Yıldız arasında 15.03.2026 tarihinde 3 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -10212,6 +10272,8 @@
   {
     "id": "aug_kira_syn_006_m2_tutar_10",
     "doc_id": "aug_kira_syn_006_tutar_10",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 100.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10254,6 +10316,8 @@
   {
     "id": "aug_kira_syn_006_m2_tutar_11",
     "doc_id": "aug_kira_syn_006_tutar_11",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 40.000 TL olup kiracı sözleşme başlangıcında 7.500 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10296,6 +10360,8 @@
   {
     "id": "aug_kira_syn_006_m4_cezai_sart_5",
     "doc_id": "aug_kira_syn_006_cezai_sart_5",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 10.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir .",
     "tokens": [
@@ -10338,6 +10404,8 @@
   {
     "id": "aug_kira_syn_006_m4_yetkili_mahkeme_5",
     "doc_id": "aug_kira_syn_006_yetkili_mahkeme_5",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -10384,6 +10452,8 @@
   {
     "id": "aug_kira_syn_006_m5_riskli_ifade_4",
     "doc_id": "aug_kira_syn_006_riskli_ifade_4",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde dilediği zaman ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -10426,6 +10496,8 @@
   {
     "id": "aug_kira_syn_006_m5_riskli_ifade_5",
     "doc_id": "aug_kira_syn_006_riskli_ifade_5",
+    "source_doc_id": "kira_syn_006",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren bildirimsiz şekilde oranda artış yapar .",
     "tokens": [
@@ -10472,6 +10544,8 @@
   {
     "id": "aug_kira_syn_007_m1_tarih_6",
     "doc_id": "aug_kira_syn_007_tarih_6",
+    "source_doc_id": "kira_syn_007",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Hüseyin Koç ile Kiracı Selin Yıldız arasında 30.06.2026 tarihinde 1 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -10518,6 +10592,8 @@
   {
     "id": "aug_kira_syn_007_m2_tutar_12",
     "doc_id": "aug_kira_syn_007_tutar_12",
+    "source_doc_id": "kira_syn_007",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 50.000 TL olup kiracı sözleşme başlangıcında 50.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10560,6 +10636,8 @@
   {
     "id": "aug_kira_syn_007_m2_tutar_13",
     "doc_id": "aug_kira_syn_007_tutar_13",
+    "source_doc_id": "kira_syn_007",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 32.000 TL olup kiracı sözleşme başlangıcında 25.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10602,6 +10680,8 @@
   {
     "id": "aug_kira_syn_007_m4_cezai_sart_6",
     "doc_id": "aug_kira_syn_007_cezai_sart_6",
+    "source_doc_id": "kira_syn_007",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde sözleşme bedelinin yüzde yirmisi oranında ceza uygulanacak olup uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -10652,6 +10732,8 @@
   {
     "id": "aug_kira_syn_007_m4_yetkili_mahkeme_6",
     "doc_id": "aug_kira_syn_007_yetkili_mahkeme_6",
+    "source_doc_id": "kira_syn_007",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -10698,6 +10780,8 @@
   {
     "id": "aug_kira_syn_008_m1_tarih_7",
     "doc_id": "aug_kira_syn_008_tarih_7",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Mustafa Çelik ile Kiracı Merve Özkan arasında 01.01.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -10744,6 +10828,8 @@
   {
     "id": "aug_kira_syn_008_m2_tutar_14",
     "doc_id": "aug_kira_syn_008_tutar_14",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 15.000 TL olup kiracı sözleşme başlangıcında 50.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10786,6 +10872,8 @@
   {
     "id": "aug_kira_syn_008_m2_tutar_15",
     "doc_id": "aug_kira_syn_008_tutar_15",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 55.000 TL olup kiracı sözleşme başlangıcında 7.500 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -10828,6 +10916,8 @@
   {
     "id": "aug_kira_syn_008_m4_cezai_sart_7",
     "doc_id": "aug_kira_syn_008_cezai_sart_7",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık kira bedelinin üç katı cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir .",
     "tokens": [
@@ -10876,6 +10966,8 @@
   {
     "id": "aug_kira_syn_008_m4_yetkili_mahkeme_7",
     "doc_id": "aug_kira_syn_008_yetkili_mahkeme_7",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -10922,6 +11014,8 @@
   {
     "id": "aug_kira_syn_008_m5_riskli_ifade_6",
     "doc_id": "aug_kira_syn_008_riskli_ifade_6",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde keyfi biçimde ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -10964,6 +11058,8 @@
   {
     "id": "aug_kira_syn_008_m5_riskli_ifade_7",
     "doc_id": "aug_kira_syn_008_riskli_ifade_7",
+    "source_doc_id": "kira_syn_008",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren koşulsuz olarak oranda artış yapar .",
     "tokens": [
@@ -11010,6 +11106,8 @@
   {
     "id": "aug_kira_syn_009_m1_tarih_8",
     "doc_id": "aug_kira_syn_009_tarih_8",
+    "source_doc_id": "kira_syn_009",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Zeynep Arslan ile Kiracı Burak Aksoy arasında 01.01.2026 tarihinde 5 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -11056,6 +11154,8 @@
   {
     "id": "aug_kira_syn_009_m2_tutar_16",
     "doc_id": "aug_kira_syn_009_tutar_16",
+    "source_doc_id": "kira_syn_009",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 35.000 TL olup kiracı sözleşme başlangıcında 150.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11098,6 +11198,8 @@
   {
     "id": "aug_kira_syn_009_m2_tutar_17",
     "doc_id": "aug_kira_syn_009_tutar_17",
+    "source_doc_id": "kira_syn_009",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 25.000 TL olup kiracı sözleşme başlangıcında 100.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11140,6 +11242,8 @@
   {
     "id": "aug_kira_syn_009_m4_cezai_sart_8",
     "doc_id": "aug_kira_syn_009_cezai_sart_8",
+    "source_doc_id": "kira_syn_009",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde toplam bedelin iki katı tutarında ceza uygulanacak olup uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -11190,6 +11294,8 @@
   {
     "id": "aug_kira_syn_009_m4_yetkili_mahkeme_8",
     "doc_id": "aug_kira_syn_009_yetkili_mahkeme_8",
+    "source_doc_id": "kira_syn_009",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -11236,6 +11342,8 @@
   {
     "id": "aug_kira_syn_010_m1_tarih_9",
     "doc_id": "aug_kira_syn_010_tarih_9",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Ahmet Yılmaz ile Kiracı Deniz Polat arasında 12.11.2026 tarihinde 3 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -11282,6 +11390,8 @@
   {
     "id": "aug_kira_syn_010_m2_tutar_18",
     "doc_id": "aug_kira_syn_010_tutar_18",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 15.000 TL olup kiracı sözleşme başlangıcında 50.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11324,6 +11434,8 @@
   {
     "id": "aug_kira_syn_010_m2_tutar_19",
     "doc_id": "aug_kira_syn_010_tutar_19",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 32.000 TL olup kiracı sözleşme başlangıcında 200.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11366,6 +11478,8 @@
   {
     "id": "aug_kira_syn_010_m4_cezai_sart_9",
     "doc_id": "aug_kira_syn_010_cezai_sart_9",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 10.000 TL cezai şart uygulanacak olup uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -11412,6 +11526,8 @@
   {
     "id": "aug_kira_syn_010_m4_yetkili_mahkeme_9",
     "doc_id": "aug_kira_syn_010_yetkili_mahkeme_9",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -11454,6 +11570,8 @@
   {
     "id": "aug_kira_syn_010_m5_riskli_ifade_8",
     "doc_id": "aug_kira_syn_010_riskli_ifade_8",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde keyfi biçimde ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -11496,6 +11614,8 @@
   {
     "id": "aug_kira_syn_010_m5_riskli_ifade_9",
     "doc_id": "aug_kira_syn_010_riskli_ifade_9",
+    "source_doc_id": "kira_syn_010",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren önceden bildirim yapmaksızın oranda artış yapar .",
     "tokens": [
@@ -11544,6 +11664,8 @@
   {
     "id": "aug_kira_syn_011_m1_tarih_10",
     "doc_id": "aug_kira_syn_011_tarih_10",
+    "source_doc_id": "kira_syn_011",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Ayşe Şahin ile Kiracı Deniz Polat arasında 20.12.2026 tarihinde 5 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -11590,6 +11712,8 @@
   {
     "id": "aug_kira_syn_011_m2_tutar_20",
     "doc_id": "aug_kira_syn_011_tutar_20",
+    "source_doc_id": "kira_syn_011",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 15.000 TL olup kiracı sözleşme başlangıcında 75.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11632,6 +11756,8 @@
   {
     "id": "aug_kira_syn_011_m2_tutar_21",
     "doc_id": "aug_kira_syn_011_tutar_21",
+    "source_doc_id": "kira_syn_011",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 55.000 TL olup kiracı sözleşme başlangıcında 15.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11674,6 +11800,8 @@
   {
     "id": "aug_kira_syn_011_m4_cezai_sart_10",
     "doc_id": "aug_kira_syn_011_cezai_sart_10",
+    "source_doc_id": "kira_syn_011",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 50.000 TL sabit cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir .",
     "tokens": [
@@ -11718,6 +11846,8 @@
   {
     "id": "aug_kira_syn_011_m4_yetkili_mahkeme_10",
     "doc_id": "aug_kira_syn_011_yetkili_mahkeme_10",
+    "source_doc_id": "kira_syn_011",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde günlük binde iki gecikme cezası uygulanacak olup uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -11764,6 +11894,8 @@
   {
     "id": "aug_kira_syn_012_m1_tarih_11",
     "doc_id": "aug_kira_syn_012_tarih_11",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Zeynep Arslan ile Kiracı Caner Kurt arasında 30.06.2026 tarihinde 5 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -11810,6 +11942,8 @@
   {
     "id": "aug_kira_syn_012_m2_tutar_22",
     "doc_id": "aug_kira_syn_012_tutar_22",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 15.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11852,6 +11986,8 @@
   {
     "id": "aug_kira_syn_012_m2_tutar_23",
     "doc_id": "aug_kira_syn_012_tutar_23",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 25.000 TL olup kiracı sözleşme başlangıcında 35.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -11894,6 +12030,8 @@
   {
     "id": "aug_kira_syn_012_m4_cezai_sart_11",
     "doc_id": "aug_kira_syn_012_cezai_sart_11",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde sözleşme bedelinin yüzde yirmisi oranında ceza uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri yetkilidir .",
     "tokens": [
@@ -11938,6 +12076,8 @@
   {
     "id": "aug_kira_syn_012_m4_yetkili_mahkeme_11",
     "doc_id": "aug_kira_syn_012_yetkili_mahkeme_11",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -11984,6 +12124,8 @@
   {
     "id": "aug_kira_syn_012_m5_riskli_ifade_10",
     "doc_id": "aug_kira_syn_012_riskli_ifade_10",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde bildirimsiz şekilde ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -12026,6 +12168,8 @@
   {
     "id": "aug_kira_syn_012_m5_riskli_ifade_11",
     "doc_id": "aug_kira_syn_012_riskli_ifade_11",
+    "source_doc_id": "kira_syn_012",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren koşulsuz olarak oranda artış yapar .",
     "tokens": [
@@ -12072,6 +12216,8 @@
   {
     "id": "aug_kira_syn_013_m1_tarih_12",
     "doc_id": "aug_kira_syn_013_tarih_12",
+    "source_doc_id": "kira_syn_013",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Fatma Demir ile Kiracı Mehmet Kaya arasında 01.09.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -12118,6 +12264,8 @@
   {
     "id": "aug_kira_syn_013_m2_tutar_24",
     "doc_id": "aug_kira_syn_013_tutar_24",
+    "source_doc_id": "kira_syn_013",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 200.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12160,6 +12308,8 @@
   {
     "id": "aug_kira_syn_013_m2_tutar_25",
     "doc_id": "aug_kira_syn_013_tutar_25",
+    "source_doc_id": "kira_syn_013",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 55.000 TL olup kiracı sözleşme başlangıcında 35.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12202,6 +12352,8 @@
   {
     "id": "aug_kira_syn_013_m4_cezai_sart_12",
     "doc_id": "aug_kira_syn_013_cezai_sart_12",
+    "source_doc_id": "kira_syn_013",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 10.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -12250,6 +12402,8 @@
   {
     "id": "aug_kira_syn_013_m4_yetkili_mahkeme_12",
     "doc_id": "aug_kira_syn_013_yetkili_mahkeme_12",
+    "source_doc_id": "kira_syn_013",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -12294,6 +12448,8 @@
   {
     "id": "aug_kira_syn_014_m1_tarih_13",
     "doc_id": "aug_kira_syn_014_tarih_13",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Emre Aydın ile Kiracı Oğuzhan Doğan arasında 30.06.2026 tarihinde 3 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -12340,6 +12496,8 @@
   {
     "id": "aug_kira_syn_014_m2_tutar_26",
     "doc_id": "aug_kira_syn_014_tutar_26",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 50.000 TL olup kiracı sözleşme başlangıcında 37.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12382,6 +12540,8 @@
   {
     "id": "aug_kira_syn_014_m2_tutar_27",
     "doc_id": "aug_kira_syn_014_tutar_27",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 40.000 TL olup kiracı sözleşme başlangıcında 25.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12424,6 +12584,8 @@
   {
     "id": "aug_kira_syn_014_m4_cezai_sart_13",
     "doc_id": "aug_kira_syn_014_cezai_sart_13",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 50.000 TL sabit cezai şart uygulanacak olup uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -12472,6 +12634,8 @@
   {
     "id": "aug_kira_syn_014_m4_yetkili_mahkeme_13",
     "doc_id": "aug_kira_syn_014_yetkili_mahkeme_13",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -12518,6 +12682,8 @@
   {
     "id": "aug_kira_syn_014_m5_riskli_ifade_12",
     "doc_id": "aug_kira_syn_014_riskli_ifade_12",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tek taraflı olarak ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -12562,6 +12728,8 @@
   {
     "id": "aug_kira_syn_014_m5_riskli_ifade_13",
     "doc_id": "aug_kira_syn_014_riskli_ifade_13",
+    "source_doc_id": "kira_syn_014",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren dilediği zaman oranda artış yapar .",
     "tokens": [
@@ -12608,6 +12776,8 @@
   {
     "id": "aug_kira_syn_015_m1_tarih_14",
     "doc_id": "aug_kira_syn_015_tarih_14",
+    "source_doc_id": "kira_syn_015",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Hüseyin Koç ile Kiracı Merve Özkan arasında 12.11.2026 tarihinde 3 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -12654,6 +12824,8 @@
   {
     "id": "aug_kira_syn_015_m2_tutar_28",
     "doc_id": "aug_kira_syn_015_tutar_28",
+    "source_doc_id": "kira_syn_015",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 200.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12696,6 +12868,8 @@
   {
     "id": "aug_kira_syn_015_m2_tutar_29",
     "doc_id": "aug_kira_syn_015_tutar_29",
+    "source_doc_id": "kira_syn_015",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 32.000 TL olup kiracı sözleşme başlangıcında 25.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12738,6 +12912,8 @@
   {
     "id": "aug_kira_syn_015_m4_cezai_sart_14",
     "doc_id": "aug_kira_syn_015_cezai_sart_14",
+    "source_doc_id": "kira_syn_015",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde sözleşme bedelinin yüzde yirmisi oranında ceza uygulanacak olup uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -12788,6 +12964,8 @@
   {
     "id": "aug_kira_syn_015_m4_yetkili_mahkeme_14",
     "doc_id": "aug_kira_syn_015_yetkili_mahkeme_14",
+    "source_doc_id": "kira_syn_015",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda Bursa Nöbetçi Mahkemeleri yetkilidir .",
     "tokens": [
@@ -12830,6 +13008,8 @@
   {
     "id": "aug_kira_syn_016_m1_tarih_15",
     "doc_id": "aug_kira_syn_016_tarih_15",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Mustafa Çelik ile Kiracı Selin Yıldız arasında 01.09.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -12876,6 +13056,8 @@
   {
     "id": "aug_kira_syn_016_m2_tutar_30",
     "doc_id": "aug_kira_syn_016_tutar_30",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 50.000 TL olup kiracı sözleşme başlangıcında 50.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12918,6 +13100,8 @@
   {
     "id": "aug_kira_syn_016_m2_tutar_31",
     "doc_id": "aug_kira_syn_016_tutar_31",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 22.000 TL olup kiracı sözleşme başlangıcında 35.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -12960,6 +13144,8 @@
   {
     "id": "aug_kira_syn_016_m4_cezai_sart_15",
     "doc_id": "aug_kira_syn_016_cezai_sart_15",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 50.000 TL sabit cezai şart uygulanacak olup uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -13008,6 +13194,8 @@
   {
     "id": "aug_kira_syn_016_m4_yetkili_mahkeme_15",
     "doc_id": "aug_kira_syn_016_yetkili_mahkeme_15",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -13050,6 +13238,8 @@
   {
     "id": "aug_kira_syn_016_m5_riskli_ifade_14",
     "doc_id": "aug_kira_syn_016_riskli_ifade_14",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde önceden bildirim yapmaksızın ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -13094,6 +13284,8 @@
   {
     "id": "aug_kira_syn_016_m5_riskli_ifade_15",
     "doc_id": "aug_kira_syn_016_riskli_ifade_15",
+    "source_doc_id": "kira_syn_016",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren keyfi biçimde oranda artış yapar .",
     "tokens": [
@@ -13140,6 +13332,8 @@
   {
     "id": "aug_kira_syn_017_m1_tarih_16",
     "doc_id": "aug_kira_syn_017_tarih_16",
+    "source_doc_id": "kira_syn_017",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Ahmet Yılmaz ile Kiracı Merve Özkan arasında 01.01.2026 tarihinde 1 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -13186,6 +13380,8 @@
   {
     "id": "aug_kira_syn_017_m2_tutar_32",
     "doc_id": "aug_kira_syn_017_tutar_32",
+    "source_doc_id": "kira_syn_017",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 25.000 TL olup kiracı sözleşme başlangıcında 50.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13228,6 +13424,8 @@
   {
     "id": "aug_kira_syn_017_m2_tutar_33",
     "doc_id": "aug_kira_syn_017_tutar_33",
+    "source_doc_id": "kira_syn_017",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 18.500 TL olup kiracı sözleşme başlangıcında 15.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13270,6 +13468,8 @@
   {
     "id": "aug_kira_syn_017_m4_cezai_sart_16",
     "doc_id": "aug_kira_syn_017_cezai_sart_16",
+    "source_doc_id": "kira_syn_017",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 10.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -13318,6 +13518,8 @@
   {
     "id": "aug_kira_syn_017_m4_yetkili_mahkeme_16",
     "doc_id": "aug_kira_syn_017_yetkili_mahkeme_16",
+    "source_doc_id": "kira_syn_017",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda Bursa Nöbetçi Mahkemeleri yetkilidir .",
     "tokens": [
@@ -13360,6 +13562,8 @@
   {
     "id": "aug_kira_syn_018_m1_tarih_17",
     "doc_id": "aug_kira_syn_018_tarih_17",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Zeynep Arslan ile Kiracı Selin Yıldız arasında 30.06.2026 tarihinde 5 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -13406,6 +13610,8 @@
   {
     "id": "aug_kira_syn_018_m2_tutar_34",
     "doc_id": "aug_kira_syn_018_tutar_34",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 15.000 TL olup kiracı sözleşme başlangıcında 120.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13448,6 +13654,8 @@
   {
     "id": "aug_kira_syn_018_m2_tutar_35",
     "doc_id": "aug_kira_syn_018_tutar_35",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 18.500 TL olup kiracı sözleşme başlangıcında 25.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13490,6 +13698,8 @@
   {
     "id": "aug_kira_syn_018_m4_cezai_sart_17",
     "doc_id": "aug_kira_syn_018_cezai_sart_17",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde toplam bedelin iki katı tutarında ceza uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri yetkilidir .",
     "tokens": [
@@ -13534,6 +13744,8 @@
   {
     "id": "aug_kira_syn_018_m4_yetkili_mahkeme_17",
     "doc_id": "aug_kira_syn_018_yetkili_mahkeme_17",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -13580,6 +13792,8 @@
   {
     "id": "aug_kira_syn_018_m5_riskli_ifade_16",
     "doc_id": "aug_kira_syn_018_riskli_ifade_16",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde önceden bildirim yapmaksızın ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -13624,6 +13838,8 @@
   {
     "id": "aug_kira_syn_018_m5_riskli_ifade_17",
     "doc_id": "aug_kira_syn_018_riskli_ifade_17",
+    "source_doc_id": "kira_syn_018",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren makul süre tanımaksızın oranda artış yapar .",
     "tokens": [
@@ -13672,6 +13888,8 @@
   {
     "id": "aug_kira_syn_019_m1_tarih_18",
     "doc_id": "aug_kira_syn_019_tarih_18",
+    "source_doc_id": "kira_syn_019",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Mustafa Çelik ile Kiracı Caner Kurt arasında 12.11.2026 tarihinde 2 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -13718,6 +13936,8 @@
   {
     "id": "aug_kira_syn_019_m2_tutar_36",
     "doc_id": "aug_kira_syn_019_tutar_36",
+    "source_doc_id": "kira_syn_019",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 200.000 TL olup kiracı sözleşme başlangıcında 150.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13760,6 +13980,8 @@
   {
     "id": "aug_kira_syn_019_m2_tutar_37",
     "doc_id": "aug_kira_syn_019_tutar_37",
+    "source_doc_id": "kira_syn_019",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 40.000 TL olup kiracı sözleşme başlangıcında 100.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13802,6 +14024,8 @@
   {
     "id": "aug_kira_syn_019_m4_cezai_sart_18",
     "doc_id": "aug_kira_syn_019_cezai_sart_18",
+    "source_doc_id": "kira_syn_019",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde sözleşme bedelinin yüzde yirmisi oranında ceza uygulanacak olup uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -13852,6 +14076,8 @@
   {
     "id": "aug_kira_syn_019_m4_yetkili_mahkeme_18",
     "doc_id": "aug_kira_syn_019_yetkili_mahkeme_18",
+    "source_doc_id": "kira_syn_019",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde 100.000 TL cezai şart uygulanacak olup uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -13898,6 +14124,8 @@
   {
     "id": "aug_kira_syn_020_m1_tarih_19",
     "doc_id": "aug_kira_syn_020_tarih_19",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kiraya Veren Emre Aydın ile Kiracı Merve Özkan arasında 15.03.2026 tarihinde 5 yıl süreli kira sözleşmesi akdedilmiştir .",
     "tokens": [
@@ -13944,6 +14172,8 @@
   {
     "id": "aug_kira_syn_020_m2_tutar_38",
     "doc_id": "aug_kira_syn_020_tutar_38",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 25.000 TL olup kiracı sözleşme başlangıcında 44.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -13986,6 +14216,8 @@
   {
     "id": "aug_kira_syn_020_m2_tutar_39",
     "doc_id": "aug_kira_syn_020_tutar_39",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Aylık net kira bedeli 18.500 TL olup kiracı sözleşme başlangıcında 200.000 TL güvence bedeli yatıracaktır .",
     "tokens": [
@@ -14028,6 +14260,8 @@
   {
     "id": "aug_kira_syn_020_m4_cezai_sart_19",
     "doc_id": "aug_kira_syn_020_cezai_sart_19",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde toplam bedelin iki katı tutarında ceza uygulanacak olup uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -14078,6 +14312,8 @@
   {
     "id": "aug_kira_syn_020_m4_yetkili_mahkeme_19",
     "doc_id": "aug_kira_syn_020_yetkili_mahkeme_19",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Kira ödemesinin gecikmesi halinde aylık 5 gecikme faizi uygulanacak olup uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -14120,6 +14356,8 @@
   {
     "id": "aug_kira_syn_020_m5_riskli_ifade_18",
     "doc_id": "aug_kira_syn_020_riskli_ifade_18",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde koşulsuz olarak ve Kiraya Veren tek taraflı olarak belirleyeceği oranda artış yapar .",
     "tokens": [
@@ -14162,6 +14400,8 @@
   {
     "id": "aug_kira_syn_020_m5_riskli_ifade_19",
     "doc_id": "aug_kira_syn_020_riskli_ifade_19",
+    "source_doc_id": "kira_syn_020",
+    "is_augmented": true,
     "contract_type": "kira",
     "text": "Ödemenin gecikmesi halinde tüm yılın kirası muaccel hale gelir ve Kiraya Veren bildirimsiz şekilde oranda artış yapar .",
     "tokens": [
@@ -14208,6 +14448,8 @@
   {
     "id": "aug_nda_syn_001_m1_tarih_20",
     "doc_id": "aug_nda_syn_001_tarih_20",
+    "source_doc_id": "nda_syn_001",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Alfa Yazılım A.Ş . ile Atlas Lojistik A.Ş . arasında 12.11.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -14254,6 +14496,8 @@
   {
     "id": "aug_nda_syn_001_m4_cezai_sart_20",
     "doc_id": "aug_nda_syn_001_cezai_sart_20",
+    "source_doc_id": "nda_syn_001",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda aylık 5.000 TL gecikme cezası ödenir ve uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -14302,6 +14546,8 @@
   {
     "id": "aug_nda_syn_001_m4_yetkili_mahkeme_20",
     "doc_id": "aug_nda_syn_001_yetkili_mahkeme_20",
+    "source_doc_id": "nda_syn_001",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -14346,6 +14592,8 @@
   {
     "id": "aug_nda_syn_002_m1_tarih_21",
     "doc_id": "aug_nda_syn_002_tarih_21",
+    "source_doc_id": "nda_syn_002",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Alfa Yazılım A.Ş . ile Yıldız Mühendislik A.Ş . arasında 15.03.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -14392,6 +14640,8 @@
   {
     "id": "aug_nda_syn_002_m4_cezai_sart_21",
     "doc_id": "aug_nda_syn_002_cezai_sart_21",
+    "source_doc_id": "nda_syn_002",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda sözleşme bedelinin yüzde yirmisi oranında ceza ödenir ve uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -14440,6 +14690,8 @@
   {
     "id": "aug_nda_syn_002_m4_yetkili_mahkeme_21",
     "doc_id": "aug_nda_syn_002_yetkili_mahkeme_21",
+    "source_doc_id": "nda_syn_002",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -14480,6 +14732,8 @@
   {
     "id": "aug_nda_syn_002_m5_riskli_ifade_20",
     "doc_id": "aug_nda_syn_002_riskli_ifade_20",
+    "source_doc_id": "nda_syn_002",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan makul süre tanımaksızın taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -14522,6 +14776,8 @@
   {
     "id": "aug_nda_syn_002_m5_riskli_ifade_21",
     "doc_id": "aug_nda_syn_002_riskli_ifade_21",
+    "source_doc_id": "nda_syn_002",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren tek taraflı olarak .",
     "tokens": [
@@ -14564,6 +14820,8 @@
   {
     "id": "aug_nda_syn_003_m1_tarih_22",
     "doc_id": "aug_nda_syn_003_tarih_22",
+    "source_doc_id": "nda_syn_003",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Kuzey Teknoloji Ltd . Şti . ile Boğaziçi Finans Teknolojileri A.Ş . arasında 01.01.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -14616,6 +14874,8 @@
   {
     "id": "aug_nda_syn_003_m4_cezai_sart_22",
     "doc_id": "aug_nda_syn_003_cezai_sart_22",
+    "source_doc_id": "nda_syn_003",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda aylık kira bedelinin üç katı cezai şart ödenir ve uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -14666,6 +14926,8 @@
   {
     "id": "aug_nda_syn_003_m4_yetkili_mahkeme_22",
     "doc_id": "aug_nda_syn_003_yetkili_mahkeme_22",
+    "source_doc_id": "nda_syn_003",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 50.000 ABD Doları cezai şart ödenir ve uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -14710,6 +14972,8 @@
   {
     "id": "aug_nda_syn_004_m1_tarih_23",
     "doc_id": "aug_nda_syn_004_tarih_23",
+    "source_doc_id": "nda_syn_004",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Ege Bulut Çözümleri Ltd . Şti . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -14768,6 +15032,8 @@
   {
     "id": "aug_nda_syn_004_m4_cezai_sart_23",
     "doc_id": "aug_nda_syn_004_cezai_sart_23",
+    "source_doc_id": "nda_syn_004",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda sözleşme bedelinin yüzde yirmisi oranında ceza ödenir ve uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -14818,6 +15084,8 @@
   {
     "id": "aug_nda_syn_004_m4_yetkili_mahkeme_23",
     "doc_id": "aug_nda_syn_004_yetkili_mahkeme_23",
+    "source_doc_id": "nda_syn_004",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda Bursa Nöbetçi Mahkemeleri yetkilidir .",
     "tokens": [
@@ -14858,6 +15126,8 @@
   {
     "id": "aug_nda_syn_004_m5_riskli_ifade_22",
     "doc_id": "aug_nda_syn_004_riskli_ifade_22",
+    "source_doc_id": "nda_syn_004",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan tek taraflı olarak taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -14900,6 +15170,8 @@
   {
     "id": "aug_nda_syn_004_m5_riskli_ifade_23",
     "doc_id": "aug_nda_syn_004_riskli_ifade_23",
+    "source_doc_id": "nda_syn_004",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren bildirimsiz şekilde .",
     "tokens": [
@@ -14940,6 +15212,8 @@
   {
     "id": "aug_nda_syn_005_m1_tarih_24",
     "doc_id": "aug_nda_syn_005_tarih_24",
+    "source_doc_id": "nda_syn_005",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Alfa Yazılım A.Ş . ile Ege Bulut Çözümleri Ltd . Şti . arasında 01.09.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -14992,6 +15266,8 @@
   {
     "id": "aug_nda_syn_005_m4_cezai_sart_24",
     "doc_id": "aug_nda_syn_005_cezai_sart_24",
+    "source_doc_id": "nda_syn_005",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda toplam bedelin iki katı tutarında ceza ödenir ve uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir .",
     "tokens": [
@@ -15036,6 +15312,8 @@
   {
     "id": "aug_nda_syn_005_m4_yetkili_mahkeme_24",
     "doc_id": "aug_nda_syn_005_yetkili_mahkeme_24",
+    "source_doc_id": "nda_syn_005",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 250.000 TL tutarında cezai şart ödenir ve uyuşmazlıklarda Bursa Nöbetçi Mahkemeleri yetkilidir .",
     "tokens": [
@@ -15078,6 +15356,8 @@
   {
     "id": "aug_nda_syn_006_m1_tarih_25",
     "doc_id": "aug_nda_syn_006_tarih_25",
+    "source_doc_id": "nda_syn_006",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Alfa Yazılım A.Ş . ile Beta Danışmanlık Ltd . Şti . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -15128,6 +15408,8 @@
   {
     "id": "aug_nda_syn_006_m4_cezai_sart_25",
     "doc_id": "aug_nda_syn_006_cezai_sart_25",
+    "source_doc_id": "nda_syn_006",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 10.000 TL cezai şart ödenir ve uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir .",
     "tokens": [
@@ -15168,6 +15450,8 @@
   {
     "id": "aug_nda_syn_006_m4_yetkili_mahkeme_25",
     "doc_id": "aug_nda_syn_006_yetkili_mahkeme_25",
+    "source_doc_id": "nda_syn_006",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -15208,6 +15492,8 @@
   {
     "id": "aug_nda_syn_006_m5_riskli_ifade_24",
     "doc_id": "aug_nda_syn_006_riskli_ifade_24",
+    "source_doc_id": "nda_syn_006",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan herhangi bir neden göstermeksizin taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -15252,6 +15538,8 @@
   {
     "id": "aug_nda_syn_006_m5_riskli_ifade_25",
     "doc_id": "aug_nda_syn_006_riskli_ifade_25",
+    "source_doc_id": "nda_syn_006",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren tek taraflı olarak .",
     "tokens": [
@@ -15294,6 +15582,8 @@
   {
     "id": "aug_nda_syn_007_m1_tarih_26",
     "doc_id": "aug_nda_syn_007_tarih_26",
+    "source_doc_id": "nda_syn_007",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Kuzey Teknoloji Ltd . Şti . ile Yıldız Mühendislik A.Ş . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -15344,6 +15634,8 @@
   {
     "id": "aug_nda_syn_007_m4_cezai_sart_26",
     "doc_id": "aug_nda_syn_007_cezai_sart_26",
+    "source_doc_id": "nda_syn_007",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda toplam bedelin iki katı tutarında ceza ödenir ve uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -15392,6 +15684,8 @@
   {
     "id": "aug_nda_syn_007_m4_yetkili_mahkeme_26",
     "doc_id": "aug_nda_syn_007_yetkili_mahkeme_26",
+    "source_doc_id": "nda_syn_007",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -15436,6 +15730,8 @@
   {
     "id": "aug_nda_syn_008_m1_tarih_27",
     "doc_id": "aug_nda_syn_008_tarih_27",
+    "source_doc_id": "nda_syn_008",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Anadolu Savunma Sanayi A.Ş . ile Yıldız Mühendislik A.Ş . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -15484,6 +15780,8 @@
   {
     "id": "aug_nda_syn_008_m4_cezai_sart_27",
     "doc_id": "aug_nda_syn_008_cezai_sart_27",
+    "source_doc_id": "nda_syn_008",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 10.000 TL cezai şart ödenir ve uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir .",
     "tokens": [
@@ -15524,6 +15822,8 @@
   {
     "id": "aug_nda_syn_008_m4_yetkili_mahkeme_27",
     "doc_id": "aug_nda_syn_008_yetkili_mahkeme_27",
+    "source_doc_id": "nda_syn_008",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -15568,6 +15868,8 @@
   {
     "id": "aug_nda_syn_008_m5_riskli_ifade_26",
     "doc_id": "aug_nda_syn_008_riskli_ifade_26",
+    "source_doc_id": "nda_syn_008",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan koşulsuz olarak taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -15608,6 +15910,8 @@
   {
     "id": "aug_nda_syn_008_m5_riskli_ifade_27",
     "doc_id": "aug_nda_syn_008_riskli_ifade_27",
+    "source_doc_id": "nda_syn_008",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren bildirimsiz şekilde .",
     "tokens": [
@@ -15648,6 +15952,8 @@
   {
     "id": "aug_nda_syn_009_m1_tarih_28",
     "doc_id": "aug_nda_syn_009_tarih_28",
+    "source_doc_id": "nda_syn_009",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Beta Danışmanlık Ltd . Şti . arasında 15.03.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -15704,6 +16010,8 @@
   {
     "id": "aug_nda_syn_009_m4_cezai_sart_28",
     "doc_id": "aug_nda_syn_009_cezai_sart_28",
+    "source_doc_id": "nda_syn_009",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda aylık 5.000 TL gecikme cezası ödenir ve uyuşmazlıklarda İzmir Mahkemeleri yetkilidir .",
     "tokens": [
@@ -15744,6 +16052,8 @@
   {
     "id": "aug_nda_syn_009_m4_yetkili_mahkeme_28",
     "doc_id": "aug_nda_syn_009_yetkili_mahkeme_28",
+    "source_doc_id": "nda_syn_009",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 250.000 TL tutarında cezai şart ödenir ve uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -15790,6 +16100,8 @@
   {
     "id": "aug_nda_syn_010_m1_tarih_29",
     "doc_id": "aug_nda_syn_010_tarih_29",
+    "source_doc_id": "nda_syn_010",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Anadolu Savunma Sanayi A.Ş . ile Yıldız Mühendislik A.Ş . arasında 30.06.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -15838,6 +16150,8 @@
   {
     "id": "aug_nda_syn_010_m4_cezai_sart_29",
     "doc_id": "aug_nda_syn_010_cezai_sart_29",
+    "source_doc_id": "nda_syn_010",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda toplam bedelin iki katı tutarında ceza ödenir ve uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -15888,6 +16202,8 @@
   {
     "id": "aug_nda_syn_010_m4_yetkili_mahkeme_29",
     "doc_id": "aug_nda_syn_010_yetkili_mahkeme_29",
+    "source_doc_id": "nda_syn_010",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 250.000 TL tutarında cezai şart ödenir ve uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -15932,6 +16248,8 @@
   {
     "id": "aug_nda_syn_010_m5_riskli_ifade_28",
     "doc_id": "aug_nda_syn_010_riskli_ifade_28",
+    "source_doc_id": "nda_syn_010",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan sebep göstermeksizin taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -15972,6 +16290,8 @@
   {
     "id": "aug_nda_syn_010_m5_riskli_ifade_29",
     "doc_id": "aug_nda_syn_010_riskli_ifade_29",
+    "source_doc_id": "nda_syn_010",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren tek taraflı olarak .",
     "tokens": [
@@ -16014,6 +16334,8 @@
   {
     "id": "aug_nda_syn_011_m1_tarih_30",
     "doc_id": "aug_nda_syn_011_tarih_30",
+    "source_doc_id": "nda_syn_011",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Anadolu Savunma Sanayi A.Ş . ile Boğaziçi Finans Teknolojileri A.Ş . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -16064,6 +16386,8 @@
   {
     "id": "aug_nda_syn_011_m4_cezai_sart_30",
     "doc_id": "aug_nda_syn_011_cezai_sart_30",
+    "source_doc_id": "nda_syn_011",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 10.000 TL cezai şart ödenir ve uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir .",
     "tokens": [
@@ -16104,6 +16428,8 @@
   {
     "id": "aug_nda_syn_011_m4_yetkili_mahkeme_30",
     "doc_id": "aug_nda_syn_011_yetkili_mahkeme_30",
+    "source_doc_id": "nda_syn_011",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 50.000 ABD Doları cezai şart ödenir ve uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -16146,6 +16472,8 @@
   {
     "id": "aug_nda_syn_012_m1_tarih_31",
     "doc_id": "aug_nda_syn_012_tarih_31",
+    "source_doc_id": "nda_syn_012",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Ege Bulut Çözümleri Ltd . Şti . arasında 12.11.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -16204,6 +16532,8 @@
   {
     "id": "aug_nda_syn_012_m4_cezai_sart_31",
     "doc_id": "aug_nda_syn_012_cezai_sart_31",
+    "source_doc_id": "nda_syn_012",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda sözleşme bedelinin yüzde yirmisi oranında ceza ödenir ve uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -16254,6 +16584,8 @@
   {
     "id": "aug_nda_syn_012_m4_yetkili_mahkeme_31",
     "doc_id": "aug_nda_syn_012_yetkili_mahkeme_31",
+    "source_doc_id": "nda_syn_012",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -16296,6 +16628,8 @@
   {
     "id": "aug_nda_syn_012_m5_riskli_ifade_30",
     "doc_id": "aug_nda_syn_012_riskli_ifade_30",
+    "source_doc_id": "nda_syn_012",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan keyfi biçimde taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -16336,6 +16670,8 @@
   {
     "id": "aug_nda_syn_012_m5_riskli_ifade_31",
     "doc_id": "aug_nda_syn_012_riskli_ifade_31",
+    "source_doc_id": "nda_syn_012",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren dilediği zaman .",
     "tokens": [
@@ -16376,6 +16712,8 @@
   {
     "id": "aug_nda_syn_013_m1_tarih_32",
     "doc_id": "aug_nda_syn_013_tarih_32",
+    "source_doc_id": "nda_syn_013",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Atlas Lojistik A.Ş . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -16428,6 +16766,8 @@
   {
     "id": "aug_nda_syn_013_m4_cezai_sart_32",
     "doc_id": "aug_nda_syn_013_cezai_sart_32",
+    "source_doc_id": "nda_syn_013",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda toplam bedelin iki katı tutarında ceza ödenir ve uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -16478,6 +16818,8 @@
   {
     "id": "aug_nda_syn_013_m4_yetkili_mahkeme_32",
     "doc_id": "aug_nda_syn_013_yetkili_mahkeme_32",
+    "source_doc_id": "nda_syn_013",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -16522,6 +16864,8 @@
   {
     "id": "aug_nda_syn_014_m1_tarih_33",
     "doc_id": "aug_nda_syn_014_tarih_33",
+    "source_doc_id": "nda_syn_014",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Ege Bulut Çözümleri Ltd . Şti . arasında 12.11.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -16580,6 +16924,8 @@
   {
     "id": "aug_nda_syn_014_m4_cezai_sart_33",
     "doc_id": "aug_nda_syn_014_cezai_sart_33",
+    "source_doc_id": "nda_syn_014",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 10.000 TL cezai şart ödenir ve uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -16626,6 +16972,8 @@
   {
     "id": "aug_nda_syn_014_m4_yetkili_mahkeme_33",
     "doc_id": "aug_nda_syn_014_yetkili_mahkeme_33",
+    "source_doc_id": "nda_syn_014",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 100.000 TL cezai şart ödenir ve uyuşmazlıklarda Bursa Nöbetçi Mahkemeleri yetkilidir .",
     "tokens": [
@@ -16666,6 +17014,8 @@
   {
     "id": "aug_nda_syn_014_m5_riskli_ifade_32",
     "doc_id": "aug_nda_syn_014_riskli_ifade_32",
+    "source_doc_id": "nda_syn_014",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan herhangi bir neden göstermeksizin taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -16710,6 +17060,8 @@
   {
     "id": "aug_nda_syn_014_m5_riskli_ifade_33",
     "doc_id": "aug_nda_syn_014_riskli_ifade_33",
+    "source_doc_id": "nda_syn_014",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren tek taraflı olarak .",
     "tokens": [
@@ -16752,6 +17104,8 @@
   {
     "id": "aug_nda_syn_015_m1_tarih_34",
     "doc_id": "aug_nda_syn_015_tarih_34",
+    "source_doc_id": "nda_syn_015",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Beta Danışmanlık Ltd . Şti . arasında 30.06.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -16808,6 +17162,8 @@
   {
     "id": "aug_nda_syn_015_m4_cezai_sart_34",
     "doc_id": "aug_nda_syn_015_cezai_sart_34",
+    "source_doc_id": "nda_syn_015",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 10.000 TL cezai şart ödenir ve uyuşmazlıklarda İstanbul Çağlayan Mahkemeleri yetkilidir .",
     "tokens": [
@@ -16848,6 +17204,8 @@
   {
     "id": "aug_nda_syn_015_m4_yetkili_mahkeme_34",
     "doc_id": "aug_nda_syn_015_yetkili_mahkeme_34",
+    "source_doc_id": "nda_syn_015",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 50.000 ABD Doları cezai şart ödenir ve uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -16892,6 +17250,8 @@
   {
     "id": "aug_nda_syn_016_m1_tarih_35",
     "doc_id": "aug_nda_syn_016_tarih_35",
+    "source_doc_id": "nda_syn_016",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Atlas Lojistik A.Ş . arasında 15.03.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -16944,6 +17304,8 @@
   {
     "id": "aug_nda_syn_016_m4_cezai_sart_35",
     "doc_id": "aug_nda_syn_016_cezai_sart_35",
+    "source_doc_id": "nda_syn_016",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda sözleşme bedelinin yüzde yirmisi oranında ceza ödenir ve uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir .",
     "tokens": [
@@ -16988,6 +17350,8 @@
   {
     "id": "aug_nda_syn_016_m4_yetkili_mahkeme_35",
     "doc_id": "aug_nda_syn_016_yetkili_mahkeme_35",
+    "source_doc_id": "nda_syn_016",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 250.000 TL tutarında cezai şart ödenir ve uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -17030,6 +17394,8 @@
   {
     "id": "aug_nda_syn_016_m5_riskli_ifade_34",
     "doc_id": "aug_nda_syn_016_riskli_ifade_34",
+    "source_doc_id": "nda_syn_016",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan tek taraflı olarak taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -17072,6 +17438,8 @@
   {
     "id": "aug_nda_syn_016_m5_riskli_ifade_35",
     "doc_id": "aug_nda_syn_016_riskli_ifade_35",
+    "source_doc_id": "nda_syn_016",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren tek taraflı olarak .",
     "tokens": [
@@ -17114,6 +17482,8 @@
   {
     "id": "aug_nda_syn_017_m1_tarih_36",
     "doc_id": "aug_nda_syn_017_tarih_36",
+    "source_doc_id": "nda_syn_017",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Atlas Lojistik A.Ş . arasında 20.12.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -17166,6 +17536,8 @@
   {
     "id": "aug_nda_syn_017_m4_cezai_sart_36",
     "doc_id": "aug_nda_syn_017_cezai_sart_36",
+    "source_doc_id": "nda_syn_017",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda aylık 5.000 TL gecikme cezası ödenir ve uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir .",
     "tokens": [
@@ -17208,6 +17580,8 @@
   {
     "id": "aug_nda_syn_017_m4_yetkili_mahkeme_36",
     "doc_id": "aug_nda_syn_017_yetkili_mahkeme_36",
+    "source_doc_id": "nda_syn_017",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 50.000 ABD Doları cezai şart ödenir ve uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -17254,6 +17628,8 @@
   {
     "id": "aug_nda_syn_018_m1_tarih_37",
     "doc_id": "aug_nda_syn_018_tarih_37",
+    "source_doc_id": "nda_syn_018",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Marmara Bilişim A.Ş . ile Yıldız Mühendislik A.Ş . arasında 12.11.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -17300,6 +17676,8 @@
   {
     "id": "aug_nda_syn_018_m4_cezai_sart_37",
     "doc_id": "aug_nda_syn_018_cezai_sart_37",
+    "source_doc_id": "nda_syn_018",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda sözleşme bedelinin yüzde yirmisi oranında ceza ödenir ve uyuşmazlıklarda ISTAC Tahkim Merkezi yetkilidir .",
     "tokens": [
@@ -17344,6 +17722,8 @@
   {
     "id": "aug_nda_syn_018_m4_yetkili_mahkeme_37",
     "doc_id": "aug_nda_syn_018_yetkili_mahkeme_37",
+    "source_doc_id": "nda_syn_018",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 50.000 ABD Doları cezai şart ödenir ve uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -17388,6 +17768,8 @@
   {
     "id": "aug_nda_syn_018_m5_riskli_ifade_36",
     "doc_id": "aug_nda_syn_018_riskli_ifade_36",
+    "source_doc_id": "nda_syn_018",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan makul süre tanımaksızın taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -17430,6 +17812,8 @@
   {
     "id": "aug_nda_syn_018_m5_riskli_ifade_37",
     "doc_id": "aug_nda_syn_018_riskli_ifade_37",
+    "source_doc_id": "nda_syn_018",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren sebep göstermeksizin .",
     "tokens": [
@@ -17470,6 +17854,8 @@
   {
     "id": "aug_nda_syn_019_m1_tarih_38",
     "doc_id": "aug_nda_syn_019_tarih_38",
+    "source_doc_id": "nda_syn_019",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Marmara Bilişim A.Ş . ile Ege Bulut Çözümleri Ltd . Şti . arasında 15.03.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -17522,6 +17908,8 @@
   {
     "id": "aug_nda_syn_019_m4_cezai_sart_38",
     "doc_id": "aug_nda_syn_019_cezai_sart_38",
+    "source_doc_id": "nda_syn_019",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 10.000 TL cezai şart ödenir ve uyuşmazlıklarda Bursa Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -17566,6 +17954,8 @@
   {
     "id": "aug_nda_syn_019_m4_yetkili_mahkeme_38",
     "doc_id": "aug_nda_syn_019_yetkili_mahkeme_38",
+    "source_doc_id": "nda_syn_019",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 250.000 TL tutarında cezai şart ödenir ve uyuşmazlıklarda Ankara Tüketici Mahkemesi yetkilidir .",
     "tokens": [
@@ -17608,6 +17998,8 @@
   {
     "id": "aug_nda_syn_020_m1_tarih_39",
     "doc_id": "aug_nda_syn_020_tarih_39",
+    "source_doc_id": "nda_syn_020",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "İşbu Gizlilik Sözleşmesi Vega Veri Sistemleri Ltd . Şti . ile Beta Danışmanlık Ltd . Şti . arasında 12.11.2026 tarihinde yürürlüğe girmiştir .",
     "tokens": [
@@ -17664,6 +18056,8 @@
   {
     "id": "aug_nda_syn_020_m4_cezai_sart_39",
     "doc_id": "aug_nda_syn_020_cezai_sart_39",
+    "source_doc_id": "nda_syn_020",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda aylık 5.000 TL gecikme cezası ödenir ve uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir .",
     "tokens": [
@@ -17710,6 +18104,8 @@
   {
     "id": "aug_nda_syn_020_m4_yetkili_mahkeme_39",
     "doc_id": "aug_nda_syn_020_yetkili_mahkeme_39",
+    "source_doc_id": "nda_syn_020",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Gizlilik ihlali durumunda 50.000 ABD Doları cezai şart ödenir ve uyuşmazlıklarda Ankara Asliye Hukuk Mahkemesi yetkilidir .",
     "tokens": [
@@ -17754,6 +18150,8 @@
   {
     "id": "aug_nda_syn_020_m5_riskli_ifade_38",
     "doc_id": "aug_nda_syn_020_riskli_ifade_38",
+    "source_doc_id": "nda_syn_020",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan sebep göstermeksizin taşır ve Bilgi Veren hiçbir gerekçe göstermeksizin tek taraflı feshedebilir .",
     "tokens": [
@@ -17794,6 +18192,8 @@
   {
     "id": "aug_nda_syn_020_m5_riskli_ifade_39",
     "doc_id": "aug_nda_syn_020_riskli_ifade_39",
+    "source_doc_id": "nda_syn_020",
+    "is_augmented": true,
     "contract_type": "nda",
     "text": "Bilgi Alan kusuru bulunmasa dahi sınırsız tazmin sorumluluğu taşır ve Bilgi Veren önceden bildirim yapmaksızın .",
     "tokens": [

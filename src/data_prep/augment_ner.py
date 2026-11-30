@@ -139,6 +139,7 @@ def _swap_entity_in_record(
     new_surface: str,
     new_id: str,
     new_doc_id: str,
+    source_doc_id: str,
 ) -> Dict[str, Any]:
     """Bir entity span'ını yeni surface text ile değiştirir ve BIO etiketlerini günceller."""
     tokens = list(record["tokens"])
@@ -154,6 +155,8 @@ def _swap_entity_in_record(
     return {
         "id": new_id,
         "doc_id": new_doc_id,
+        "source_doc_id": source_doc_id,
+        "is_augmented": True,
         "contract_type": record.get("contract_type", "unknown"),
         "text": " ".join(tokens),
         "tokens": tokens,
@@ -221,7 +224,7 @@ def augment_dataset(
                 new_id = f"aug_{orig_id}_{etype.lower()}_{seq_no}"
                 new_doc_id = f"aug_{orig_doc_id}_{etype.lower()}_{seq_no}"
                 new_rec = _swap_entity_in_record(
-                    rec, etype, span, new_surface, new_id, new_doc_id
+                    rec, etype, span, new_surface, new_id, new_doc_id, orig_doc_id
                 )
                 augmented.append(new_rec)
                 aug_counter[etype] += 1

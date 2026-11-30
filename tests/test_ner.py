@@ -260,3 +260,75 @@ def test_dry_run_produces_checkpoint(tmp_path: Path) -> None:
     assert (out_dir / "training_summary.json").exists()
     assert (out_dir / "error_analysis.json").exists()
     assert "split_sizes" in summary
+
+
+def test_align_word_predictions_groups_subwords_masks_placeholders_and_filters_score() -> None:
+    """Çıkarımda devam subword'leri kelimeyi bölmemeli, KVKK yer tutucuları ve düşük skorlar elenmelidir."""
+    from src.models.ner.ner_inference import (
+        _extract_word_spans,
+        _find_placeholder_ranges,
+        align_word_predictions,
+    )
+
+    text = "Bedel 25.000 TL olup [IBAN_1] hesabına ödenecektir."
+    word_spans = _extract_word_spans(text)
+    # word_spans: 0=Bedel, 1=25.000, 2=TL, 3=olup, 4=[, 5=IBAN_1, 6=], 7=hesabına, 8=ödenecektir, 9=.
+    word_ids = [None, 0, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, None]
+    # 25.000'in 2. ve 3. subword'leri kasıtlı gürültü (.000 -> B-CEZAI_SART),
+    # [IBAN_1] içi kasıtlı B-TARAF, 'olup' düşük skorlu B-SURE (0.30)
+    pred_tags = [
+        "O", "O",
+        "B-TUTAR", "B-CEZAI_SART", "I-CEZAI_SART",
+        "I-TUTAR", "B-SURE",
+        "O", "B-TARAF", "O",
+        "O", "O", "O", "O",
+    ]
+    pred_scores = [
+        1.0, 0.99,
+        0.88, 0.35, 0.30,
+        0.92, 0.30,
+        0.95, 0.70, 0.95,
+        0.99, 0.99, 0.99, 1.0,
+    ]
+    aligned = align_word_predictions(
+        word_spans,
+        word_ids,
+        pred_tags,
+        pred_scores,
+        placeholder_ranges=_find_placeholder_ranges(text),
+    )
+    entities = merge_bio_spans(text, aligned, min_score=0.50)
+    assert len(entities) == 1
+    assert entities[0].label == "TUTAR"
+    assert entities[0].text == "25.000 TL"
+    assert entities[0].score == 0.9
+
+
+def test_augmented_dataset_prevents_leakage_in_split_by_document() -> None:
+    """augment_dataset + split_by_document: kaynak belge ile augmented kopya farklı kümelere düşmemeli."""
+    from src.data_prep.augment_ner import augment_dataset
+
+    base_records = [
+        {
+            "id": f"doc_{i}_m1",
+            "doc_id": f"doc_{i}",
+            "contract_type": "kira",
+            "tokens": ["herhangi", "bir", "neden", "göstermeksizin", "fesih"],
+            "ner_tags": ["B-RISKLI_IFADE", "I-RISKLI_IFADE", "I-RISKLI_IFADE", "I-RISKLI_IFADE", "O"],
+        }
+        for i in range(1, 8)
+    ]
+    augmented, _ = augment_dataset(base_records, min_count=20, seed=42)
+    splits = split_by_document(augmented, seed=42)
+
+    from src.models.ner.dataset import resolve_doc_group
+
+    train_groups = {resolve_doc_group(r) for r in splits["train"]}
+    val_groups = {resolve_doc_group(r) for r in splits["validation"]}
+    test_groups = {resolve_doc_group(r) for r in splits["test"]}
+
+    assert train_groups.isdisjoint(val_groups)
+    assert train_groups.isdisjoint(test_groups)
+    assert val_groups.isdisjoint(test_groups)
+    assert not any(r.get("is_augmented") for r in splits["validation"])
+    assert not any(r.get("is_augmented") for r in splits["test"])
