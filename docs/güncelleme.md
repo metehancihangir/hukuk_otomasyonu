@@ -1,0 +1,66 @@
+# 📋 Faz 3 (NER) & Faz 4 (QA) — Kalan Güncellemeler ve Kapanış Listesi
+
+Bu belge, Faz 3 ve Faz 4 teknik denetimi sonrasında **tamamlanmış** işlerin özetini ve **henüz kapanmamış / yapılması gereken** tüm adımları takip etmek için oluşturulmuştur.
+
+---
+
+## ✅ 1. Tamamlanan İşler (Kod & Veri Tarafı)
+
+### Faz 4 — QA (`fix/faz4-qa` → `main` merge edildi, `e83ff91`)
+- [x] `src/models/qa/dataset_utils.py`: Pencere sonu tek-token cevaplarda `[PAD]` indeksine taşma hatası (`start_pos > end_pos`) giderildi; tabakalı belge bölme eklendi; `raw_score` / `null_score` / `null_score_diff` çıktıları eklendi.
+- [x] `src/models/qa/standard_audit.py`: `"nda"` alt-dizgi hatası (`arasında`) `\bnda\b` kelime sınırıyla düzeltildi; eşleşme yoksa `"unknown"` dönüyor.
+- [x] `src/models/qa/qa_inference.py` & `models.py`: `allow_unanswerable=True`, `null_score_diff` ile maddeler arası logit sıralaması, `doc_char_start`/`doc_char_end` alanları, `HeuristicQAReader` `T.C.` kesilme ve cevapsız soru halüsinasyon düzeltmeleri tamamlandı.
+- [x] `src/models/qa/metrics.py` & `retriever.py`: Sayı sonu nokta normalizasyonu (`25.000.`), ölü `_PUNCT_RE` temizliği, `chunk_long_text` entegrasyonu, `evaluate_qa_breakdown` ve `evaluate_retriever_recall` eklendi.
+- [x] `src/models/qa/build_legal_qa_dataset.py` & `data/annotated/legal_qa_squad.json`: 48 sözleşme / 408 QA (96 cevaplanamaz + 12 adet >512 token uzun sözleşme) üretildi.
+- [x] `src/models/qa/train.py` & `notebooks/faz4_qa_colab_egitim.ipynb`: Eğitim öncesi otomatik zero-shot baseline ölçümü, validation eşik kalibrasyonu (`qa_inference_config.json`), `main` dalı ve `max_length=512, doc_stride=128` ayarları eklendi.
+
+### Faz 3 — NER (`fix/faz3-audit` → `main` merge edildi, `ffd6e27`)
+- [x] `src/data_prep/expand_ner_dataset.py` & `data/annotated/expanded_ner_bio.json`: 60 sözleşme / 300 benzersiz maddeye çıkarılarak train–test arası **%63,3 verbatim tekrar %0'a indirildi**.
+- [x] `src/data_prep/build_sample_dataset.py` & `augment_ner.py`: `TOKEN_PATTERN` içindeki `%` silinme hatası ve `.split()` tutarsızlığı giderildi; `sample_ner_bio.json`, `expanded_ner_bio.json` ve `augmented_ner_bio.json` (600 kayıt) yeniden üretildi.
+- [x] `src/models/ner/ner_inference.py`: Subword-bütçeli örtüşmeli chunking (`max_subwords_per_chunk=440`, `overlap_words=20`), çakışma tekilleştirme ve CLI `.json` sözleşme girdisi desteği eklendi.
+- [x] `src/models/ner/train_ner.py`: `warmup_ratio=0.1`, `save_total_limit=2` ve `EarlyStoppingCallback(patience=3)` eklendi.
+- [x] `docs/FAZ3_NER_KULLANIM_REHBERI.md` & `README.md` güncellendi; `47/47` test geçiyor.
+
+---
+
+## ⏳ 2. Halledilmesi Gerekenler (Öncelik Sırasıyla)
+
+### A. Git / Branch İşlemleri (Hemen)
+- [x] **PR Merge (`fix/faz3-audit` → `main`):** GitHub'da PR #9 (`ffd6e27`) ile merge edildi.
+- [x] **Yerel `main` senkronizasyonu & `docs/güncelleme.md` push:** Yerel `main` güncel ve `docs/güncelleme.md` pushlandı.
+
+### B. Faz 4 — QA Colab T4 Eğitimi ve Raporlama (Yüksek Öncelik / DoD)
+- [ ] **Colab T4 GPU eğitimini tamamla:** `notebooks/faz4_qa_colab_egitim.ipynb` defterini `main` dalından çalıştır (Hücre 1–8) ve `checkpoints/qa_legal` klasörünü Google Drive'a yedekle.
+- [ ] **Eğitilmiş QA modelini yerelde doğrula:** Drive'daki `qa_legal` klasörünü `checkpoints/qa_legal/` altına indirip gerçek sözleşme üzerinde test et:
+  ```powershell
+  .\.venv\Scripts\python.exe -m src.models.qa --input data\raw\kira_ornek_01_temiz.txt --audit --model-path checkpoints\qa_legal
+  ```
+- [ ] **Kalıcı metrik kanıtını repoya ekle:** Colab'da oluşan `eval_metrics.json` dosyasını `reports/faz4_qa_eval_metrics.json` olarak repoya kaydet.
+- [ ] **`docs/FAZ4_QA_DENEY_SONUCLARI.md` dosyasını güncelle:** Eski CPU koşusundaki (`max_length=192`, `%94.44 / %95.96`, `n=36`) sayıları silip yeni Colab T4 GPU sonuçlarıyla (`overall`, `has_answer`, `no_answer`, zero-shot baseline vs. fine-tuned, kalibre edilen eşik) değiştir.
+
+### C. Faz 3 — NER Yeniden Eğitim ve Raporlama (Yüksek Öncelik / DoD)
+- [ ] **Yeni %0-tekrarlı veriyle Colab T4 NER eğitimi al:** `fix/faz3-audit` `main`'e merge edildikten sonra `notebooks/faz3_ner_colab_egitim.ipynb` defterini tekrar çalıştır (60 sözleşme / 300 benzersiz madde + `%` işareti korunmuş + warmup & early stopping).
+- [ ] **Eğitilmiş NER modelini yerelde doğrula:** Drive'daki güncel `ner_turkish_legal` klasörünü `checkpoints/ner_turkish_legal/` altına koy ve test et:
+  ```powershell
+  .\.venv\Scripts\python.exe -m src.models.ner.ner_inference --input data\raw\kira_ornek_01_temiz.txt --model-dir checkpoints\ner_turkish_legal --min-score 0.50
+  ```
+- [ ] **Kalıcı metrik ve hata analizi kanıtını repoya ekle:** Yeni Colab koşusundan gelen `training_summary.json`, `error_analysis.json`, `entity_f1_bar.png` ve (hata varsa) `confusion_heatmap.png` dosyalarını `reports/faz3_ner/` altına kaydet.
+
+### D. Ortam Tekrarlanabilirliği (Küçük / Hızlı)
+- [ ] **`requirements.lock` oluştur:** Paket sürümlerini sabitlemek için sanal ortamdan kilit dosyası üretip repoya ekle:
+  ```powershell
+  uv pip freeze --python .\.venv\Scripts\python.exe > requirements.lock
+  ```
+
+### E. Veri Kalitesi & Akademik Güçlendirme (Orta–Uzun Vadeli / Jüri İçin)
+- [ ] **Gerçek/baro sözleşmelerinin manuel etiketlenmesi (Faz 1 / Faz 3):** Label Studio üzerinden 30–50 gerçek (anonimleştirilmiş) Kira ve NDA sözleşmesini etiketleyip `label_studio_export.json` ile NER modelini tekrar eğit; sentetik-dışı gerçek F1 skorunu raporla.
+- [ ] **QA test setini 100+ soruya genişletme (Faz 4):** Mevcut 52 soruluk QA test setini (istatistiksel güven aralığını daraltmak için) ek gerçek/çeşitli sözleşmelerle **100+ test sorusuna** çıkar.
+- [ ] **Retriever Recall benchmark raporu:** Çok maddeli gerçek sözleşmeler üzerinde `evaluate_retriever_recall` çalıştırıp `Recall@1`, `Recall@3`, `MRR` sonuçlarını `reports/` altına kaydet.
+
+---
+
+## 🎯 Faz 3 & Faz 4 DoD Kapanış Kriteri
+- `checkpoints/ner_turkish_legal` ve `checkpoints/qa_legal` yerelde yeniden yüklenip CLI ile örnek sözleşmelerde doğrulandığında,
+- `reports/` altında her iki fazın gerçek Colab T4 GPU metrik JSON'ları ve güncel `docs/FAZ4_QA_DENEY_SONUCLARI.md` yer aldığında,
+- `pytest` paketinin tamamı yeşil geçtiğinde,
+Faz 3 ve Faz 4 **tam onaylı** olarak kapatılabilir ve **Faz 5 (Hibrit Motor)** aşamasına geçilebilir.
