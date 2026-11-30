@@ -163,6 +163,57 @@ def align_word_predictions(
     return token_preds
 
 
+def _build_word_chunks_by_subword_budget(
+    word_spans: Sequence[Tuple[str, int, int]],
+    tokenizer: Any,
+    *,
+    max_subwords: int = 440,
+    overlap_words: int = 20,
+) -> List[List[Tuple[str, int, int]]]:
+    """Kelimeleri BERT 512 subword sınırını aşmayacak örtüşmeli (overlapping) pencerelere böler."""
+    if not word_spans:
+        return []
+
+    subword_lens = [
+        max(1, len(tokenizer.tokenize(w_text))) for w_text, _, _ in word_spans
+    ]
+    chunks: List[List[Tuple[str, int, int]]] = []
+    start = 0
+    n = len(word_spans)
+
+    while start < n:
+        budget = 0
+        end = start
+        while end < n and (budget + subword_lens[end] <= max_subwords or end == start):
+            budget += subword_lens[end]
+            end += 1
+
+        chunks.append(list(word_spans[start:end]))
+        if end >= n:
+            break
+        next_start = max(start + 1, end - overlap_words)
+        start = next_start
+    return chunks
+
+
+def _deduplicate_entities(entities: Sequence[EntityPrediction]) -> List[EntityPrediction]:
+    """Örtüşmeli pencerelerden gelen tekrar/kısmi varlıkları en yüksek skorla tekilleştirir."""
+    if not entities:
+        return []
+    # Önce başlangıç/uzunluk/skor ile sırala; çakışan span'larda daha yüksek skorlu (eşitse uzun) olanı seç
+    ranked = sorted(
+        entities,
+        key=lambda e: (-e.score, -(e.end - e.start), e.start),
+    )
+    selected: List[EntityPrediction] = []
+    for cand in ranked:
+        overlaps = any(not (cand.end <= kept.start or cand.start >= kept.end) for kept in selected)
+        if not overlaps:
+            selected.append(cand)
+    selected.sort(key=lambda e: e.start)
+    return selected
+
+
 class LegalNERPredictor:
     """Eğitilmiş Türkçe Hukuk NER modeli için çıkarım sınıfı."""
 
@@ -193,7 +244,8 @@ class LegalNERPredictor:
         text: str,
         *,
         min_score: float | None = None,
-        max_words_per_chunk: int = 180,
+        max_subwords_per_chunk: int = 440,
+        overlap_words: int = 20,
     ) -> List[EntityPrediction]:
         """Verilen ham Türkçe hukuk metnindeki varlıkları çıkarır."""
         if not text.strip():
@@ -205,10 +257,15 @@ class LegalNERPredictor:
             return []
 
         placeholder_ranges = _find_placeholder_ranges(text) if self.ignore_placeholders else []
+        chunks = _build_word_chunks_by_subword_budget(
+            word_spans,
+            self.tokenizer,
+            max_subwords=max_subwords_per_chunk,
+            overlap_words=overlap_words,
+        )
         all_entities: List[EntityPrediction] = []
 
-        for chunk_start in range(0, len(word_spans), max_words_per_chunk):
-            batch_spans = word_spans[chunk_start : chunk_start + max_words_per_chunk]
+        for batch_spans in chunks:
             words = [item[0] for item in batch_spans]
             encoded = self.tokenizer(
                 words,
@@ -236,7 +293,7 @@ class LegalNERPredictor:
             )
             all_entities.extend(merge_bio_spans(text, token_preds, min_score=threshold))
 
-        return all_entities
+        return _deduplicate_entities(all_entities)
 
     def annotate_clauses(
         self,
@@ -258,8 +315,38 @@ class LegalNERPredictor:
         *,
         min_score: float | None = None,
     ) -> Dict[str, Any]:
-        """PDF/DOCX/TXT dosyasını Faz 2 parser'dan geçirip madde bazlı NER çalıştırır."""
-        parsed = parse_document(file_path)
+        """PDF/DOCX/TXT veya Faz 2 sözleşme JSON dosyası üzerinde madde bazlı NER çalıştırır."""
+        path = Path(file_path)
+        if path.suffix.lower() == ".json":
+            if not path.exists():
+                raise FileNotFoundError(f"JSON dosyası bulunamadı: {path}")
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Geçersiz JSON sözleşme dosyası ({path}): {exc}") from exc
+
+            if isinstance(payload, list):
+                clauses_json = payload
+                source_path = str(path)
+                title = path.stem
+            elif isinstance(payload, dict) and isinstance(payload.get("maddeler"), list):
+                clauses_json = payload["maddeler"]
+                source_path = str(payload.get("source_path") or path)
+                title = str(payload.get("title") or path.stem)
+            else:
+                raise ValueError(
+                    f"Beklenen sözleşme JSON yapısı bulunamadı ({path}). "
+                    "'maddeler' listesi veya madde sözlük listesi bekleniyor."
+                )
+
+            return {
+                "source_path": source_path,
+                "title": title,
+                "clause_count": len(clauses_json),
+                "maddeler": self.annotate_clauses(clauses_json, min_score=min_score),
+            }
+
+        parsed = parse_document(path)
         clauses_json = parsed.to_clauses_json(include_offsets=True)
         return {
             "source_path": parsed.document.source_path,
@@ -282,7 +369,7 @@ def annotate_clauses_with_predictor(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Türkçe Hukuk NER çıkarım CLI")
-    parser.add_argument("--input", type=Path, required=True, help="Sözleşme dosyası (.pdf/.docx/.txt)")
+    parser.add_argument("--input", type=Path, required=True, help="Sözleşme dosyası (.pdf/.docx/.txt/.json)")
     parser.add_argument("--model-dir", type=Path, default=DEFAULT_CHECKPOINT_DIR, help="Eğitilmiş NER model klasörü")
     parser.add_argument("--output", type=Path, default=None, help="JSON çıktı yolu (opsiyonel)")
     parser.add_argument(

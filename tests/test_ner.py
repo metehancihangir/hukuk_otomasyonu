@@ -158,7 +158,7 @@ def test_colab_notebook_is_valid_json() -> None:
     assert len(nb["cells"]) >= 6
 
 
-def test_expanded_ner_dataset_has_40_docs_and_leakage_free_split() -> None:
+def test_expanded_ner_dataset_has_60_docs_and_zero_verbatim_leakage() -> None:
     from src.data_prep.validate_dataset import load_ner_labels, validate_ner_dataset
 
     expanded_path = ROOT_DIR / "data" / "annotated" / "expanded_ner_bio.json"
@@ -167,17 +167,26 @@ def test_expanded_ner_dataset_has_40_docs_and_leakage_free_split() -> None:
 
     report = validate_ner_dataset(records, valid_labels)
     assert report.is_valid, report.errors
-    assert len(records) == 200
-    assert len({r["doc_id"] for r in records}) == 40
+    assert len(records) == 300
+    assert len({r["doc_id"] for r in records}) == 60
+    assert len({r["text"] for r in records}) == 300, "Her kayıt benzersiz metin olmalıdır"
+    assert any("%" in tok for r in records for tok in r["tokens"]), "% işareti korunmalıdır"
 
     splits = split_by_document(records, seed=42)
     train_docs = {r["doc_id"] for r in splits["train"]}
     val_docs = {r["doc_id"] for r in splits["validation"]}
     test_docs = {r["doc_id"] for r in splits["test"]}
-    assert len(train_docs) == 28 and len(val_docs) == 6 and len(test_docs) == 6
+    assert len(train_docs) == 42 and len(val_docs) == 9 and len(test_docs) == 9
     assert train_docs.isdisjoint(val_docs)
     assert train_docs.isdisjoint(test_docs)
     assert val_docs.isdisjoint(test_docs)
+
+    train_texts = {r["text"] for r in splits["train"]}
+    val_texts = {r["text"] for r in splits["validation"]}
+    test_texts = {r["text"] for r in splits["test"]}
+    assert train_texts.isdisjoint(val_texts)
+    assert train_texts.isdisjoint(test_texts)
+    assert val_texts.isdisjoint(test_texts)
 
 
 # ---------------------------------------------------------------------------
@@ -332,3 +341,64 @@ def test_augmented_dataset_prevents_leakage_in_split_by_document() -> None:
     assert val_groups.isdisjoint(test_groups)
     assert not any(r.get("is_augmented") for r in splits["validation"])
     assert not any(r.get("is_augmented") for r in splits["test"])
+
+
+def test_subword_budget_chunking_dedup_and_json_contract_input(tmp_path: Path) -> None:
+    """Örtüşmeli subword chunking, tekrar silme ve .json sözleşme girdisi doğru çalışmalı."""
+    from src.models.ner.ner_inference import (
+        LegalNERPredictor,
+        _build_word_chunks_by_subword_budget,
+        _deduplicate_entities,
+        _extract_word_spans,
+    )
+
+    class _DummyTok:
+        def tokenize(self, word: str) -> List[str]:
+            return [word[:3], word[3:]] if len(word) > 3 else [word]
+
+    text = " ".join(f"kelime{i}" for i in range(40))
+    spans = _extract_word_spans(text)
+    chunks = _build_word_chunks_by_subword_budget(spans, _DummyTok(), max_subwords=20, overlap_words=4)
+    assert len(chunks) >= 3
+    # Her pencere <= 20 subword sınırında ve ardışık pencereler örtüşmeli
+    assert chunks[0][-4:] == chunks[1][:4]
+
+    deduped = _deduplicate_entities(
+        [
+            EntityPrediction("25.000 TL", "TUTAR", 0.92, 10, 19),
+            EntityPrediction("25.000 TL", "TUTAR", 0.80, 10, 19),
+            EntityPrediction("25.000", "TUTAR", 0.85, 10, 16),
+        ]
+    )
+    assert len(deduped) == 1 and deduped[0].score == 0.92
+
+    # JSON sözleşme girdisi testi (sahte predictor metodunu bağlayarak)
+    pred = object.__new__(LegalNERPredictor)
+    pred.predict_text = lambda metin, min_score=None: (
+        [EntityPrediction("25.000 TL", "TUTAR", 0.95, metin.index("25.000 TL"), metin.index("25.000 TL") + 9)]
+        if "25.000 TL" in metin
+        else []
+    )
+    contract_json = tmp_path / "contract.json"
+    contract_json.write_text(
+        json.dumps(
+            {
+                "source_path": "ornek.pdf",
+                "title": "Örnek Kira",
+                "maddeler": [{"madde_no": "1", "baslik": "BEDEL", "metin": "Aylık 25.000 TL ödenir."}],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    res = pred.annotate_contract_file(contract_json)
+    assert res["clause_count"] == 1
+    assert res["maddeler"][0]["entities"][0]["text"] == "25.000 TL"
+
+    bad_json = tmp_path / "corrupt.json"
+    bad_json.write_text("{bozuk", encoding="utf-8")
+    try:
+        pred.annotate_contract_file(bad_json)
+        assert False, "Bozuk JSON ValueError fırlatmalıydı"
+    except ValueError:
+        pass

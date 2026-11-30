@@ -18,6 +18,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from src.data_prep.build_sample_dataset import TOKEN_PATTERN
+
 DEFAULT_INPUT = (
     Path(__file__).resolve().parents[2] / "data" / "annotated" / "expanded_ner_bio.json"
 )
@@ -146,7 +148,7 @@ def _swap_entity_in_record(
     tags = _get_tags(record)
     start, end, _ = span
 
-    new_tokens = new_surface.split()
+    new_tokens = TOKEN_PATTERN.findall(new_surface) or new_surface.split()
     new_tags = [f"B-{etype}"] + [f"I-{etype}"] * (len(new_tokens) - 1)
 
     tokens = tokens[:start] + new_tokens + tokens[end:]

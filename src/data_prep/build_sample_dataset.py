@@ -21,7 +21,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 ANNOTATED_DIR = ROOT_DIR / "data" / "annotated"
 RAW_DIR = ROOT_DIR / "data" / "raw"
 
-TOKEN_PATTERN = re.compile(r"\w+(?:[./%'-]\w+)*|[.,;:!?()\[\]\"']")
+TOKEN_PATTERN = re.compile(r"%\d+(?:[.,]\d+)*|\w+(?:[./%'-]\w+)*|[.,;:!?()\[\]\"'%]")
 
 # (id, contract_type, text, [(substring, entity_label), ...])
 SAMPLE_NER_SPECS: List[Tuple[str, str, str, List[Tuple[str, str]]]] = [
