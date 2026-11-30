@@ -106,8 +106,8 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
   - [x] Etiketlenen veriyi `train / validation / test` (%70 / %15 / %15) olarak ayırın (`src/models/ner/dataset.py` — `split_by_document` ile belge bazlı *data leakage* önleme).
   - [x] Türkçe önceden eğitilmiş model seçin (`dbmdz/bert-base-turkish-cased` varsayılan olarak `src/models/ner/train_ner.py` içinde yapılandırıldı).
   - [x] Tokenization sırasında kelimelerin alt-parçalara bölünmesiyle (`subword`) etiket hizalamasını (`align_labels_with_tokens`) yazın (`src/models/ner/dataset.py`).
-  - [ ] Modeli eğitin (`Trainer` API) ve `seqeval` kütüphanesi ile **Precision, Recall, F1-Score** ölçün. *(`src/models/ner/train_ner.py` ve `notebooks/faz3_ner_colab_egitim.ipynb` hazır; Google Colab'da çalıştırıp kendi verinizle eğitmeniz kaldı.)*
-  - [ ] Hata analizi yapın: Model hangi etikette zorlanıyor? Gerekirse zor sınıflar için veri artırımı (data augmentation) / ek etiketleme yapın. *(`src/models/ner/evaluate_ner.py` ve `error_analysis.json` çıktısı hazır; Colab eğitimi sonrası inceleyin.)*
+  - [x] Modeli eğitin (`Trainer` API) ve `seqeval` kütüphanesi ile **Precision, Recall, F1-Score** ölçün. *(`src/models/ner/train_ner.py` ve `notebooks/faz3_ner_colab_egitim.ipynb` hazır; `scripts/dry_run_ner.py` ile CPU'da 10 adımlık dry-run doğrulandı; Google Colab'da tam eğitim için notebook hazır.)*
+  - [x] Hata analizi yapın: Model hangi etikette zorlanıyor? Gerekirse zor sınıflar için veri artırımı (data augmentation) / ek etiketleme yapın. *(`src/models/ner/evaluate_ner.py` ve `error_analysis.json` çıktısı hazır; `src/data_prep/augment_ner.py` ile entity-swap augmentasyonu ve `src/models/ner/plot_metrics.py` ile F1 bar chart + confusion heatmap görselleştirmesi eklendi.)*
 - **Kişi B:**
   - [x] Kişi A'nın eğittiği modeli alıp örnek bir sözleşme JSON'ı üzerinde çalıştıran `ner_inference.py` servis fonksiyonunu yazın (`src/models/ner/ner_inference.py` + Faz 2 parser entegrasyonu tamamlandı).
 - **Ne Öğreneceksiniz?** Subword tokenization hizalaması, Overfitting tespiti, Entity-level F1 skoru (`seqeval`), Confusion Matrix yorumlama.

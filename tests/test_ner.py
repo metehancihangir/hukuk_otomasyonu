@@ -178,3 +178,85 @@ def test_expanded_ner_dataset_has_40_docs_and_leakage_free_split() -> None:
     assert train_docs.isdisjoint(val_docs)
     assert train_docs.isdisjoint(test_docs)
     assert val_docs.isdisjoint(test_docs)
+
+
+# ---------------------------------------------------------------------------
+# Faz 3 ek testleri: augment_ner, plot_metrics, dry_run
+# ---------------------------------------------------------------------------
+
+
+def test_augment_ner_increases_weak_class_support_and_validates_bio() -> None:
+    """augment_ner: zayıf sınıf sayısını artırmalı ve validate_ner_dataset'ten geçmeli."""
+    from src.data_prep.augment_ner import augment_dataset
+    from src.data_prep.validate_dataset import load_ner_labels, validate_ner_dataset
+
+    records = [
+        {
+            "id": "test_aug_doc1_m1",
+            "doc_id": "test_aug_doc1",
+            "contract_type": "kira",
+            "tokens": ["herhangi", "bir", "neden", "göstermeksizin", "fesih"],
+            "ner_tags": ["B-RISKLI_IFADE", "I-RISKLI_IFADE", "I-RISKLI_IFADE", "I-RISKLI_IFADE", "O"],
+        },
+        {
+            "id": "test_aug_doc2_m1",
+            "doc_id": "test_aug_doc2",
+            "contract_type": "nda",
+            "tokens": ["Ahmet", "Yılmaz", "taraf", "olarak"],
+            "ner_tags": ["B-TARAF", "I-TARAF", "O", "O"],
+        },
+    ]
+    augmented, report = augment_dataset(records, min_count=5, seed=42)
+    assert report["original_count"] == 2
+    assert report["augmented_count"] == 2
+    assert report["total_count"] == 4
+    assert report["entity_support_after"]["RISKLI_IFADE"] > report["entity_support_before"]["RISKLI_IFADE"]
+
+    aug_docs = [r["doc_id"] for r in augmented if r["doc_id"].startswith("aug_")]
+    assert len(aug_docs) == report["augmented_count"]
+
+    valid_labels = load_ner_labels(ROOT_DIR / "data" / "annotated" / "ner_schema.json")
+    val_report = validate_ner_dataset(augmented, valid_labels)
+    assert val_report.is_valid, val_report.errors
+
+
+def test_plot_metrics_runs_with_evaluate_ner_schema(tmp_path: Path) -> None:
+    """plot_metrics: `analyze_errors()` çıktısı formatıyla grafikleri hatasız üretmeli."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from src.models.ner.plot_metrics import generate_plots
+
+    error_data = {
+        "overall": {"precision": 0.75, "recall": 0.70, "f1": 0.72},
+        "weakest_entities": [
+            {"entity": "SURE", "precision": 0.65, "recall": 0.55, "f1": 0.60, "support": 12},
+            {"entity": "TUTAR", "precision": 0.75, "recall": 0.70, "f1": 0.72, "support": 10},
+            {"entity": "TARAF", "precision": 0.90, "recall": 0.80, "f1": 0.85, "support": 14},
+        ],
+        "top_confusion_pairs": [
+            {"transition": "B-TARAF -> O", "count": 3},
+            {"transition": "I-SURE -> O", "count": 2},
+        ],
+    }
+    ea_file = tmp_path / "error_analysis.json"
+    ea_file.write_text(json.dumps(error_data), encoding="utf-8")
+
+    produced = generate_plots(ea_file, tmp_path)
+    assert "entity_f1_bar" in produced
+    assert Path(produced["entity_f1_bar"]).exists()
+    assert "confusion_heatmap" in produced
+    assert Path(produced["confusion_heatmap"]).exists()
+
+
+def test_dry_run_produces_checkpoint(tmp_path: Path) -> None:
+    """dry_run: 2 adımlık eğitim config.json, summary ve error_analysis kaydetmeli."""
+    from src.models.ner.train_ner import train_ner_model
+
+    out_dir = tmp_path / "ner_dry_run"
+    summary = train_ner_model(max_steps=2, epochs=1, output_dir=out_dir)
+
+    assert (out_dir / "config.json").exists(), f"config.json bulunamadı: {out_dir}"
+    assert (out_dir / "training_summary.json").exists()
+    assert (out_dir / "error_analysis.json").exists()
+    assert "split_sizes" in summary
