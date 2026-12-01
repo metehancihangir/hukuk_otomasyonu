@@ -1,0 +1,632 @@
+[
+  {
+    "doc_id": "real_kira_01",
+    "contract_type": "kira",
+    "original_file": "docs/kira/01-konut-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_01.txt",
+    "title": "KONUT KİRA SÖZLEŞMESİ (STANDART, BELİRLİ SÜRELİ)",
+    "char_count": 10679,
+    "clause_count": 21,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_02",
+    "contract_type": "kira",
+    "original_file": "docs/kira/02-esyali-konut-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_02.txt",
+    "title": "EŞYALI KONUT KİRA SÖZLEŞMESİ (DEMİRBAŞ LİSTELİ)",
+    "char_count": 7495,
+    "clause_count": 17,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_kira_03",
+    "contract_type": "kira",
+    "original_file": "docs/kira/03-kefilli-konut-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_03.txt",
+    "title": "KEFİLLİ KONUT KİRA SÖZLEŞMESİ (MÜTESELSİL KEFALET ŞERHLİ)",
+    "char_count": 5986,
+    "clause_count": 14,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_kira_04",
+    "contract_type": "kira",
+    "original_file": "docs/kira/04-isyeri-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_04.txt",
+    "title": "ÇATILI İŞYERİ KİRA SÖZLEŞMESİ (DÜKKÂN VE OFİS)",
+    "char_count": 8899,
+    "clause_count": 19,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_05",
+    "contract_type": "kira",
+    "original_file": "docs/kira/05-alt-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_05.txt",
+    "title": "ALT KİRA SÖZLEŞMESİ (ASIL KİRAYA VERENİN YAZILI RIZASIYLA)",
+    "char_count": 6200,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_06",
+    "contract_type": "kira",
+    "original_file": "docs/kira/06-sezonluk-yazlik-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_06.txt",
+    "title": "SEZONLUK YAZLIK KİRA SÖZLEŞMESİ (GEÇİCİ KULLANIM, ALTI AY",
+    "char_count": 5901,
+    "clause_count": 13,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_07",
+    "contract_type": "kira",
+    "original_file": "docs/kira/07-arsa-arazi-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_07.txt",
+    "title": "ARSA VE AÇIK ALAN KİRA SÖZLEŞMESİ (ÇATISIZ TAŞINMAZ:",
+    "char_count": 6502,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_08",
+    "contract_type": "kira",
+    "original_file": "docs/kira/08-urun-kirasi-tarla-bahce-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_08.txt",
+    "title": "ÜRÜN KİRASI SÖZLEŞMESİ (TARLA, BAHÇE, ZEYTİNLİK VE SERA)",
+    "char_count": 7564,
+    "clause_count": 17,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_09",
+    "contract_type": "kira",
+    "original_file": "docs/kira/09-sirket-kiraci-lojman-konut-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_09.txt",
+    "title": "ŞİRKETİN KİRACI OLDUĞU KONUT KİRA SÖZLEŞMESİ (PERSONEL",
+    "char_count": 6407,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_10",
+    "contract_type": "kira",
+    "original_file": "docs/kira/1.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_10.txt",
+    "title": "real_kira_10",
+    "char_count": 8594,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_11",
+    "contract_type": "kira",
+    "original_file": "docs/kira/10-kira-sozlesmesi-ek-protokol-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_11.txt",
+    "title": "KİRA SÖZLEŞMESİ EK PROTOKOLÜ (SÜRE UZATMA, BEDEL",
+    "char_count": 5324,
+    "clause_count": 9,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_12",
+    "contract_type": "kira",
+    "original_file": "docs/kira/272125.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_12.txt",
+    "title": "real_kira_12",
+    "char_count": 5618,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_13",
+    "contract_type": "kira",
+    "original_file": "docs/kira/2SHD ÜYE OLMAYAN SÖZLEŞMESİ.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_13.txt",
+    "title": "KİRA SÖZLEŞMESİ",
+    "char_count": 14485,
+    "clause_count": 12,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_14",
+    "contract_type": "kira",
+    "original_file": "docs/kira/6-kira-sozlesmesi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_14.txt",
+    "title": "real_kira_14",
+    "char_count": 5104,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_kira_15",
+    "contract_type": "kira",
+    "original_file": "docs/kira/kira-sozlesmesi-ornegi-bos-word-pdf-sablonu.docx",
+    "anonymized_file": "data/raw/real_kira/real_kira_15.txt",
+    "title": "real_kira_15",
+    "char_count": 5362,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_16",
+    "contract_type": "kira",
+    "original_file": "docs/kira/kira-sozlesmesi-ornegi-konut.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_16.txt",
+    "title": "real_kira_16",
+    "char_count": 4981,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_17",
+    "contract_type": "kira",
+    "original_file": "docs/kira/Kira-Sozlesmesi-Ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_17.txt",
+    "title": "real_kira_17",
+    "char_count": 3788,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_kira_18",
+    "contract_type": "kira",
+    "original_file": "docs/kira/Kira-Sozlesmesi-PDF.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_18.txt",
+    "title": "real_kira_18",
+    "char_count": 6643,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_19",
+    "contract_type": "kira",
+    "original_file": "docs/kira/Kira-Sozlesmesi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_19.txt",
+    "title": "KONUT KİRA SÖZLEŞMESİ",
+    "char_count": 2564,
+    "clause_count": 13,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_20",
+    "contract_type": "kira",
+    "original_file": "docs/kira/kira_sozlesmesi_ornegi_kontrat_pdf_ev-isyeri-dukkan-bos-dolu-mesken-konut-indir.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_20.txt",
+    "title": "KİRA SÖZLEŞMESİ",
+    "char_count": 6383,
+    "clause_count": 9,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_21",
+    "contract_type": "kira",
+    "original_file": "docs/kira/KiraSozlesme.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_21.txt",
+    "title": "real_kira_21",
+    "char_count": 6872,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_22",
+    "contract_type": "kira",
+    "original_file": "docs/kira/KiraSozlesmesiOrnegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_22.txt",
+    "title": "KİRA SÖZLEŞMESİ",
+    "char_count": 11313,
+    "clause_count": 11,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_23",
+    "contract_type": "kira",
+    "original_file": "docs/kira/KİRA SÖZLEŞMESİ-web.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_23.txt",
+    "title": "KİRA SÖZLEŞMESİ",
+    "char_count": 11916,
+    "clause_count": 2,
+    "pii_masked": {
+      "IBAN": 1
+    },
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_24",
+    "contract_type": "kira",
+    "original_file": "docs/kira/konut-kira-sozlesmesi-ornegi (1).pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_24.txt",
+    "title": "KONUT KİRA SÖZLEŞMESİ",
+    "char_count": 10142,
+    "clause_count": 17,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_25",
+    "contract_type": "kira",
+    "original_file": "docs/kira/konut-kira-sozlesmesi-ornegi-2026.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_25.txt",
+    "title": "KONUT KİRA SÖZLEŞMESİ",
+    "char_count": 4611,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_26",
+    "contract_type": "kira",
+    "original_file": "docs/kira/konut-kira-sozlesmesi-ornegi.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_26.txt",
+    "title": "real_kira_26",
+    "char_count": 4612,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_27",
+    "contract_type": "kira",
+    "original_file": "docs/kira/ORNEK_KIRA-SOZLESMESI-ORNEGI.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_27.txt",
+    "title": "KİRA SÖZLEŞMESİ ÖRNEĞİ",
+    "char_count": 8579,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_kira_28",
+    "contract_type": "kira",
+    "original_file": "docs/kira/Sartname51.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_28.txt",
+    "title": "ANKARA BAROSU",
+    "char_count": 23576,
+    "clause_count": 41,
+    "pii_masked": {
+      "IBAN": 1
+    },
+    "split": "test"
+  },
+  {
+    "doc_id": "real_kira_29",
+    "contract_type": "kira",
+    "original_file": "docs/kira/sodapdf-converted-1.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_29.txt",
+    "title": "real_kira_29",
+    "char_count": 8974,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_01",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/1.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_01.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 14654,
+    "clause_count": 11,
+    "pii_masked": {
+      "EPOSTA": 1,
+      "VERGI_NO": 1
+    },
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_02",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/10.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_02.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 3426,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_nda_03",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/11.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_03.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 14409,
+    "clause_count": 16,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_04",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/12.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_04.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 10329,
+    "clause_count": 10,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_nda_05",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/13.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_05.txt",
+    "title": "GİZLİLİK VE VERİ KORUMA SÖZLEŞMESİ",
+    "char_count": 16248,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_06",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/14.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_06.txt",
+    "title": "real_nda_06",
+    "char_count": 4058,
+    "clause_count": 1,
+    "pii_masked": {
+      "TELEFON": 1
+    },
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_07",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/15.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_07.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 3738,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_nda_08",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/16.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_08.txt",
+    "title": "GİZLİLİK, FİKRİ MÜLKİYET VE",
+    "char_count": 11345,
+    "clause_count": 13,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_09",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/17.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_09.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 3838,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_10",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/18.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_10.txt",
+    "title": "BŞEÜ-BİDB Belge No",
+    "char_count": 9283,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_11",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/19.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_11.txt",
+    "title": "İş bu gizlilik sözleşmesi (bundan böyle sözleşme olarak anılacaktır) Bingöl Üniversitesi ile (bundan böyle",
+    "char_count": 11492,
+    "clause_count": 12,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_12",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/2.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_12.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 5313,
+    "clause_count": 8,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_13",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/20.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_13.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 11494,
+    "clause_count": 10,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_14",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/22.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_14.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 7590,
+    "clause_count": 14,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_15",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/24.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_15.txt",
+    "title": "KİŞİSEL VERİLERİN İŞLENMESİ, KORUNMASI ve AKTARILMASI HAKKINDA",
+    "char_count": 14233,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_16",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/25.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_16.txt",
+    "title": "real_nda_16",
+    "char_count": 6775,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_17",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/26.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_17.txt",
+    "title": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ TEKNOLOJİ TRANSFER OFİSİ ANONİM ŞİRKETİ",
+    "char_count": 9417,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_18",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/27.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_18.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 8094,
+    "clause_count": 14,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_19",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/28.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_19.txt",
+    "title": "real_nda_19",
+    "char_count": 5606,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_20",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/29.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_20.txt",
+    "title": "Teknoloji Geliştirme Bölgesi Üniversite Mah. Hastane Cad. No:33 C-211 Merkez Trabzon",
+    "char_count": 5360,
+    "clause_count": 12,
+    "pii_masked": {
+      "EPOSTA": 1,
+      "TELEFON": 4
+    },
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_21",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/3.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_21.txt",
+    "title": ": SZL.02",
+    "char_count": 11840,
+    "clause_count": 12,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_nda_22",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/30.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_22.txt",
+    "title": "Gizlilik Sözleşmesi ve Kişisel Verilerin",
+    "char_count": 16347,
+    "clause_count": 22,
+    "pii_masked": {
+      "EPOSTA": 1
+    },
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_23",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/5.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_23.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 13607,
+    "clause_count": 11,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_24",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/6.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_24.txt",
+    "title": "real_nda_24",
+    "char_count": 16387,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_25",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/7.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_25.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 1776,
+    "clause_count": 8,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_26",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/8.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_26.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 20061,
+    "clause_count": 10,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_27",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/9.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_27.txt",
+    "title": "İŞBU GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 6397,
+    "clause_count": 5,
+    "pii_masked": {},
+    "split": "train"
+  }
+]

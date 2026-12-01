@@ -1,0 +1,157 @@
+Gizlilik Sözleşmesi ve Kişisel Verilerin
+Güvenliği
+Gizlilik Sözleşmesi
+1) POLİTİKANIN AMACI ve KAPSAMI
+Bu Gizlilik ve Kişisel Verilerin Korunması Politikası (“POLİTİKA”), Covtex Feizy (“Veri
+Sorumlusu”) iş başvurusu yapan adaylar, tedarikçi, çevrimiçi ve fiziksel ziyaretçi, kullanıcı, müşteri, hissedar, ortak ve geliştiricilerine (“Kişi Grupları”) ait kişisel verilerin işlenmesine ilişkin olarak söz konusu kişi gruplarını aydınlatmayı hedeflemektedir.
+2) KİŞİSEL VERİLERİN İŞLENMESİNE İLİŞKİN İLKELER
+2.1) Hukuka ve Dürüstlük Kuralına Uygun İşleme
+Kişisel verilerin işlenmesinde hukuksal düzenlemelerle getirilen ilkeler ile genel güven ve dürüstlük kuralına uygun hareket edilmektedir.
+2.2) Kişisel Verilerin Doğru ve Gerektiğinde Güncel Olmasını Sağlama
+Kişi gruplarının işlenen kişisel verilerinin doğru ve güncel olması için dönemsel kontrol ve güncellemeler yapılmakta ve bu doğrultuda gerekli tedbirler alınmaktadır. Bu kapsamda kişisel verilerin doğruluğunu kontrol etme ve gerekli düzeltmeleri yapmaya yönelik sistemler
+Covtex feizy bünyesinde oluşturulur.
+2.3) Belirli, Açık ve Meşru Amaçlarla İşleme
+Kişisel veriler açık, belirli ve meşru veri işleme amaçlarına dayalı olarak işlenmektedir.
+Verilerin hangi amaçla işleneceği, aşağıda detaylı olarak yer almaktadır.
+2.4) İşlendikleri Amaçla Bağlantılı, Sınırlı ve Ölçülü Olma
+Kişisel veriler öngörülen amaç/amaçların gerçekleştirilebilmesi için ölçülü, amaçla ilintili ve sınırlı biçimde işlenmekte ve amacın gerçekleştirilmesiyle ilgili olmayan veya ihtiyaç duyulmayan kişisel verilerin işlenmesinden kaçınılmaktadır.
+2.5) İlgili Mevzuatta Öngörülen veya İşlendikleri Amaç İçin Gerekli Olan Süre Kadar
+Muhafaza Etme
+Covtex Feizy kişisel verileri ancak ilgili mevzuatta öngörülen veya işlendikleri amaç için gerekli olan süre kadar muhafaza etmektedir. Bu kapsamda, öncelikle ilgili mevzuatta kişisel verilerin saklanması için bir süre öngörülüp öngörülmediği tespit edilmekte, bir süre belirlenmişse bu süreye uygun davranılmakta, bir süre belirlenmemişse kişisel veriler işlendikleri amaç için gerekli olan süre kadar saklanmaktadır. Sürenin bitimi veya işlenmesini gerektiren sebeplerin ortadan kalkması halinde, daha uzun süre işlenmelerine izin veren hukuki bir sebep bulunmaması halinde, kişisel veriler Covtex Feizy ’ın Kişisel Verilerin
+Saklanması ve İmhası Politikası’na göre silinmekte, yok edilmekte veya anonim hale getirilmektedir.
+
+3) KİŞİ GRUPLARININ KİŞİSEL VERİLERİNİN İŞLENMESİ ŞARTLARI
+İlgili kişi gruplarının açık rızası, kişisel verilerin hukuka uygun olarak işlenmesini olanaklı kılan hukuka uygunluk sebeplerinden sadece bir tanesidir. Açık rıza dışında, aşağıda yer alan diğer hukuka uygunluk sebeplerinden birinin varlığı durumunda da kişisel veriler işlenebilir.
+Kişi grupları, işbu POLİTİKA ile işlenen kişisel verilerinin hangileri olduğu, kişisel verilerinin hangi amaçlarla ve hangi sebeplerle işlendiği, kişisel verilerinin hangi kaynaklardan toplandığı, bu kişisel verilerin kimlerle paylaşılacağı ve nasıl kullanılacağı gibi konularda ilgili kişilerden bilgi alma hakkına sahiptir.
+3.1) Kişisel Veri İşleme Faaliyetinin Dayanağı Aşağıda Belirtilen Hukuka Uygunluk
+Kişisel verilerin işlenmesinde hukuksal düzenlemelerle getirilen ilkeler ile genel güven ve dürüstlük kuralına uygun hareket edilmektedir.
+3.2) Kanunlarda Açıkça Öngörülmesi
+Kanunlarda açıkça kişisel veri işlenmesi öngörüldüğü hallerde, Covtex Feizy verisi işlenecek kişi gruplarının ayrıca açık rızasını almadan kişisel verilerini işler.
+3.3) Fiili İmkânsızlık Sebebiyle İlgilinin Açık Rızasının Alınamaması
+Kanunlarda açıkça kişisel veri işlenmesi öngörüldüğü hallerde, Covtex Feizy verisi işlenecek kişi gruplarının ayrıca açık rızasını almadan kişisel verilerini işler.
+3.4) Kanunlarda Açıkça Öngörülmesi
+Fiili imkânsızlık nedeniyle rızasını açıklayamayacak durumda olan veya rızasına geçerlilik tanınamayacak olan kişi grubunun kendisinin ya da başka bir kişinin hayatı veya beden bütünlüğünü korumak için kişisel verisinin işlenmesinin zorunlu olması halinde kişi grubunun açık rızası alınmaksızın verileri işlenebilir.
+3.5) Sözleşmenin Kurulması veya İfasıyla Doğrudan İlgili Olmas
+Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması kaydıyla, sözleşmenin taraflarına ait kişisel verilerin işlenmesinin gerekli olması halinde veriler işlenebilir. Örneğin
+Covtex Feizy ’a üyelik işleminin gerçekleştirebilmesi için Kullanıcı’nın verdiği kişisel veriler.
+3.6) Covtex Feizy Hukuki Yükümlülüğünü Yerine Getirmesi
+Veri sorumlusu olarak hukuki yükümlülükleri yerine getirmek için işlemenin zorunlu olması halinde açık rıza alınmaksızın kişi grubunun kişisel verileri işlenebilir.
+3.7) Kişi Gruplarının Kişisel Verisini Alenileştirmesi
+Kişi grubunun, kişisel verisinin kendisi tarafından alenileştirilmiş olması halinde, açık rızaya gerek olmaksızın veriler işlenebilir. Örneğin Üye’nin internette, sosyal medya hesaplarında herkese açık olarak paylaşmış olduğu kişisel veriler, bu paylaşım iradesine uygun ve ölçüde olduğu takdirde işlenebilecektir.
+
+3.8) Bir Hakkın Tesisi veya Korunması için Veri İşlemenin Zorunlu Olması
+Bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması halinde kişi grubunun açık rızası alınmaksızın verileri işlenebilir. Örneğin Kullanıcı’nın ilgili mahkemeye yapmış olduğu bir şikayete istinaden bilgilerinin bu şikayet dosyasına konulması.
+3.9) Meşru Menfaate Dayalı Olarak Verilerin İşlenmesi
+Kişi grubunun temel hak ve özgürlüklerine zarar vermemek kaydıyla Covtex Feizy’ın meşru menfaatleri için veri işlemenin zorunlu olması halinde kişi grubunun açık rızası alınmaksızın kişisel verileri işlenebilir. Örneğin Müşteri memnuniyetini sağlamak amacıyla Covtex Feizy tarafından memnuniyet anketleri yapılması.
+4) ÖZEL NİTELİKLİ KİŞİSEL VERİLERİN İŞLENEBİLECEĞİ HALLER
+Kişisel verilerin bir kısmı, “özel nitelikli kişisel veri” olarak ayrı şekilde düzenlenmekte ve özel bir korumaya tabi olmaktadır.
+4.1) Özel Nitelikli Kişisel Verilerin Açık Rızaya Dayalı Olarak İşlenmesi
+Özel nitelikli kişisel veriler, kişi grubunun açık rızası olması halinde, bu POLİTİKA’da belirtilen ilkeler ve gerekli idari ve teknik tedbirler alınarak işlenebilir.
+4.2) Özel Nitelikli Kişisel Verilerin Açık Rıza Olmaksızın İşlenebileceği Haller
+Özel nitelikli kişisel veriler, kişi grubunun açık rızası bulunmayan durumlarda Kişisel Verileri
+Koruma Kurulu (“Kurul”) tarafından belirlenecek olan yeterli önlemlerin alınması kaydıyla
+aşağıdaki durumlarda işlenebilecektir:
+-Kişi grubunun sağlığı ve cinsel hayatı dışındaki özel nitelikli kişisel veriler, kanunlarda öngörülen hallerde,
+-Kişi grubunun sağlığına ve cinsel hayatına ilişkin özel nitelikli kişisel veriler ise ancak kamu sağlığının korunması, koruyucu hekimlik, tıbbi teşhis, tedavi ve bakım hizmetlerinin yürütülmesi, sağlık hizmetleri ile finansmanının planlanması ve yönetimi amacıyla, sır saklama yükümlülüğü altında bulunan kişiler veya yetkili kurum ve kuruluşlar tarafından.
+5) KİŞİ GRUBUNUN AYDINLATILMASI VE BİLGİLENDİRİLMESİ
+Kişisel verilerin elde edilmesi sırasında kişi grubu Covtex Feizy tarafından bilgilendirilir. Bu kapsamda Covtex Feizy’ın irtibat kişisinin kimliği, kişisel verilerin hangi amaçla işleneceği, işlenen kişisel verilerin kimlere ve hangi amaçla aktarılabileceği, kişisel veri toplamanın yöntemi ve hukuki sebebi ile kişi gruplarının sahip oldukları haklar kendilerine bildirilir. Kişi gruplarının, kişisel verilerine ilişkin bilgi talep etmesi halinde, Covtex Feizy tarafından kisiselverilerim[at] Covtex Feizy üzerinden gerekli bilgilendirme yapılır. Covtex Feizy ın web sayfasını ziyaret eden kullanıcılara işbu Politika ile, sayfayı ziyaret etmekle kalmayıp aynı zamanda Üye olan kullanıcılara ise hem bu Politika ile hem de Üyelik sayfasından bilgilendirmeler yapılmaktadır.
+VERİ TALEP BİLGİLERİ VE VERİ SORUMLULARI
+
+Talep Maili:
+[EPOSTA_1]
+COVTEX FEİZY İrtibat Kişisi 1:
+SITKI BAĞCI [EPOSTA_1]
+COVTEX FEİZY İrtibat Kişisi 2:
+SEDA KÖK seda @covtex-feizy.com
+6) KİŞİSEL VERİLERİN KATEGORİZE EDİLMESİ
+Bu POLİTİKA kapsamında, Covtex Feizy tarafından kişi gruplarının aşağıda belirtilen
+kategorilerdeki kişisel verileri işlenmektedir:
+Kullanıcı Bilgisi
+İletişim Bilgisi
+Lokasyon Verisi
+Fiziksel Mekan Güvenlik Bilgisi
+Finansal Bilgi
+Özlük Bilgisi
+Aday Çalışan Bilgisi
+Kişi Grubu İşlem Bilgisi
+Hukuki İşlem ve Risk Bilgisi
+Özel Nitelikli Kişisel Veri
+Şikayet Yönetimi Bilgisi
+İçerik İşlem Bilgisi
+İçerik İlgili Bilgi
+7) KİŞİSEL VERİLERİN İŞLENME AMAÇLARI
+7.1) İşlenme Koşulları
+Kişisel veriler aşağıdaki koşullarla sınırlı olarak işlenmektedir. Bu koşullar;
+-Kişisel verilerinizin işlenmesine ilişkin ilgili faaliyetin kanunlarda açıkça öngörülmesi,
+-Kişisel verilerinizin Covtex Feizy tarafından işlenmesinin bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili ve gerekli olması,
+-Kişisel verilerin işlenmesinin Covtex Feizy ın hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması,
+-Kişisel verilerin kişi grubu tarafından alenileştirilmiş olması şartıyla; alenileştirme amacıyla sınırlı bir şekilde Covtex Feizy tarafından işlenmesi,
+-Kişisel verilerin Covtex Feizy tarafından işlenmesinin Covtex Feizy ’ın veya kişi gruplarının veya üçüncü kişilerin haklarının tesisi, kullanılması veya korunması için zorunlu olması,
+
+-Kişi gruplarının temel hak ve özgürlüklerine zarar vermemek kaydıyla Covtex Feizy ’ın meşru menfaatleri için kişisel veri işleme faaliyetinde bulunulmasının zorunlu olması,
+- Covtex Feizy tarafından kişisel veri işleme faaliyetinde bulunulmasının ilgili kişinin ya da bir başkasının hayatı veya beden bütünlüğünün korunması için zorunlu olması ve bu durumda da ilgili kişinin fiili imkânsızlık veya hukuki geçersizlik nedeniyle rızasını açıklayamayacak durumda bulunması.
+Yukarıda belirtilen şartların bulunmaması halinde; kişisel veri işleme faaliyetinde bulunmak için Covtex Feizy kişisel veri sahiplerinin açık rızalarına başvurmaktadır.
+7.2) İşlenme Araçları
+Covtex Feizy , kişisel verileri; aşağıda belirtilen amaçlarla işlemektedir:
+Hak İddia Eden 3. Kişi Grubu için:
+Yasal, düzenleyici ve şirket yönetimi yükümlülükleri ve doğru uygulama ile uyum sağlanması.
+Soruşturmayı veya yargılamayı yürüten makamı temsil eden kamu görevlisi, idari kurum
+çalışanı için:
+Yasal ve idari süreçlerin yönetiminde ihtiyaç duyulabilecek bilgi ve belgelerin temini. Yasal yükümlülüklerin yerine getirilmesi.
+Çevrimiçi Ziyaretçi için:
+Yasal düzenlemelere uyum gereği.
+Çevrimiçi ziyaretçi ve kullanıcıların sistem hareketlerinin loglanması.
+Hissedar/Ortak için:
+Yasal ve idari süreçlerin yönetiminde ihtiyaç duyulabilecek bilgi ve belgelerin temini.
+8) KİŞİSEL VERİLERİN İŞLENME AMAÇLARI
+Kişi grubuna ait kişisel veriler ve özel nitelikli kişisel veriler, işleme amaçları doğrultusunda gerekli güvenlik önlemleri alınarak üçüncü kişilere (üçüncü taraf şirketlere, üçüncü gerçek kişilere) aktarılabilmektedir.
+8.1) Kişisel Verilerin Aktarılması
+Kişisel veriler, KVKK Madde 8 ve Madde 9’da öngörülen koşulların gerçekleşmesi durumunda üçüncü kişilere aktarılabilir. Üyelerin e-posta ve/veya telefon numarası, tekilleştirme ve eşleştirme yapılması amacıyla yurtdışı 3. Kişilerle paylaşılabilmektedir.
+Siteye üye olmayan çevrimiçi ziyaretçilerin anonim nitelikteki bilgileri, site kullanım alışkanlıkları ilkeler ile toplanmakta paylaşılabilmektedir.
+
+8.2) Kişisel Verilerin Aktarıldığı Üçüncü Kişiler ve Aktarılma Amaçları
+Kişisel verileriniz aşağıda sıralanan veri konusu kişi gruplarına aktarılabilir:
+Covtex feizy nin iş ortaklarına, geliştiricilerine (İlgili Geliştiriciler), iştiraklerine, hissedarlarına,
+Hukuken yetkili kamu kurum ve kuruluşlarına,
+Hukuken yetkili özel hukuk kişilerine.
+Aktarımda bulunulan yukarıda belirtilen kişilerin kapsamı ve veri aktarım amaçları aşağıda yer almaktadır.
+9) KİŞİSEL VERİLERİN GÜVENLİĞİ
+Kişisel verilerin güvenliğini sağlamak adına yetkisiz erişim risklerini, kaza ile veri kayıplarını, verilerin kasti silinmesini veya verilerin zarar görmesini engelleyecek makul önlemler alınmaktadır. Kişisel verilere, erişim yetkisi bulunan kişilerden başkasının erişmesini engellemek adına gereken her türlü teknik ve fiziki önlemler alınır. Bu kapsamda özellikle yetkilendirme sistemi, hiç kimsenin gereğinden fazla kişisel veriye erişmesinin mümkün olmayacağı şekilde kurgulanır. Sağlık verileri gibi özel nitelikli kişisel verilerin güvenliği sağlanırken diğer kişisel verilere göre daha katı önlemler alınır.
+Yetkilendirilmiş kişiler gereken güvenlik kontrollerinden geçirilir.
+Kişisel verilere erişim kayıtları teknik imkânlar elverdiği ölçüde tutulur ve bu kayıtlar düzenli aralıklarla incelenir. Yetkisiz erişim söz konusu olduğunda derhal soruşturma başlatılır.
+Ayrıca bu kişiler görev ve sorumlulukları hakkında eğitilir.
+Covtex Feizy , işlenen verilerin güvenliğinin sağlanması amacıyla aşağıdaki
+yükümlülüklere uyar:
+Kişisel verilerin korunmasına ilişkin konularda hukuka uygun ve dürüst davranma,
+Kişisel verileri doğru, tam ve eksiksiz işleme,
+Güncelliğini kaybeden kişisel verilerin güncellenmesi amacıyla gerekli çalışmaları yapma,
+Kişisel verilerin işlenmesinde herhangi bir hukuka aykırılık fark ettiğinde ilgili yöneticiyi bilgilendirme,
+Kişisel verilere ilişkin kanuni hakların kullanılabilmesi için gerekli yönlendirmeleri yapma.
+10) KİŞİ GRUPLARININ YASAL HAKLARI VE KULLANMA YÖNTEMLERİ
+10.1) KVKK Kapsamında Kişisel Verilere İlişkin Haklar
+
+Kişisel verilere ilişkin olarak kişi gruplarının kullanabileceği haklar KVKK Madde 11’de yer
+almakta olup, aşağıdaki gibidir:
+-Kişisel veri işlenip işlenmediğini öğrenme,
+-Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,
+-Kişisel verileri işlenmişse buna ilişkin bilgi talep etme,
+-Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme,
+-Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,
+-İlgili mevzuatta öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme,
+-(d) ve (e) bentleri uyarınca yapılan işlemlerin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,
+-İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme,
+-Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme.
+10.2) Kişisel Verilere İlişkin Hakların Kullanılmasına İlişkin Esaslar
+Kişisel verilere ilişkin hakları kullanmak için Covtex Feizy kullanıcıları, üye olurken sisteme kaydettikleri e-posta adresleri üzerinden kisiselverilerim [EPOSTA_1] adresine gönderecekleri e-posta ile başvuru yapabileceklerdir.
+11) YÜRÜRLÜK VE GÜNCELLENEBİLİRLİK
+İşbu POLİTİKA yayımı tarihinde yürürlüğe girmiştir. POLİTİKA değişen koşullara ve mevzuata uyum amacıyla güncellenebilecektir.
+EK-1 POLİTİKADA YER ALAN TANIMLAR
+Açık Rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rıza.
+Anonim Hale Getirme: Kişisel verilerin, başka verilerle eşleştirilerek dahi hiçbir surette kimliği belirli veya belirlenebilir bir gerçek kişiyle ilişkilendirilemeyecek hâle getirilmesi.
+Kişisel Veri Sahibi: Kişisel verisi işlenen gerçek kişi.Örneğin; Kullanıcılar, Geliştiriciler…
+Kişisel Veri: Kimliği belirli veya belirlenebilir gerçek kişiye ilişkin her türlü bilgi.
+
+Özel Nitelikli Kişisel Veri: Irk, etnik köken, siyasi düşünce, felsefi inanç, din, mezhep veya diğer inançlar, kılık kıyafet, dernek, vakıf ya da sendika üyeliği, sağlık, cinsel hayat, ceza mahkumiyeti ve güvenlik tedbirleriyle ilgili veriler ile biyometrik ve genetik veriler özel nitelikli verilerdir.
+Kişisel Verilerin Korunması: Kişisel verilerin tamamen veya kısmen otomatik olan ya da herhangi bir veri kayıt sisteminin parçası olmak kaydıyla otomatik olmayan yollarla elde edilmesi, kaydedilmesi, depolanması, muhafaza edilmesi, değiştirilmesi, yeniden düzenlenmesi, açıklanması, aktarılması, devralınması, elde edilebilir hale getirilmesi, sınıflandırılması ya da kullanılmasının engellenmesi gibi veriler üzerinde gerçekleştirilen her türlü işlemdir.
+Veri İşleyen: Veri sorumlusunun verdiği yetkiye dayanarak onun adına kişisel veri işleyen gerçek ve tüzel kişidir.
+Veri Sorumlusu: Kişisel verilerin işleme amaçlarını ve vasıtalarını belirleyen, veri kayıt sisteminin kurulmasından ve yönetilmesinden sorumlu olan gerçek ve tüzel kişidir.

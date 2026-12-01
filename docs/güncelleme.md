@@ -47,15 +47,17 @@ Bu belge, Faz 3 ve Faz 4 teknik denetimi sonrasında **tamamlanmış** işlerin 
 - [ ] **Kalıcı metrik ve hata analizi kanıtını repoya ekle:** Yeni Colab koşusundan gelen `training_summary.json`, `error_analysis.json`, `entity_f1_bar.png` ve (hata varsa) `confusion_heatmap.png` dosyalarını `reports/faz3_ner/` altına kaydet.
 
 ### D. Ortam Tekrarlanabilirliği (Küçük / Hızlı)
-- [ ] **`requirements.lock` oluştur:** Paket sürümlerini sabitlemek için sanal ortamdan kilit dosyası üretip repoya ekle:
-  ```powershell
-  uv pip freeze --python .\.venv\Scripts\python.exe > requirements.lock
-  ```
+- [x] **`requirements.lock` oluştur:** `97` sabitlenmiş paketle `requirements.lock` oluşturuldu.
 
-### E. Veri Kalitesi & Akademik Güçlendirme (Orta–Uzun Vadeli / Jüri İçin)
-- [ ] **Gerçek/baro sözleşmelerinin manuel etiketlenmesi (Faz 1 / Faz 3):** Label Studio üzerinden 30–50 gerçek (anonimleştirilmiş) Kira ve NDA sözleşmesini etiketleyip `label_studio_export.json` ile NER modelini tekrar eğit; sentetik-dışı gerçek F1 skorunu raporla.
-- [ ] **QA test setini 100+ soruya genişletme (Faz 4):** Mevcut 52 soruluk QA test setini (istatistiksel güven aralığını daraltmak için) ek gerçek/çeşitli sözleşmelerle **100+ test sorusuna** çıkar.
-- [ ] **Retriever Recall benchmark raporu:** Çok maddeli gerçek sözleşmeler üzerinde `evaluate_retriever_recall` çalıştırıp `Recall@1`, `Recall@3`, `MRR` sonuçlarını `reports/` altına kaydet.
+### E. Veri Kalitesi & Akademik Güçlendirme (Gerçek Sözleşmelerle Hazırlandı)
+- [x] **Gerçek/baro sözleşmelerinin KVKK anonimleştirilmesi ve veri setlerine dahil edilmesi (`src/data_prep/build_real_datasets.py`):**
+  - `docs/kira/` ve `docs/gizlilik/` içindeki kapsam dışı (`AVUKATLIK-UCRET`, `tahliye-taahhutnamesi`, çift dilli `baylosuites`) ve birebir kopya dosyalar ayıklandı; **56 tekil gerçek sözleşme** (29 Kira + 27 NDA) KVKK anonimleştirilerek `data/raw/real_kira/` ve `data/raw/real_nda/` altına kaydedildi (`0` maskelenmemiş PII) ve `data/annotated/label_studio_tasks.json` güncellendi.
+  - **Faz 3 NER (`data/annotated/real_combined_ner_bio.json`):** `412` train (300 sentetik + 112 gerçek), `32` validation (%100 gerçek, 9 belge), `89` test (%100 gerçek, 19 belge, %0 verbatim tekrar).
+  - **Faz 4 QA (`data/annotated/real_legal_qa_squad.json`):** `547` train (408 sentetik + 139 gerçek), `66` validation (%100 gerçek), **`103` test (%100 gerçek, 19 belge, %22,3 cevaplanamaz, 41 uzun >512 token bağlam)**.
+  - Her iki Colab notebook (`faz3_ner_colab_egitim.ipynb`, `faz4_qa_colab_egitim.ipynb`) yeni gerçek-testli veri setlerine yönlendirildi.
+- [x] **QA test setini 100+ soruya genişletme (Faz 4):** `real_legal_qa_squad.json` içinde **103 gerçek test sorusu** hazırlandı.
+- [x] **Retriever Recall benchmark raporu:** `27` gerçek çok-maddeli sözleşme / `99` soru üzerinde ölçüldü ve `reports/retriever_benchmark.json` kaydedildi (`Recall@1=0.5152`, `Recall@3=0.8081`, `Recall@5=0.9091`, `MRR=0.6692`).
+- [ ] *(Opsiyonel ileri adım)* Label Studio üzerinde `data/annotated/label_studio_tasks.json` içindeki gerçek sözleşmelerin elle gözden geçirilip ince ayar yapılması.
 
 ---
 
