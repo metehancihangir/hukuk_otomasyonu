@@ -47,11 +47,11 @@ PII_PATTERNS: Tuple[PIIPattern, ...] = (
         label="EPOSTA",
         regex=re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
     ),
-    # Türkiye telefon numaraları (+90 5xx..., 05xx..., 0212...)
+    # Türkiye telefon numaraları (+90 5xx..., (+090) 5xx..., 05xx..., 0212...)
     PIIPattern(
         label="TELEFON",
         regex=re.compile(
-            r"(?<!\d)(?:\+90|0)\s*\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)"
+            r"(?<!\d)(?:\(\+?0?90\)|\+?0?90|0)\s*\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)"
         ),
     ),
     # MERSİS No (16 haneli)
@@ -65,15 +65,24 @@ PII_PATTERNS: Tuple[PIIPattern, ...] = (
         regex=re.compile(r"(?<!\d)[1-9]\d{10}(?!\d)"),
         validator="tckn",
     ),
-    # Etiketli Vergi No (örn. "Vergi No: 1234567890" veya "VKN: 1234567890")
+    # Etiketli Vergi No (örn. "Vergi No: 1234567890", "VKN: 123 456 7890")
     PIIPattern(
         label="VERGI_NO",
         regex=re.compile(
-            r"(\b(?:Vergi\s*(?:Kimlik)?\s*No|VKN)\s*[:.]?\s*)(\d{10})\b",
+            r"(\b(?:Vergi\s*(?:Kimlik)?\s*No|VKN)\s*[:.]?\s*)(\d{3}\s?\d{3}\s?\d{4}|\d{10})\b",
             re.IGNORECASE,
         ),
         value_group=2,
         prefix_group=1,
+    ),
+    # Sonekli Vergi No (örn. "325 004 9561 vergi numarası")
+    PIIPattern(
+        label="VERGI_NO",
+        regex=re.compile(
+            r"\b(\d{3}\s?\d{3}\s?\d{4}|\d{10})(?=\s+vergi\s+(?:numarası|no))",
+            re.IGNORECASE,
+        ),
+        value_group=1,
     ),
 )
 

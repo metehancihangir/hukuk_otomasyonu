@@ -1,0 +1,61 @@
+KİRA SÖZLEŞMESİ
+Kiralanana İlişkin Bilgi | Doldurulacak Bilgi
+Kiralananın mahallesi | [........]
+Kiralananın cadde / sokağı | [........]
+Kiralananın numarası | [........]
+Kiralananın cinsi | [........]
+Kiraya verenin adı soyadı / unvanı | [........]
+Kiraya verenin T.C. kimlik / vergi no. | [........]
+Kiraya verenin adresi | [........]
+Kiracının adı soyadı / unvanı | [........]
+Kiracının T.C. kimlik / vergi no. | [........]
+Kiracının adresi | [........]
+Kira başlangıç tarihi | [........]
+Kira süresi | [........]
+Yıllık kira bedeli | Rakamla: [........] Yazıyla: [........]
+Aylık kira bedeli | Rakamla: [........] Yazıyla: [........]
+Kiranın ödeme şekli ve günü | [........]
+Kiralananın kullanım şekli | Yalnız konut olarak [........]
+Kiralananın mevcut durumu | [........]
+KİRALANANLA BİRLİKTE TESLİM EDİLEN DEMİRBAŞLAR
+Sıra | Demirbaş, anahtar ve sayaç bilgisi | Teslim durumu
+1 | [........] | [........]
+2 | [........] | [........]
+3 | [........] | [........]
+4 | [........] | [........]
+GENEL KOŞULLAR
+1. Kiraya veren, kiralananı kararlaştırılan tarihte sözleşmede amaçlanan kullanıma elverişli durumda teslim eder ve sözleşme süresince bu durumda bulundurur.
+2. Kiracı, kiralananı özenle ve sözleşmede belirtilen amaca uygun kullanır; aynı taşınmazda oturan kişiler ile komşulara gerekli saygıyı gösterir.
+3. Kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı tamamen veya kısmen başkasına kiralayamaz ve kullanım hakkını devredemez. Türk Borçlar Kanunu'nun emredici hükümleri saklıdır.
+4. Kiracı, kiraya verenin yazılı rızası olmadıkça kiralananda yenilik veya değişiklik yapmaz. Yazılı rızada eski hâle getirme yükümlülüğü açıkça kararlaştırılmamışsa kanuni düzenleme uygulanır.
+5. Üçüncü kişilerin kiralanan üzerinde hak ileri sürmesi hâlinde kiracı durumu gecikmeden kiraya verene bildirir.
+6. Kiracı, giderilmesi kiraya verene ait olan ayıpları ve gecikmesinde zarar doğabilecek onarım ihtiyacını kiraya verene gecikmeden bildirir.
+7. Olağan kullanım için gerekli temizlik ve bakım giderleri ile yan giderlerin paylaşımında sözleşme ve emredici mevzuat uygulanır. Mülkiyetten doğan yükümlülükler aksi kanunen mümkün olmadıkça kiraya verene aittir.
+8. Kiracı, kiralanandaki zorunlu ayıp giderme ve bakım çalışmalarına uygun bildirim yapılması ve menfaatlerinin gözetilmesi şartıyla katlanır.
+9. Kiracı, sözleşme sonunda kiralananı teslim aldığı durumla karşılaştırmalı olarak; olağan kullanımdan doğan eskime ve bozulmalar hariç geri verir.
+10. Kiralananın ve demirbaşların teslim durumu başlangıç ve çıkış tutanaklarıyla kaydedilir. Kiracının sorumluluğu kendi kusuru veya sorumluluk alanındaki kişilerden kaynaklanan zararla sınırlıdır.
+11. Kiracı, bakım, yeniden kiralama veya satış amacıyla yapılacak makul incelemelere önceden uygun bildirim yapılması ve özel hayatına saygı gösterilmesi şartıyla izin verir.
+12. Kiralananın zamanında geri verilmemesinden doğan ve ispatlanan zararlar bakımından genel hükümler uygulanır.
+13. Kiracının ayıba ilişkin kanuni seçimlik hakları saklıdır; bu hakları peşinen ve genel olarak ortadan kaldıran kayıtlar uygulanmaz.
+14. Kiracının yaptığı faydalı veya lüks yeniliklerin akıbeti, kiraya verenin yazılı rızası ve Türk Borçlar Kanunu'nun 321. maddesi gözetilerek belirlenir.
+15. Anten, internet ve benzeri donanımlar, gerekli izinler alınarak ve taşınmazın bütünlüğü korunarak kurulabilir.
+16. Güvence bedeli kararlaştırılmışsa üç aylık kira bedelini aşamaz ve para veya kıymetli evrak biçimindeki güvence Türk Borçlar Kanunu'nun 342. maddesine uygun tutulur.
+17. Yenilenen kira dönemindeki artış, Türk Borçlar Kanunu'nun 344. maddesi ile sözleşme tarihinde yürürlükte olan emredici düzenlemelere göre uygulanır.
+18. Bu sözleşmede düzenlenmeyen hususlarda 6098 sayılı Türk Borçlar Kanunu ve ilgili mevzuat uygulanır.
+ÖZEL KOŞULLAR
+1. Kiralanan konut dışında kullanılamaz. Farklı bir kullanım ancak tarafların yazılı anlaşması ve gerekli idari izinlerle mümkündür.
+2. Kiralananda sürekli kalacak diğer kişiler: [........]
+3. Kira bedeli her ayın [........] günü, [........] bankası [........] şubesindeki [........] IBAN numaralı hesaba veya tarafların ispatlanabilir biçimde kararlaştırdığı diğer yöntemle ödenir.
+4. Kira bedelinin geç ödenmesinde kanuni temerrüt hükümleri uygulanır. Ceza koşulu veya sonraki kira bedellerini muaccel kılan kayıt uygulanmaz.
+5. Elektrik, su, doğal gaz, internet, aidat ve ortak kullanım giderlerinin paylaşımı: [........]
+6. Kapı, pencere, tesisat ve cihazların teslim durumu ekli teslim tutanağında gösterilir.
+7. Onarım bildirimleri [........] kanalıyla yapılır. Taraflar acil ve zorunlu hâller dışında makul süre tanır.
+8. Aboneliklerin devri ve sözleşme sonunda kapatılmasına ilişkin mutabakat: [........]
+9. Uyuşmazlıklarda kanunen görevli ve yetkili mahkeme ile icra daireleri esas alınır; tarafların kanunen yapabileceği geçerli yetki anlaşmaları saklıdır.
+10. Emredici hükümlere aykırı olmayan diğer özel koşullar: [........]
+İMZA
+İşbu sözleşme, on sekiz genel ve on özel koşul ile eklerinden oluşmak üzere [........] tarihinde [........] nüsha düzenlenmiş, taraflarca okunarak imzalanmıştır.
+Kiraya Veren | Kiracı | Kefil (varsa)
+Adı / Unvanı: [........] | Adı / Unvanı: [........] | Adı Soyadı: [........]
+Tarih: [........] | Tarih: [........] | Kefalet tarihi: [........]
+İmza: [........] | İmza: [........] | El yazısıyla azami miktar ve imza: [........]

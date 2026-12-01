@@ -588,3 +588,42 @@ def test_expanded_qa_dataset_has_unanswerables_long_docs_and_breakdown_metrics()
     )
     assert rec["recall@1"] == pytest.approx(1.0)
     assert rec["mrr"] == pytest.approx(1.0)
+
+
+def test_real_legal_qa_dataset_and_retriever_benchmark_meet_audit_criteria() -> None:
+    """Gerçek sözleşmeli QA veri seti >=100 gerçek test sorusu, ~%20 cevaplanamaz ve 0 PII içermeli."""
+    real_qa_path = ROOT_DIR / "data" / "annotated" / "real_legal_qa_squad.json"
+    payload = json.loads(real_qa_path.read_text(encoding="utf-8"))
+    report = validate_qa_dataset(payload)
+    assert report.is_valid, report.errors
+
+    examples = load_squad_examples(real_qa_path)
+    train, val, test = split_qa_examples_by_document(examples, seed=42)
+    assert len(test) >= 100, f"Test seti en az 100 gerçek soru içermeli, bulunan: {len(test)}"
+    assert len(val) >= 50
+
+    tr_docs = {e.doc_id for e in train}
+    va_docs = {e.doc_id for e in val}
+    te_docs = {e.doc_id for e in test}
+    assert tr_docs.isdisjoint(va_docs)
+    assert tr_docs.isdisjoint(te_docs)
+    assert va_docs.isdisjoint(te_docs)
+    # Test ve validation yalnızca gerçek sözleşmelerden (real_*) oluşmalı
+    assert all(d.startswith("real_") for d in te_docs)
+    assert all(d.startswith("real_") for d in va_docs)
+
+    unans_ratio = sum(e.is_impossible for e in test) / len(test)
+    assert 0.15 <= unans_ratio <= 0.30, f"Test cevaplanamaz oranı dengeli olmalı: {unans_ratio:.2%}"
+    assert any(len(e.context) >= 2000 for e in test), "Test setinde >512 token uzun gerçek sözleşme olmalı"
+
+    # KVKK PII kontrolü (test bağlamları)
+    for ex in test:
+        pii = anonymize_contract_text(ex.context, strict_tckn_checksum=False)
+        assert not pii.counts_by_label, f"Maskelenmemiş PII ({ex.doc_id}): {pii.counts_by_label}"
+
+    # Retriever benchmark raporu doğrulaması
+    bench_path = ROOT_DIR / "reports" / "retriever_benchmark.json"
+    bench = json.loads(bench_path.read_text(encoding="utf-8"))
+    assert bench["evaluated_docs"] >= 20
+    assert bench["total_queries"] >= 50
+    assert bench["recall@3"] >= 0.70

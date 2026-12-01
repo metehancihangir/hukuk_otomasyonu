@@ -402,3 +402,37 @@ def test_subword_budget_chunking_dedup_and_json_contract_input(tmp_path: Path) -
         assert False, "Bozuk JSON ValueError fırlatmalıydı"
     except ValueError:
         pass
+
+
+def test_real_combined_ner_dataset_is_valid_anonymized_and_real_only_eval() -> None:
+    """Gerçek+sentetik NER veri setinde val/test %100 gerçek sözleşme ve 0 sızıntılı olmalı."""
+    from src.data_prep.anonymizer import anonymize_contract_text
+    from src.data_prep.validate_dataset import load_ner_labels, validate_ner_dataset
+
+    real_ner_path = ROOT_DIR / "data" / "annotated" / "real_combined_ner_bio.json"
+    records = json.loads(real_ner_path.read_text(encoding="utf-8"))
+    valid_labels = load_ner_labels(ROOT_DIR / "data" / "annotated" / "ner_schema.json")
+    report = validate_ner_dataset(records, valid_labels)
+    assert report.is_valid, report.errors
+
+    splits = split_by_document(records, seed=42)
+    assert len(splits["train"]) >= 350
+    assert len(splits["validation"]) >= 25
+    assert len(splits["test"]) >= 60
+    assert all(r.get("source") == "real" for r in splits["validation"])
+    assert all(r.get("source") == "real" for r in splits["test"])
+
+    tr_docs = {r["doc_id"] for r in splits["train"]}
+    va_docs = {r["doc_id"] for r in splits["validation"]}
+    te_docs = {r["doc_id"] for r in splits["test"]}
+    assert tr_docs.isdisjoint(va_docs)
+    assert tr_docs.isdisjoint(te_docs)
+    assert va_docs.isdisjoint(te_docs)
+
+    tr_texts = {r["text"] for r in splits["train"]}
+    te_texts = {r["text"] for r in splits["test"]}
+    assert tr_texts.isdisjoint(te_texts)
+
+    for rec in splits["test"]:
+        pii = anonymize_contract_text(rec["text"], strict_tckn_checksum=False)
+        assert not pii.counts_by_label, f"PII bulundu ({rec['id']}): {pii.counts_by_label}"

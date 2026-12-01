@@ -1,0 +1,75 @@
+İş bu gizlilik sözleşmesi (bundan böyle sözleşme olarak anılacaktır) Bingöl Üniversitesi ile (bundan böyle
+Kurum olarak anılacaktır) Merkez: ………………… ’de bulunan …………………………… ticaret odasına
+…………………………… ticaret sicil numarası ile kayıtlı …………………………… Şirketi (bundan böyle
+Yüklenici olarak anılacaktır) arasında imzalanmıştır.
+Madde 1 - Sözleşmenin Konusu
+Kurum ile Yüklenici arasında …………… tarihinde yapılan ihale sonucunda imzalanan …………… tarihli sözleşme (bundan böyle ana sözleşme olarak anılacaktır) nedeniyle Kurumun Yükleniciye ifşa ettiği kendisine ait olan veya Kurumun ilişkili olduğu 3. kişilere ait olup iş amacı kapsamında Yükleniciye verilmiş ve Yüklenici personeli ile paylaşılmış olan gizli bilgilerinin Yüklenici tarafından korunmasına ilişkin tarafların hak ve yetkilerinin belirlenmesidir.
+Madde 2 - Gizli Bilgi
+Bu sözleşmede, “Gizli Bilgi”; bunlarla sınırlı olmaksızın ve fakat iş amacına ilişkin formüller, modeller, derlemeler, yazılımlar, programlar, cihazlar, yöntemler, teknikler ve süreçler, mali bilgiler ve veriler, iş planları, iş stratejileri, pazarlama planları, müşteri listeleri, personel listeleri ve bilgileri, fiyat listeleri, maliyet bilgileri, çalışanlarla ilgili bilgiler, buluşların tarifleri, süreç tarifleri, teknik know-how’a ilişkin açıklamalar, yeni ürünler ve yeni ürün geliştirme ile ilgili bilgiler ve tarifler, bilimsel ve teknik şartnameler dokümantasyon ve patent, faydalı model, marka, tasarım, kurumsal iletişim için kullanılan eserler gibi fikri ve sınai hakların konusunu teşkil eden ürün ve usullerle ilgili olarak resmi merciiler nezdinde henüz gerçekleşmemiş veya gerçekleşmekle beraber bu merciiler tarafından yayınlanmadan önce geri çekilmiş müracaatlar dâhil, tarafların bildiği veya mülkiyetinde olan veya bundan sonra öğreneceği veya edineceği, genel olarak bilinmemesi ve ifşasından ya da kullanımından ekonomik değer elde edebilecek başka kişiler tarafından meşru yollarla kolayca ulaşılamaması nedeniyle fiili veya potansiyel ekonomik değere sahip olan Kuruma ait veya Kurum tarafından iş amacı kapsamında rol alan herhangi bir 3. kişiye ifşa edilmiş ve iş amacı kapsamında 3. kişi tarafından Kuruma ifşa edilen her türlü bilgi anlamına gelir.
+Gizli bilgi yazılı veya sözlü, elektronik ortamda ifade edilmiş veya başka bir şekilde ifşa edilmiş bir bilgi, maddi veya maddi olmayan bir bilgi olabilir.
+Madde 3 - Gizli Bilgi Olarak Değerlendirilemeyecek Bilgiler
+Aşağıdaki bilgiler iş bu sözleşme kapsamında gizli bilgi olarak kabul edilmez.
+a) Zaten kamunun bilgisinde olan veya bilgiyi alan tarafın bu sözleşmeyi ihlal etmesi dışında başka bir yolla kamunun bilgisine giren bilgiler,
+b) Bilgiyi ifşa eden taraf, bilgiyi alan tarafa ifşa etmeden önce bilgiyi alan tarafın zaten bildiği bilgiler,
+c) Bilgiyi alan tarafın bilgiyi ifşa eden taraf dışında bir kaynaktan edindiği ve bilgiyi ifşa eden tarafa karşı gizlilik yükümlülüğünü ihlal etmeksizin edindiği bilgiler,
+d) Bilgiyi alan tarafın diğer tarafın gizli bilgilerinden faydalanmaksızın bağımsız olarak geliştirdiği bilgiler,
+Madde 4 - Gizli Bilgilerin Korunması
+İş bu sözleşmenin imzalanması ile Yüklenici, gizli nitelikteki tüm bilgileri kesinlikle özel ve gizli tutmayı, bunu bir sır saklama yükümlülüğü olarak addetmeyi, gizliliğin sağlanması ve sürdürülmesi, gizli bilginin veya herhangi bir kısmının kamu alanına girmesi veya Kurumun yazılı muvafakatini gerektiren
+Yüklenicinin mutlaka bilgilendirilmesi gereken çalışanları hariç üçüncü bir kişiye ifşasını önlemek için gerekli tüm tedbirleri almayı ve gerekli özeni göstermeyi beyan, kabul ve taahhüt eder.
+
+Bilgiyi Alan Yüklenici veya Alt Yüklenicileri;
+a) Her türlü Gizli Bilgiyi yalnızca iş amacı için kullanacak, bununla sınırlı olmaksızın, kendi gizli bilgilerinin gizliliğini korumak ve muhafaza etmek için aldığı önlemleri alarak ve ne olursa olsun, makul seviyede titizlik göstererek tüm gizli bilgilerin gizliliğini devam ettirecek ve koruyacaktır.
+b) Gizli bilgilere erişimi bu Sözleşmede yer alan gizlilik yükümlülükleri hakkında bilgilendirilmiş olan ve bu yükümlülüklere tabi olduğunu kabul eden ve iş amacı için “Gizli Bilgiyi” bilmesi zorunlu olan yetkili çalışanlar ve danışmanlarla sınırlı tutacak ve bunları da gerektiği kadar bilgilendirecektir.
+c) Bu Sözleşme kapsamında herhangi bir amaçla temin edilen herhangi bir yazılım veya donanımın girdilerinin ve çıktılarının, bununla sınırlı olmaksızın, yazılım veya donanımın işlevselliğini veya gerçekleştirdiği işlemleri tespit etmeye veya bunlardan sonuç çıkarmaya çalışmayacak, kaynak kodunu oluşturmayacak (disassemble), “ters mühendislik” (reverse engineering) işlemleri yapmayacak, “tersine derleme” (reverse compiling) işlemleri yapmayacak veya bunları analiz etmeyecektir.
+d) Gizli Bilgiyi ifşa eden tarafın açık yazılı izni olmadan herhangi bir üçüncü şahsa (İş amacı için gizli bilgiye ihtiyacı olan ve bu Sözleşmede yer alanlara benzer gizlilik yükümlülüklerine tabi olan yetkili alt yükleniciler hariç olmak kaydıyla) ifşa etmeyecektir.
+e) Tüm gizlilik yükümlülükleri, ifşa edilen bilgi bu Sözleşme uyarınca gizli kabul edildiği sürece,
+Sözleşmenin herhangi bir şekilde sona ermesinden itibaren yürürlükte kalacaktır.
+f) Bilgiyi Alan Taraf Gizli Bilgiyi sadece Türk Kanunları ve/veya Mahkemeleri tarafından verilen bir hüküm uyarınca açıklanması zorunlu ise ifşa edebilir. Bu durumda bilgiyi ifşa eden tarafın söz konusu kararın aksini ispatlamasına veya kapsamını sınırlamasına ya da kanun hükmü kapsamına girmediğini ispatlamasına imkân vermek için söz konusu ifşaattan makul bir süre önce ihbarda bulunacak ve bilgiyi ifşa etmesi gereken Yüklenici söz konusu ifşaatı bahse konu karara ve/veya kanun hükmüne uymak için gerekli olan asgari seviyede ve bahse konu kararı çıkaran makamın onaylamış veya yapmış olabileceği gizlilik düzenlemeleri ile varsa kanun hükmünde yer alan gizliliğe ilişkin düzenlemelere göre yapacaktır.
+Madde 5 - Mülkiyet
+Taraflar, ilgili tüm telif hakları, patentler ve ticari sırların mülkiyeti dâhil olmak üzere kendi Gizli Bilgilerine ilişkin tüm mülkiyet, tasarruf, menfaat ve haklarının; taraflar arasında imzalanmış başka sözleşmelerce aksi belirtilmediği sürece; tek ve yegâne sahibi olduklarını kabul ederler. Bu Sözleşmenin hiçbir hükmü, burada açıkça belirtilenler dışında, lisans veya başka bir yolla, gizli bilgiye ilişkin herhangi bir hak verildiği şeklinde yorumlanamaz.
+Madde 6 - Hak ve Yükümlülükler
+a) Bilgiyi Alan Yüklenici gizli bilginin yetki dışı kullanıldığını veya ifşa edildiğini veya bu Sözleşmenin başka bir şekilde ihlal edildiğini tespit eder etmez bilgiyi ifşa eden Kurumu derhal bilgilendirecek ve gizli bilgiyi geri almak, bir daha yetki dışı kullanımını engellemek ve eski hale getirmek için bilgiyi ifşa eden tarafla işbirliği yapacaktır.
+b) Bilgiyi alan Yüklenici, bilgiyi ifşa eden Kurumun talebi üzerine, Gizli Bilginin tüm asıl nüshalarını, suretlerini, çoğaltımlarını ve özetlerini (bilgiyi alan taraf veya onun danışmanları veya başkası tarafından hazırlanmış olsun ya da olmasın) derhal Kuruma iade edecek ve söz konusu gizli bilginin asıl nüshalarını, suretlerini, hülasalarını veya diğer çoğaltımlarını tamamen veya kısmen dahi olsa muhafaza etmeyecektir.
+c) “Gizli Bilgi” kullanılmak suretiyle Yüklenici veya onun danışmanları tarafından hazırlanan yazılı ve/ veya elektronik ortamda bulunan tüm dokümanlar, bildiriler, notlar ve her türlü yazılar, Kurumun talebi üzerine imha edilecek veya Kurumun tercihiyle, Yüklenici bahse konu elektronik ortamda bulunan ve/ veya yazılı belgelerin, yetkili bir görevli tarafından imha edildiğini Kuruma yazılı olarak teyit edecektir.
+
+d) Yüklenici (tüm personeli, temsilcileri, danışmanları, alt yüklenicileri ile onların personeli, temsilcileri, danışmanları da dâhil olmak üzere) işbu sözleşme ile üstlenmiş olduğu yükümlülükleri fiili veya ihmali davranışla ihlal etmesi (gizli bilgilerin yetki dışı kullanımı, ifşa edilmesi de dâhil olmak üzere her türlü ihlal) nedeniyle Kurumun uğradığı ve uğrayacağı müspet ve menfi her türlü zarar ile eski hale getirme için gerekli olan masrafları ve manevi zararı ilk talebi ile birlikte derhal Kuruma ödemeyi kabul, beyan ve taahhüt eder. Bu düzenleme, Kurumun Yasalardan kaynaklı haklarından, ihtiyati tedbir vb. taleplerinden feragat ettiği şeklinde yorumlanmayacaktır.
+e) Yüklenici, işbu sözleşme hükümlerinin ihlali nedeniyle 3. kişilerle arasında çıkan uyuşmazlıklarda
+Kurumun taraf gösterilmeyeceğini ve sorumlu tutulmayacağını, sorumluluğun ve asli yükümlülüğün kendisine ait olduğunu kabul, beyan ve taahhüt eder. Kurum bu nedenle, 3. kişilere karşı her ne nam altında olursa olsun herhangi bir bedel ödemek durumunda kaldığı takdirde bu bedeli ilk talebi ile birlikte
+Yüklenici derhal Kuruma ödemeyi kabul, beyan ve taahhüt eder.
+f) İşbu sözleşmenin geçersiz sayılması ve tarafların yazılı mutabakatı ile ya da herhangi bir başka şekilde sona ermesi halinde dahi tarafların, bu tarihten önce ifşa ettikleri gizli bilgilerin kullanımına ve korunmasına ilişkin iş bu sözleşmede yer alan yükümlülükleri devam eder.
+g) Yüklenici, Üniversite ile akdettiği ana sözleşme gereğince işle ilgili çalıştıracağı tüm personelinin iş bu sözleşmedeki gizlilik kurallarına uymasını sağlar ve personelinden gizliliğe uyacağı hususunda aldığı taahhütnameyi Üniversiteye ibraz eder.
+Madde 7 - Gizlilik
+Taraflardan her biri işbu sözleşmenin varlığını ve mahiyetini gizli tutmayı ve işbu sözleşmeyi ya da diğer tarafın (veya diğer tarafın içinde yer aldığı Yüklenicinin Grubundaki bir diğer şirketin) ismini işbu sözleşme ile ilgili herhangi bir tanıtım, reklam ya da diğer açıklamada kullanmayacağını kabul ve taahhüt eder.
+Madde 8 - Tebligat
+İşbu sözleşmenin uygulanması süresince tarafların bildirim, tebligat ve diğer haberleşmelerinde aşağıdaki adresler ve diğer iletişim bilgileri geçerlidir. Taraflar adres değişikliklerini derhal noter yolu ile karşı tarafa bildirmek zorundadır. Aksi halde sözleşmede belirtilen adreslere yapılan tebligatlar geçerli olacaktır.
+İşbu sözleşme uyarınca yapılacak her türlü bildirim yazılı olarak yapılacak ve bildirimde bulunulan tarafça, işbu sözleşmeyi imzalayan yetkili kişi dikkatine yazılarak tarafların aşağıda belirtilen adreslerine iadeli taahhütlü postayla gönderilecektir. Faks yoluyla yapılan bildirimler iadeli-taahhütlü mektupla teyit edilecektir. Bu durumda ihbarlar nihai olarak adreste bulunan tarafından imzalanmış posta alındısının üzerinde yer alan tarihte yapılmış sayılır.
+
+Tarafların İletişim Bilgileri
+
+Kurum Adı:
+Adres:
+Telefon:
+Faks:
+E- Posta:
+
+Yüklenici Adı:
+Adres:
+Telefon:
+Faks:
+E-posta:
+
+Madde 9 - Temlik Olmaması
+İşbu sözleşme taraflara özel nitelikte olup, diğer tarafın önceden yazılı onayı alınmadan taraflardan birince kısmen veya tamamen temlik ya da başka şekilde devredilemez.
+Madde 10 - Değişiklik
+İş bu sözleşme hükümlerinde yapılacak her türlü değişiklik ile hükümlere yapılacak ilaveler, tarafların yazılı onayı olmaksızın geçerli olmaz.
+Madde 11 - İhtilafların Çözümü
+İş bu sözleşmenin uygulanmasından doğan uyuşmazlıkların çözümünde Türk Kanunları uygulanacak olup uyuşmazlıklar, Bingöl Mahkemeleri ve İcra Dairelerince çözüme bağlanır.
+Madde 12 - Uygulama ve Yürürlük
+12 maddeden ibaret iş bu sözleşme iki nüsha halinde …………… tarihinde imzalanarak yürürlüğe girmiş olup süresiz olarak yürürlükte kalacaktır. Bu sözleşmenin imzalanıp yürürlüğe girmesi ile taraflar arasında konuya ilişkin daha önceki her türlü sözleşme, mutabakat ve taahhüt hükümsüz hale gelir.
+
+Kurum Adı
+Yüklenici Adı
+Tarih
+Tarih
+İmza/Kaşe
+İmza/Kaşe

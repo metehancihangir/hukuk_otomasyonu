@@ -53,6 +53,23 @@ def split_by_document(
     if abs(total_ratio - 1.0) > 1e-6:
         raise ValueError(f"Bölme oranları toplamı 1.0 olmalıdır, gelen: {total_ratio:.4f}")
 
+    if records and all(r.get("split") in {"train", "validation", "test"} for r in records):
+        pre_splits: Dict[str, List[Dict[str, Any]]] = {"train": [], "validation": [], "test": []}
+        split_groups: Dict[str, set[str]] = {"train": set(), "validation": set(), "test": set()}
+        for rec in records:
+            sp = str(rec["split"])
+            grp = resolve_doc_group(rec)
+            split_groups[sp].add(grp)
+            if sp in {"validation", "test"} and rec.get("is_augmented"):
+                continue
+            pre_splits[sp].append(dict(rec))
+        if (
+            split_groups["train"].isdisjoint(split_groups["validation"])
+            and split_groups["train"].isdisjoint(split_groups["test"])
+            and split_groups["validation"].isdisjoint(split_groups["test"])
+        ):
+            return pre_splits
+
     grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     for rec in records:
         grouped[resolve_doc_group(rec)].append(dict(rec))

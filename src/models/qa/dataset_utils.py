@@ -28,6 +28,7 @@ class QAExample:
     answers_text: List[str]
     answers_start: List[int]
     is_impossible: bool = False
+    split: str | None = None
 
     def to_hf_dict(self) -> Dict[str, Any]:
         """Hugging Face `datasets.Dataset` uyumlu SQuAD satır sözlüğüne çevirir."""
@@ -53,6 +54,7 @@ def load_squad_examples(json_path: str | Path) -> List[QAExample]:
     for doc_idx, article in enumerate(payload.get("data", [])):
         doc_id = str(article.get("id") or f"doc_{doc_idx}")
         title = str(article.get("title") or doc_id)
+        doc_split = article.get("split")
         for paragraph in article.get("paragraphs", []):
             context = str(paragraph.get("context", ""))
             for qa in paragraph.get("qas", []):
@@ -70,6 +72,7 @@ def load_squad_examples(json_path: str | Path) -> List[QAExample]:
                         answers_text=texts,
                         answers_start=starts,
                         is_impossible=is_impossible,
+                        split=str(doc_split) if doc_split in {"train", "validation", "test"} else None,
                     )
                 )
     return examples
@@ -90,6 +93,17 @@ def split_qa_examples_by_document(
     """
     if not examples:
         return [], [], []
+
+    # Belgeler önceden sızıntısız `split` etiketi taşıyorsa (örn. sentetik -> train, gerçek -> val/test) doğrudan uygula
+    if all(ex.split in {"train", "validation", "test"} for ex in examples):
+        pre_tr = [ex for ex in examples if ex.split == "train"]
+        pre_va = [ex for ex in examples if ex.split == "validation"]
+        pre_te = [ex for ex in examples if ex.split == "test"]
+        tr_d = {ex.doc_id for ex in pre_tr}
+        va_d = {ex.doc_id for ex in pre_va}
+        te_d = {ex.doc_id for ex in pre_te}
+        if tr_d.isdisjoint(va_d) and tr_d.isdisjoint(te_d) and va_d.isdisjoint(te_d):
+            return pre_tr, pre_va, pre_te
 
     by_doc: Dict[str, List[QAExample]] = defaultdict(list)
     for ex in examples:
