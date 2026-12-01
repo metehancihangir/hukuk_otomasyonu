@@ -1,0 +1,85 @@
+Tue Dec  1 14:53:03 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   56C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+# 1. GitHub reposunu Colab'a çekin (main dalı)
+%cd /content
+!rm -rf hukuk_otomasyonu
+!git clone -b main https://github.com/metehancihangir/hukuk_otomasyonu.git
+%cd /content/hukuk_otomasyonu
+
+# 2. Gerekli kütüphaneleri kurun
+!pip install -q transformers datasets accelerate evaluate pymupdf python-docx pyyaml
+
+# 3. Google Drive'ı bağlayın (eğitilen model ve eval_metrics.json kalıcı saklanır)
+from google.colab import drive
+drive.mount('/content/drive')
+
+# 4. Gerçek + Sentetik SQuAD v2.0 veri setini kontrol et (Train: sentetik+gerçek, Val/Test: %100 gerçek, >=100 test sorusu)
+TRAIN_FILE = 'data/annotated/real_legal_qa_squad.json'
+import json
+from pathlib import Path
+payload = json.loads(Path(TRAIN_FILE).read_text(encoding='utf-8'))
+total_qas = sum(len(p['qas']) for d in payload['data'] for p in d['paragraphs'])
+print(f'Yüklendi: {len(payload["data"])} belge, {total_qas} QA ({TRAIN_FILE})')
+
+# 5. Zero-Shot Baseline Ölçümü + Hukuk QA Fine-Tuning (T4 GPU'da fp16 otomatik açılır)
+OUTPUT_DIR = 'checkpoints/qa_legal'
+TRAIN_FILE = 'data/annotated/real_legal_qa_squad.json'
+
+!python -m src.models.qa.train \
+  --model-name savasy/bert-base-turkish-squad \
+  --train-file {TRAIN_FILE} \
+  --output-dir {OUTPUT_DIR} \
+  --epochs 5 \
+  --batch-size 16 \
+  --lr 3e-5 \
+  --max-length 512 \
+  --doc-stride 128
+
+# 6. Zero-Shot Baseline vs. Fine-Tuned Karşılaştırma Özeti
+import json
+from pathlib import Path
+
+metrics = json.loads(Path('checkpoints/qa_legal/eval_metrics.json').read_text(encoding='utf-8'))
+print('=== SPLITS ===')
+print(json.dumps(metrics['splits'], ensure_ascii=False, indent=2))
+print('\n=== ZERO-SHOT BASELINE (TEST) ===')
+print(json.dumps(metrics['baseline']['test_breakdown'], ensure_ascii=False, indent=2))
+print('\n=== FINE-TUNED MODEL (TEST) ===')
+print(json.dumps(metrics['test_breakdown'], ensure_ascii=False, indent=2))
+print('\nKalibre edilen null eşiği (validation):', metrics['calibrated_null_threshold'])
+
+# 7. Eğitilen Modeli Gerçek Sözleşme Üzerinde Test Et (Tek Soru + 12 Standart Denetim Sorusu)
+import json
+from src.parser import parse_document
+from src.models.qa import LegalQAService, run_standard_audit
+
+parsed = parse_document('data/raw/kira_ornek_01_temiz.txt')
+qa_service = LegalQAService.from_pretrained('checkpoints/qa_legal')
+
+ans = qa_service.answer_question('Fesih bildirim süresi kaç gündür?', parsed)
+print('Tekil Soru Yanıtı:', json.dumps(ans.to_dict(), ensure_ascii=False, indent=2))
+
+audit = run_standard_audit(parsed, qa_service)
+print('Standart Denetim Özeti:', json.dumps(audit.to_dict(), ensure_ascii=False, indent=2))
+
+x
+
