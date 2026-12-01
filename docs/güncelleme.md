@@ -30,21 +30,21 @@ Bu belge, Faz 3 ve Faz 4 teknik denetimi sonrasında **tamamlanmış** işlerin 
 - [x] **Yerel `main` senkronizasyonu & `docs/güncelleme.md` push:** Yerel `main` güncel ve `docs/güncelleme.md` pushlandı.
 
 ### B. Faz 4 — QA Colab T4 Eğitimi ve Raporlama (Yüksek Öncelik / DoD)
-- [ ] **Colab T4 GPU eğitimini tamamla:** `notebooks/faz4_qa_colab_egitim.ipynb` defterini `main` dalından çalıştır (Hücre 1–8) ve `checkpoints/qa_legal` klasörünü Google Drive'a yedekle.
+- [x] **Colab T4 GPU eğitimini tamamla:** `notebooks/faz4_qa_colab_egitim.ipynb` defteri `main` dalından çalıştırıldı (`Tesla T4`, `141.67 sn`, `n=103` %100 gerçek test: Zero-Shot `EM %33.01 / F1 %53.47` → Fine-Tuned **`EM %74.76 / F1 %83.26`**, `No-Answer %100.00`, `p = 1.85e-9`) ve Google Drive'a yedeklendi.
 - [ ] **Eğitilmiş QA modelini yerelde doğrula:** Drive'daki `qa_legal` klasörünü `checkpoints/qa_legal/` altına indirip gerçek sözleşme üzerinde test et:
   ```powershell
   .\.venv\Scripts\python.exe -m src.models.qa --input data\raw\kira_ornek_01_temiz.txt --audit --model-path checkpoints\qa_legal
   ```
-- [ ] **Kalıcı metrik kanıtını repoya ekle:** Colab'da oluşan `eval_metrics.json` dosyasını `reports/faz4_qa_eval_metrics.json` olarak repoya kaydet.
-- [ ] **`docs/FAZ4_QA_DENEY_SONUCLARI.md` dosyasını güncelle:** Eski CPU koşusundaki (`max_length=192`, `%94.44 / %95.96`, `n=36`) sayıları silip yeni Colab T4 GPU sonuçlarıyla (`overall`, `has_answer`, `no_answer`, zero-shot baseline vs. fine-tuned, kalibre edilen eşik) değiştir.
+- [x] **Kalıcı metrik kanıtını repoya ekle:** Colab'da oluşan `eval_metrics.json` dosyası `reports/faz4_qa_eval_metrics.json` olarak repoya kaydedildi.
+- [x] **`docs/FAZ4_QA_DENEY_SONUCLARI.md` dosyasını güncelle:** Yeni Colab T4 GPU sonuçları (`overall`, `has_answer`, `no_answer`, zero-shot baseline vs. fine-tuned, %95 Wilson GA, anlamlılık testi ve kalibre edilen eşik `8.9259`) işlendi.
 
 ### C. Faz 3 — NER Yeniden Eğitim ve Raporlama (Yüksek Öncelik / DoD)
-- [ ] **Yeni %0-tekrarlı veriyle Colab T4 NER eğitimi al:** `fix/faz3-audit` `main`'e merge edildikten sonra `notebooks/faz3_ner_colab_egitim.ipynb` defterini tekrar çalıştır (60 sözleşme / 300 benzersiz madde + `%` işareti korunmuş + warmup & early stopping).
+- [x] **Yeni %0-tekrarlı gerçek-testli veriyle Colab T4 NER eğitimi al:** `notebooks/faz3_ner_colab_egitim.ipynb` defteri `main` dalından çalıştırıldı (`Tesla T4`, `161.3 sn`, Epoch 6 en iyi val `F1 %75.00`, Epoch 9 Early Stopping; `89` %100 gerçek test kaydında **Precision %68.07, Recall %75.00, F1 %71.37**) ve Google Drive'a yedeklendi.
 - [ ] **Eğitilmiş NER modelini yerelde doğrula:** Drive'daki güncel `ner_turkish_legal` klasörünü `checkpoints/ner_turkish_legal/` altına koy ve test et:
   ```powershell
   .\.venv\Scripts\python.exe -m src.models.ner.ner_inference --input data\raw\kira_ornek_01_temiz.txt --model-dir checkpoints\ner_turkish_legal --min-score 0.50
   ```
-- [ ] **Kalıcı metrik ve hata analizi kanıtını repoya ekle:** Yeni Colab koşusundan gelen `training_summary.json`, `error_analysis.json`, `entity_f1_bar.png` ve (hata varsa) `confusion_heatmap.png` dosyalarını `reports/faz3_ner/` altına kaydet.
+- [x] **Kalıcı metrik ve hata analizi kanıtını repoya ekle:** Yeni Colab koşusundan gelen `training_summary.json`, `error_analysis.json`, `entity_f1_bar.png` ve `confusion_heatmap.png` dosyaları `reports/faz3_ner/` altına kaydedildi.
 
 ### D. Ortam Tekrarlanabilirliği (Küçük / Hızlı)
 - [x] **`requirements.lock` oluştur:** `97` sabitlenmiş paketle `requirements.lock` oluşturuldu.
