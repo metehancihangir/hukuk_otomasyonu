@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hukukta YZ — Sözleşme Analizi ve Risk Değerlendirme</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">⚖️</span>
+      <div>
+        <h1>Hukukta YZ</h1>
+        <p class="brand-sub">Sözleşme Analizi, Çelişki Tespiti ve Risk Değerlendirme Asistanı</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div id="healthBadges" class="health-badges" title="Backend model durumu">
+        <span class="status-pill loading">Sistem kontrol ediliyor...</span>
+      </div>
+      <div id="exportActions" class="export-actions hidden">
+        <button id="btnExportHtml" class="btn btn-outline" type="button">HTML Rapor</button>
+        <button id="btnExportPdf" class="btn btn-outline" type="button">PDF Rapor</button>
+        <button id="btnNewAnalysis" class="btn btn-primary" type="button">+ Yeni Sözleşme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Yükleme & Hızlı Demo Alanı -->
+    <section id="uploadSection" class="upload-section">
+      <div class="upload-card">
+        <div class="upload-header">
+          <h2>Sözleşme Yükle ve Hibrit Analizi Başlat</h2>
+          <p>
+            Türkçe <strong>PDF</strong>, <strong>DOCX</strong> veya <strong>TXT</strong> sözleşmelerini
+            yükleyin; sistem maddelere ayırır, NER varlıklarını çıkarır, eksik maddeleri ve mantıksal çelişkileri
+            tespit eder ve sözleşmeye soru sormanızı sağlar.
+          </p>
+        </div>
+
+        <form id="uploadForm" class="upload-form">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Sözleşme dosyası seç veya sürükle">
+            <input id="fileInput" type="file" accept=".pdf,.docx,.txt" hidden />
+            <div class="dropzone-icon">📄</div>
+            <div class="dropzone-title" id="dropzoneTitle">Dosyayı buraya sürükleyin veya tıklayarak seçin</div>
+            <div class="dropzone-sub">Desteklenen biçimler: .pdf, .docx, .txt (maks. 15 MB)</div>
+          </div>
+
+          <div class="upload-controls">
+            <label class="field-label" for="contractTypeSelect">
+              Sözleşme Türü
+              <select id="contractTypeSelect" class="select-input">
+                <option value="">Otomatik Tespit (Önerilen)</option>
+                <option value="kira">Kira Sözleşmesi</option>
+                <option value="nda">Gizlilik Sözleşmesi (NDA)</option>
+              </select>
+            </label>
+
+            <button id="btnAnalyze" class="btn btn-primary btn-lg" type="submit" disabled>
+              Analizi Başlat
+            </button>
+          </div>
+        </form>
+
+        <div id="uploadError" class="alert alert-error hidden"></div>
+
+        <div class="samples-box">
+          <div class="samples-title">⚡ Tek Tıkla Demo Sözleşmeleri (Hızlı Test)</div>
+          <div id="samplesList" class="samples-grid">
+            <span class="muted">Örnek sözleşmeler yükleniyor...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yükleniyor Katmanı -->
+    <section id="loadingSection" class="loading-section hidden">
+      <div class="spinner"></div>
+      <h3 id="loadingTitle">Sözleşme analiz ediliyor...</h3>
+      <p class="muted">Belge ayrıştırma → NER varlık çıkarımı → Standart QA denetimi → Hibrit çelişki &amp; risk motoru</p>
+    </section>
+
+    <!-- Ana İki Panelli Analiz Ekranı -->
+    <section id="dashboardSection" class="dashboard hidden">
+      <!-- Uyarılar -->
+      <div id="warningsBanner" class="alert alert-warn hidden"></div>
+
+      <div class="split-layout">
+        <!-- SOL PANEL: Risk Renklendirmeli Sözleşme Metni & NER -->
+        <div class="panel panel-left">
+          <div class="panel-header">
+            <div>
+              <h2 id="docTitle" class="doc-title">Sözleşme</h2>
+              <div id="docMeta" class="doc-meta"></div>
+            </div>
+            <label class="toggle-label">
+              <input id="toggleEntities" type="checkbox" checked />
+              <span>NER Etiketleri</span>
+            </label>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group" id="riskFilters">
+              <button class="filter-btn active" data-filter="all" type="button">Tümü</button>
+              <button class="filter-btn filter-high" data-filter="high" type="button">🔴 Yüksek</button>
+              <button class="filter-btn filter-medium" data-filter="medium" type="button">🟠 Orta</button>
+              <button class="filter-btn filter-low" data-filter="low" type="button">🟢 Güvenli</button>
+            </div>
+          </div>
+
+          <div id="entityLegend" class="entity-legend"></div>
+
+          <div id="clausesContainer" class="clauses-list"></div>
+        </div>
+
+        <!-- SAĞ PANEL: Risk Skoru, Eksikler, Çelişkiler, Denetim ve QA Sohbet -->
+        <div class="panel panel-right">
+          <!-- 1. Genel Risk Puanı & Özet Kartı -->
+          <div class="summary-card">
+            <div class="gauge-wrap">
+              <svg class="risk-gauge" viewBox="0 0 120 120" aria-label="Genel Risk Puanı">
+                <circle class="gauge-track" cx="60" cy="60" r="50" />
+                <circle id="gaugeProgress" class="gauge-progress" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="gauge-center">
+                <span id="overallScoreValue" class="gauge-score">0</span>
+                <span class="gauge-max">/100</span>
+              </div>
+            </div>
+
+            <div class="summary-details">
+              <div class="summary-top">
+                <span id="overallLevelBadge" class="risk-badge">Düşük Risk</span>
+                <span id="totalTimingBadge" class="timing-pill">0 ms</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi kpi-high">
+                  <strong id="kpiHigh">0</strong>
+                  <span>Yüksek</span>
+                </div>
+                <div class="kpi kpi-medium">
+                  <strong id="kpiMedium">0</strong>
+                  <span>Orta</span>
+                </div>
+                <div class="kpi kpi-low">
+                  <strong id="kpiLow">0</strong>
+                  <span>Güvenli</span>
+                </div>
+              </div>
+              <div id="timingsDetail" class="timings-detail"></div>
+            </div>
+          </div>
+
+          <!-- Sekmeler -->
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="contradictions" type="button" role="tab">
+              ⚡ Çelişkiler <span id="badgeContra" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-tab="missing" type="button" role="tab">
+              📋 Eksik &amp; Risk <span id="badgeMissing" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-tab="audit" type="button" role="tab">
+              📑 Denetim <span id="badgeAudit" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-tab="qa" type="button" role="tab">
+              💬 Soru Sor
+            </button>
+          </div>
+
+          <!-- Sekme İçerikleri -->
+          <div class="tab-content-wrap">
+            <!-- Çelişkiler (Yan Yana Gösterim) -->
+            <div id="tab-contradictions" class="tab-panel active"></div>
+
+            <!-- Eksik Maddeler ve Riskli İfadeler -->
+            <div id="tab-missing" class="tab-panel">
+              <h3 class="sub-heading">Eksik Zorunlu Maddeler</h3>
+              <div id="missingClausesList"></div>
+              <h3 class="sub-heading">Tespit Edilen Riskli İfadeler</h3>
+              <div id="riskyClausesList"></div>
+            </div>
+
+            <!-- Standart Hukuk Denetim Özeti -->
+            <div id="tab-audit" class="tab-panel">
+              <div id="auditSummaryList"></div>
+            </div>
+
+            <!-- Serbest Soru-Cevap (QA Chat) -->
+            <div id="tab-qa" class="tab-panel qa-panel">
+              <div id="qaSuggestions" class="qa-suggestions"></div>
+              <div id="qaMessages" class="qa-messages">
+                <div class="qa-empty">
+                  Yüklü sözleşme hakkında aklınızdaki soruyu yazın; QA modeli cevabı ilgili madde ve karakter aralığıyla bulsun.
+                </div>
+              </div>
+              <form id="qaForm" class="qa-form">
+                <input
+                  id="qaInput"
+                  type="text"
+                  class="qa-input"
+                  placeholder="Örn: Fesih bildirim süresi kaç gündür?"
+                  autocomplete="off"
+                />
+                <button id="btnAsk" class="btn btn-primary" type="submit">Sor</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
