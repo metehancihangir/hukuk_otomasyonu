@@ -29,6 +29,24 @@ uv pip install -r requirements.txt
 
 ---
 
+## 🖥️ Uygulamayı Çalıştırma (Faz 6 — Web Arayüzü & API)
+
+Eğitilmiş model ağırlıkları varsa `checkpoints/ner_turkish_legal/` ve `checkpoints/qa_legal/` altına yerleştirin (yoksa sistem kural tabanlı yedek katmanla yine sorunsuz çalışır).
+
+```bash
+# Linux / macOS
+.venv/bin/python -m src.api --reload
+
+# Windows (PowerShell)
+.\.venv\Scripts\python.exe -m src.api --reload
+```
+
+Sunucu açıldıktan sonra tarayıcıda:
+- **Web Arayüzü:** http://127.0.0.1:8000
+- **Swagger API Dokümantasyonu:** http://127.0.0.1:8000/docs
+
+---
+
 ## 📁 Proje Klasör Yapısı
 
 ```text

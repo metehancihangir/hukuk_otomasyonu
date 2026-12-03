@@ -153,18 +153,18 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Avukatların / noterlik çalışanlarının kullanabileceği, riskleri renklendiren anlaşılır bir arayüz sunmak.
 
 - **Kişi B (Backend & UI) + Kişi A (Model Entegrasyon & Hızlı İyileştirme):**
-  - [ ] **Backend (FastAPI):**
-    - `POST /analyze`: PDF/DOCX yükle → parser → NER → QA → hibrit motor → JSON sonuç dön.
-    - `POST /ask`: Yüklü sözleşme hakkında serbest soru sor → QA cevabı dön.
-    - Analiz süresini ve işlem adımlarını loglayın.
-  - [ ] **Frontend (React/Next.js veya hızlı prototip için Streamlit):**
-    - Sol panel: Sözleşme metni, **riskli maddeler önem derecesine göre vurgulanmış** (🔴 Yüksek Risk, 🟠 Orta Risk, 🟢 Güvenli/Bilgi) ve **NER etiketleri** renklendirilmiş.
+  - [x] **Backend (FastAPI):** (`src/api/main.py`, `src/api/services.py`, `src/api/export.py`, `tests/test_api.py`)
+    - `POST /analyze`: PDF/DOCX/TXT yükle → parser → NER → QA → hibrit motor → JSON sonuç dön.
+    - `POST /ask`: Yüklü sözleşme hakkında serbest soru sor → QA cevabı + `latency_ms` dön.
+    - `GET /health`, `GET /sessions/{id}`, `GET /samples`, `GET /export/{id}?format=html|pdf`, CORS ve yapısal adım süre logları tamamlandı.
+  - [x] **Frontend (Web Arayüzü — `frontend/`):**
+    - Sol panel: Sözleşme metni, **riskli maddeler önem derecesine göre vurgulanmış** (🔴 Yüksek Risk, 🟠 Orta Risk, 🟢 Güvenli/Bilgi), risk filtreleri ve renklendirilmiş **NER etiketleri**.
     - Sağ panel:
-      1. Genel Risk Puanı (0–100) ve Özet Kartı
-      2. Eksik Maddeler Listesi
-      3. Tespit Edilen Mantıksal Çelişkiler (ilgili iki maddeyi yan yana gösterme!)
-      4. Sözleşmeye Soru Sor (QA Chat kutusu)
-    - *(Bonus)* Analiz raporunu PDF/HTML olarak dışa aktarma.
+      1. Genel Risk Puanı (0–100) SVG göstergesi ve Özet Kartı
+      2. Eksik Maddeler Listesi ve Riskli İfadeler
+      3. Tespit Edilen Mantıksal Çelişkiler (ilgili iki maddeyi yan yana gösterme ve tıklayıp maddeye gitme!)
+      4. Standart Denetim Özeti ve Sözleşmeye Soru Sor (QA Chat kutusu)
+    - *(Bonus)* Analiz raporunu PDF ve HTML olarak dışa aktarma (`GET /export/{session_id}?format=html|pdf`) eklendi.
 - **Ne Öğreneceksiniz?** FastAPI dosya yükleme & CORS, asenkron/senkron model çıkarımı, kullanıcı deneyimi (UX) tasarımı.
 - **Çıktı (DoD):** Uçtan uca çalışan web uygulaması.
 
