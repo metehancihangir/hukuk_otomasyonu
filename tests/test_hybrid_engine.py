@@ -389,3 +389,58 @@ def test_hybrid_analyzer_clean_sample_file_and_cli(capsys: pytest.CaptureFixture
     parsed_out = json.loads(out)
     assert parsed_out["document"]["contract_type"] == "kira"
     assert parsed_out["overall_risk_level"] == "low"
+
+
+def test_missing_clauses_semantic_similarity_recognizes_paraphrase() -> None:
+    from src.hybrid_engine import compute_semantic_similarity
+
+    # Farklı çekim ekleriyle yazılmış (birebir anahtar kelime geçmeyen) bakım/aidat maddesi
+    paraphrased = _parse_inline(
+        """KONUT KİRA SÖZLEŞMESİ
+MADDE 1 - GENEL KULLANIM
+Taşınmazın olağan bakımı, esaslı onarımı ve apartman giderleri ile eşyaların teslimi kiracı tarafından üstlenilir.
+"""
+    )
+    sim = compute_semantic_similarity(
+        paraphrased.maddeler[0].metin,
+        "taşınmazın olağan bakımı esaslı onarımı demirbaş eşyaların hasarsız teslimi apartman aidatı",
+    )
+    assert sim >= 0.28
+    missing_ids = {m.rule_id for m in detect_missing_clauses(paraphrased, "kira")}
+    assert "kira_bakim_onarim" not in missing_ids
+
+
+def test_contradictions_use_ner_and_qa_structured_outputs() -> None:
+    # Madde 1'de kural regex'inin yakalayamayacağı kısa/olağandışı ifade var, ama NER + QA yapısal değer çıkarıyor
+    text = """KONUT KİRA SÖZLEŞMESİ
+MADDE 1 - ÖZET
+Taraflar kendi aralarında 12 ay ve İzmir konusunda mutabıktır.
+MADDE 2 - ÖZEL HÜKÜMLER
+Sözleşme süresi 24 ay boyunca geçerlidir. Uyuşmazlıklarda Ankara Mahkemeleri yetkilidir.
+"""
+    parsed = _parse_inline(text)
+
+    # NER & QA olmadan Madde 1'deki kısa ifadeler yakalanmaz
+    assert detect_contradictions(parsed) == []
+
+    # NER `YETKILI_MAHKEME` + QA `kira_q05` ("12 ay") verildiğinde her iki çelişki yakalanmalı
+    entities_by_clause = {
+        "1": [ClauseEntity(text="İzmir", label="YETKILI_MAHKEME", score=0.92, start=35, end=40)]
+    }
+    audit_summary = {
+        "contract_type": "kira",
+        "items": [
+            {
+                "question_id": "kira_q05",
+                "answer": "12 ay",
+                "score": 0.94,
+                "madde_no": "1",
+                "is_found": True,
+            }
+        ],
+    }
+    found = detect_contradictions(parsed, entities_by_clause=entities_by_clause, audit_summary=audit_summary)
+    categories = {c.category for c in found}
+    assert "duration" in categories
+    assert "jurisdiction" in categories
+

@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from src.hybrid_engine.analyzer import HybridContractAnalyzer, compute_overall_risk_score
 from src.hybrid_engine.contradiction_detector import detect_contradictions
-from src.hybrid_engine.missing_clauses import detect_missing_clauses, load_required_clause_rules
+from src.hybrid_engine.missing_clauses import (
+    compute_semantic_similarity,
+    detect_missing_clauses,
+    load_required_clause_rules,
+)
 from src.hybrid_engine.risk_scorer import load_risk_pattern_rules, score_contract_risks
 from src.hybrid_engine.schema import (
     AnalysisReport,
@@ -33,6 +37,7 @@ __all__ = [
     "RiskyClause",
     "TimingsMs",
     "compute_overall_risk_score",
+    "compute_semantic_similarity",
     "detect_contradictions",
     "detect_missing_clauses",
     "load_required_clause_rules",

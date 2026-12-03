@@ -1,16 +1,19 @@
-"""Faz 5 — Adım 1: Eksik Madde Tespiti (Hibrit: Başlık/Anahtar Kelime + NER + QA).
+"""Faz 5 — Adım 1: Eksik Madde Tespiti (Hibrit: Semantik Benzerlik + Anahtar Kelime + NER + QA).
 
 Sözleşme türüne (`kira`, `nda`) göre `data/rules/required_clauses.yaml` içindeki
-zorunlu madde şablonlarını değerlendirir; yalnızca birebir kelime araması yerine
-başlık sinyalleri, madde gövdesi eşleşmeleri, NER varlık kanıtları ve Faz 4 QA
-standart denetim yanıtlarını birleştirerek eksik maddeleri tespit eder.
+zorunlu madde şablonlarını değerlendirir; başlık/gövde anahtar kelimeleri, Türkçe
+eklere dayanıklı karakter n-gram + kelime TF-IDF kosinüs semantik benzerliği,
+NER varlık kanıtları ve Faz 4 QA standart denetim yanıtlarını birleştirir.
 """
 
 from __future__ import annotations
 
+import math
+import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Sequence
+from typing import Any, Dict, List, Mapping, Sequence
 
 import yaml
 
@@ -20,6 +23,42 @@ from src.parser.text_cleaner import turkish_lower
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_REQUIRED_CLAUSES_PATH = ROOT_DIR / "data" / "rules" / "required_clauses.yaml"
+
+_WORD_RE = re.compile(r"[a-zçğıöşü]{3,}")
+_TR_STOPWORDS = frozenset(
+    {
+        "ile",
+        "veya",
+        "için",
+        "olan",
+        "olarak",
+        "işbu",
+        "sözleşme",
+        "sözleşmenin",
+        "sözleşmede",
+        "madde",
+        "taraf",
+        "taraflar",
+        "tarafların",
+        "göre",
+        "kadar",
+        "ancak",
+        "fakat",
+        "dair",
+        "ilgili",
+        "üzerine",
+        "üzere",
+        "hakkında",
+        "her",
+        "tüm",
+        "bir",
+        "halinde",
+        "durumunda",
+        "edilir",
+        "edilecektir",
+        "olacaktır",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -36,6 +75,39 @@ class RequiredClauseRule:
     min_body_hits: int = 1
     required_entities: Sequence[str] = field(default_factory=tuple)
     qa_question_ids: Sequence[str] = field(default_factory=tuple)
+    semantic_reference: str = ""
+
+
+def _extract_semantic_features(text: str) -> Counter[str]:
+    """Türkçe ek çeşitliliğine dayanıklı kelime + karakter 4-gram özellik vektörü çıkarır."""
+    low = turkish_lower(text)
+    words = [w for w in _WORD_RE.findall(low) if w not in _TR_STOPWORDS]
+    feats: Counter[str] = Counter()
+    for w in words:
+        feats[f"w:{w}"] += 2.0  # Tam kelime eşleşmesine yüksek ağırlık
+        if len(w) >= 5:
+            # Türkçe kök/gövde yakınsaması (ilk 5 karakter + kayan 4-gramlar)
+            feats[f"stem:{w[:5]}"] += 1.5
+            for idx in range(len(w) - 3):
+                feats[f"c4:{w[idx : idx + 4]}"] += 0.5
+    return feats
+
+
+def compute_semantic_similarity(text_a: str, text_b: str) -> float:
+    """İki Türkçe hukuk metni arasında kelime + gövde/4-gram kosinüs benzerliği (0.0–1.0) hesaplar."""
+    va = _extract_semantic_features(text_a)
+    vb = _extract_semantic_features(text_b)
+    if not va or not vb:
+        return 0.0
+    common = set(va.keys()) & set(vb.keys())
+    if not common:
+        return 0.0
+    dot = sum(va[k] * vb[k] for k in common)
+    norm_a = math.sqrt(sum(v * v for v in va.values()))
+    norm_b = math.sqrt(sum(v * v for v in vb.values()))
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
+    return dot / (norm_a * norm_b)
 
 
 def load_required_clause_rules(
@@ -63,6 +135,7 @@ def load_required_clause_rules(
                     min_body_hits=int(item.get("min_body_hits", 1)),
                     required_entities=tuple(str(e).upper() for e in item.get("required_entities", [])),
                     qa_question_ids=tuple(str(q) for q in item.get("qa_question_ids", [])),
+                    semantic_reference=str(item.get("semantic_reference", "")),
                 )
             )
         rules_by_type[turkish_lower(contract_type)] = parsed_rules
@@ -113,35 +186,43 @@ def _is_rule_satisfied(
     full_text_low: str,
     entity_labels_by_clause: Mapping[str, set[str]],
     answered_qa_ids: set[str],
+    *,
+    semantic_threshold: float = 0.36,
 ) -> bool:
-    """Kuralın başlık, gövde, NER veya QA kanıtlarından en az biriyle karşılanıp karşılanmadığını kontrol eder."""
-    # 1. Faz 4 QA semantik doğrulaması (standart soruya yüksek güvenli yanıt bulunduysa)
+    """Kuralın QA, başlık, gövde, NER veya semantik benzerlik kanıtlarıyla karşılanmasını kontrol eder."""
+    # 1. Faz 4 QA semantik doğrulaması
     if rule.qa_question_ids and any(qid in answered_qa_ids for qid in rule.qa_question_ids):
         return True
 
-    # 2. Madde bazlı başlık + gövde + NER birleşik kontrolü
+    # 2. Madde bazlı başlık + gövde + NER + semantik benzerlik kontrolü
     for clause in clauses:
         header_low = turkish_lower(clause.baslik)
         body_low = turkish_lower(clause.metin)
+        if not body_low.strip():
+            continue
 
-        # Başlıkta güçlü sinyal varsa ve madde boş değilse
-        if body_low.strip() and any(kw in header_low for kw in rule.title_keywords):
+        if any(kw in header_low for kw in rule.title_keywords):
             return True
 
         body_hits = sum(1 for kw in rule.body_keywords if kw in body_low)
         if body_hits >= rule.min_body_hits:
             return True
 
-        # Hibrit destek: Gövdede en az 1 anahtar kelime + aynı maddede beklenen NER varlığı
+        # Hibrit NER desteği: en az 1 anahtar kelime + beklenen NER varlığı
         if body_hits >= 1 and rule.required_entities:
             clause_labels = entity_labels_by_clause.get(str(clause.madde_no), set())
             if any(req in clause_labels for req in rule.required_entities):
                 return True
 
+        # Semantik benzerlik katmanı: farklı ifade/eklerle yazılmış eşdeğer madde tespiti
+        if rule.semantic_reference:
+            sim = compute_semantic_similarity(f"{clause.baslik} {clause.metin}", rule.semantic_reference)
+            if sim >= semantic_threshold:
+                return True
+
     # 3. Başlangıç/giriş (preamble) veya maddelere bölünmemiş metin fallback'i
     if full_text_low:
         total_hits = sum(1 for kw in rule.body_keywords if kw in full_text_low)
-        # Belge genelinde rastgele tek kelime eşleşmesini önlemek için en az max(2, min_body_hits)
         threshold = max(2, rule.min_body_hits) if len(rule.body_keywords) >= 2 else rule.min_body_hits
         if total_hits >= threshold:
             return True
@@ -157,6 +238,7 @@ def detect_missing_clauses(
     audit_summary: Mapping[str, Any] | None = None,
     rules_path: str | Path = DEFAULT_REQUIRED_CLAUSES_PATH,
     min_qa_score: float = 0.45,
+    semantic_threshold: float = 0.36,
 ) -> List[MissingClause]:
     """Sözleşmede bulunmayan zorunlu maddeleri tespit edip önem derecesine göre sıralar."""
     rules_bank = load_required_clause_rules(rules_path)
@@ -179,6 +261,7 @@ def detect_missing_clauses(
             full_text_low,
             entity_labels_by_clause,
             answered_qa_ids,
+            semantic_threshold=semantic_threshold,
         ):
             missing.append(
                 MissingClause(

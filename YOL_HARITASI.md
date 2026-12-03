@@ -133,19 +133,19 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Projenin en ayırt edici mühendislik kısmı olan **"kural tabanlı sistem + derin öğrenme"** hibrit yapısını kurmak.
 
 - **Kişi B (Kural Motoru) + Kişi A (DL/Anlamsal Katman) Birlikte:**
-  - [ ] **1. Eksik Madde Tespiti:** Sözleşme türüne göre zorunlu madde şablonuyla karşılaştırma (Semantik benzerlik + anahtar kelime + NER kontrolü). Örn: *"İş sözleşmesinde deneme süresi veya fesih şartı bulunamadı → Yüksek Risk"*.
-  - [ ] **2. Riskli İfade Skorlama:**
-    - Kural katmanı: *"herhangi bir gerekçe göstermeksizin tek taraflı fesih"*, *"sınırsız tazminat"*, *"tüm masraflar karşı tarafa aittir"* gibi kalıplar.
-    - DL katmanı: NER'den gelen `RISKLI_IFADE` veya madde risk sınıflandırıcısı.
-    - Çıktı: **Düşük (Yeşil)**, **Orta (Turuncu)**, **Yüksek (Kırmızı)** risk seviyesi + **neden riskli olduğunun açıklaması**.
-  - [ ] **3. Mantıksal Çelişki Tespiti (Hibrit Zeka):**
+  - [x] **1. Eksik Madde Tespiti:** Sözleşme türüne göre zorunlu madde şablonuyla karşılaştırma (Semantik benzerlik + anahtar kelime + NER + QA kontrolü — `data/rules/required_clauses.yaml`, `src/hybrid_engine/missing_clauses.py`).
+  - [x] **2. Riskli İfade Skorlama:** (`data/rules/risk_patterns.yaml`, `src/hybrid_engine/risk_scorer.py`)
+    - Kural katmanı: *"herhangi bir gerekçe göstermeksizin tek taraflı fesih"*, *"sınırsız tazminat"*, *"tüm masraflar karşı tarafa aittir"* gibi kalıplar ve sayısal TBK kontrolleri.
+    - DL katmanı: NER'den gelen `RISKLI_IFADE` ve `CEZAI_SART` tahminleriyle hibrit doğrulama (`rule` / `ner` / `hybrid`).
+    - Çıktı: **Düşük (Yeşil)**, **Orta (Turuncu)**, **Yüksek (Kırmızı)** risk seviyesi (`0–100`) + **neden riskli olduğunun açıklaması**.
+  - [x] **3. Mantıksal Çelişki Tespiti (Hibrit Zeka):** (`src/hybrid_engine/contradiction_detector.py`, `src/hybrid_engine/analyzer.py`, `tests/test_hybrid_engine.py`)
     NER ve QA çıktılarından yapısal değerler çıkarıp kurallarla kıyaslama:
-    - *Tarih/Süre Çelişkisi:* Madde 3'te sözleşme süresi "1 yıl", Madde 11'de "24 ay geçerlidir" denmesi.
-    - *Para/Tutar Çelişkisi:* Üstte toplam bedel `100.000 TL`, ödeme tablosu toplamı `120.000 TL` çıkması.
+    - *Tarih/Süre Çelişkisi:* Madde 3'te sözleşme süresi "1 yıl", Madde 11'de "24 ay geçerlidir" denmesi ve tutarsız başlangıç/bitiş tarihleri.
+    - *Para/Tutar Çelişkisi:* Üstte toplam bedel `100.000 TL`, ödeme tablosu toplamı `120.000 TL` çıkması ve aylık × 12 vs. yıllık tutarsızlığı.
     - *Yetki/Hukuk Çelişkisi:* Bir maddede "İstanbul Mahkemeleri", başka maddede "Ankara Tahkim" veya "yabancı hukuk" yazması.
     - *Fesih Çelişkisi:* Bir maddede "30 gün önceden bildirim", diğerinde "derhal fesih" haklarının çakışması.
 - **Ne Öğreneceksiniz?** Sembolik YZ (kural motoru) ile istatistiksel YZ'nin (DL) birbirinin açığını nasıl kapattığı (Explainable AI — Açıklanabilir Yapay Zeka).
-- **Çıktı (DoD):** JSON formatında tam analiz raporu üreten hibrit motor (`eksikler`, `celiskiler`, `riskli_maddeler`, `genel_risk_skoru`).
+- **Çıktı (DoD):** JSON formatında tam analiz raporu üreten hibrit motor (`missing_clauses`, `contradictions`, `risky_clauses`, `overall_risk_score` — `src/hybrid_engine/schema.py`, `python -m src.hybrid_engine`).
 
 ---
 

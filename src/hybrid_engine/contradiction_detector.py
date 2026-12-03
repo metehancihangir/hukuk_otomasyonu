@@ -1,6 +1,7 @@
 """Faz 5 — Adım 3a: Mantıksal Çelişki Tespiti (Süre, Tarih, Tutar, Yetki, Fesih).
 
-Sözleşme maddeleri (ve varsa NER/QA yapısal çıktıları) arasından normalize edilmiş
+Sözleşme maddeleri ile Faz 3 NER (`SURE`, `TARIH`, `TUTAR`, `CEZAI_SART`,
+`YETKILI_MAHKEME`) ve Faz 4 QA (`AuditSummary`) çıktılarından normalize edilmiş
 sayısal, zamansal ve hukuki değerler çıkarır; farklı maddeler arasındaki çelişkileri
 her iki maddeyi referans (`clause_a`, `clause_b`) göstererek açıklar.
 """
@@ -229,8 +230,59 @@ def _normalize_currency(raw_cur: str) -> str:
     return _CURRENCY_NORM.get(key, key.upper())
 
 
+def _coerce_entities_map(
+    entities_by_clause: Mapping[str, Sequence[ClauseEntity | Mapping[str, Any]]] | None,
+) -> Dict[str, List[ClauseEntity]]:
+    normalized: Dict[str, List[ClauseEntity]] = {}
+    if not entities_by_clause:
+        return normalized
+    for madde_no, items in entities_by_clause.items():
+        bucket: List[ClauseEntity] = []
+        for ent in items:
+            if isinstance(ent, ClauseEntity):
+                bucket.append(ent)
+            elif isinstance(ent, Mapping) and "label" in ent:
+                bucket.append(
+                    ClauseEntity(
+                        text=str(ent.get("text", "")),
+                        label=str(ent["label"]).upper(),
+                        score=float(ent.get("score", 0.0)),
+                        start=int(ent.get("start", 0)),
+                        end=int(ent.get("end", 0)),
+                    )
+                )
+        normalized[str(madde_no)] = bucket
+    return normalized
+
+
+def _iter_valid_qa_items(
+    audit_summary: Mapping[str, Any] | None,
+    clause_map: Mapping[str, Clause],
+    *,
+    min_score: float = 0.50,
+) -> List[Tuple[str, str, Clause]]:
+    """QA standart denetiminden yüksek güvenli `(question_id, answer, clause)` kayıtlarını döndürür."""
+    if not audit_summary:
+        return []
+    out: List[Tuple[str, str, Clause]] = []
+    for item in audit_summary.get("items", []):
+        if not item.get("is_found"):
+            continue
+        if float(item.get("score", 0.0)) < min_score:
+            continue
+        answer = str(item.get("answer", "")).strip()
+        m_no = item.get("madde_no")
+        if not answer or m_no is None:
+            continue
+        clause = clause_map.get(str(m_no))
+        if clause is None:
+            continue
+        out.append((str(item.get("question_id", "")), answer, clause))
+    return out
+
+
 # =====================================================================
-# 1. Süre Çelişkisi
+# 1. Süre Çelişkisi (Kural + NER `SURE` + QA `kira_q05`/`nda_q03`)
 # =====================================================================
 
 
@@ -238,14 +290,26 @@ def _normalize_currency(raw_cur: str) -> str:
 class _DurationClaim:
     clause: Clause
     scope: str  # "contract" | "confidentiality"
-    months: float  # -1.0 means perpetual ("süresiz")
+    months: float  # -1.0 -> süresiz
     raw_text: str
     sentence: str
 
 
-def _detect_duration_contradictions(clauses: Sequence[Clause]) -> List[Contradiction]:
+def _detect_duration_contradictions(
+    clauses: Sequence[Clause],
+    entities_map: Mapping[str, Sequence[ClauseEntity]],
+    qa_items: Sequence[Tuple[str, str, Clause]],
+) -> List[Contradiction]:
     claims: List[_DurationClaim] = []
+    seen_claims: set[Tuple[str, str, float]] = set()
 
+    def _add_claim(clause: Clause, scope: str, months: float, raw_text: str, sentence: str) -> None:
+        key = (str(clause.madde_no), scope, round(months, 1))
+        if key not in seen_claims:
+            seen_claims.add(key)
+            claims.append(_DurationClaim(clause, scope, months, raw_text, sentence))
+
+    # A) Kural tabanlı metin taraması
     for clause in clauses:
         header_low = turkish_lower(clause.baslik)
         for sentence in _split_sentences(clause.metin):
@@ -262,7 +326,7 @@ def _detect_duration_contradictions(clauses: Sequence[Clause]) -> List[Contradic
 
             scope = "confidentiality" if is_conf else "contract"
             if scope == "confidentiality" and any(w in s_low for w in ("süresiz", "ilelebet", "zaman sınırı olmaksızın")):
-                claims.append(_DurationClaim(clause, scope, -1.0, "süresiz", sentence))
+                _add_claim(clause, scope, -1.0, "süresiz", sentence)
                 continue
 
             for m in _DURATION_RE.finditer(s_low):
@@ -273,9 +337,45 @@ def _detect_duration_contradictions(clauses: Sequence[Clause]) -> List[Contradic
                 months = _duration_to_months(num, unit)
                 if months < 1.0:
                     continue
-                raw_span = sentence[m.start() : m.end()]
-                claims.append(_DurationClaim(clause, scope, months, raw_span, sentence))
+                _add_claim(clause, scope, months, sentence[m.start() : m.end()], sentence)
                 break
+
+        # B) NER `SURE` varlık zenginleştirmesi
+        clause_low = turkish_lower(clause.metin)
+        if not any(ex in clause_low for ex in _DURATION_EXCLUDE_CUES):
+            ner_scope = (
+                "confidentiality"
+                if any(cue in clause_low for cue in _CONFIDENTIALITY_DURATION_CUES)
+                else ("contract" if any(k in header_low or k in clause_low for k in ("süre", "geçerli", "yürürlük")) else None)
+            )
+            if ner_scope:
+                for ent in entities_map.get(str(clause.madde_no), ()):
+                    if ent.label != "SURE" or ent.score < 0.55:
+                        continue
+                    m = _DURATION_RE.search(turkish_lower(ent.text))
+                    if m:
+                        num = _parse_tr_number(m.group(1))
+                        if num and num > 0:
+                            months = _duration_to_months(num, m.group(2))
+                            if months >= 1.0:
+                                _add_claim(clause, ner_scope, months, ent.text, clause.metin)
+
+    # C) QA standart denetim yanıtları (`kira_q05` -> sözleşme süresi, `nda_q03` -> gizlilik süresi)
+    for qid, answer, clause in qa_items:
+        if qid not in ("kira_q05", "nda_q03"):
+            continue
+        scope = "confidentiality" if qid == "nda_q03" else "contract"
+        ans_low = turkish_lower(answer)
+        if scope == "confidentiality" and any(w in ans_low for w in ("süresiz", "ilelebet")):
+            _add_claim(clause, scope, -1.0, answer, clause.metin)
+            continue
+        m = _DURATION_RE.search(ans_low)
+        if m:
+            num = _parse_tr_number(m.group(1))
+            if num and num > 0:
+                months = _duration_to_months(num, m.group(2))
+                if months >= 1.0:
+                    _add_claim(clause, scope, months, answer, clause.metin)
 
     contradictions: List[Contradiction] = []
     seen_pairs: set[Tuple[str, str, str]] = set()
@@ -314,7 +414,7 @@ def _detect_duration_contradictions(clauses: Sequence[Clause]) -> List[Contradic
 
 
 # =====================================================================
-# 2. Tarih Çelişkisi
+# 2. Tarih Çelişkisi (Kural + NER `TARIH` + QA `kira_q04`/`nda_q02`)
 # =====================================================================
 
 
@@ -334,8 +434,19 @@ def _parse_date(day_s: str, month_s: str, year_s: str) -> dt.date | None:
         return None
 
 
-def _detect_date_contradictions(clauses: Sequence[Clause]) -> List[Contradiction]:
+def _detect_date_contradictions(
+    clauses: Sequence[Clause],
+    entities_map: Mapping[str, Sequence[ClauseEntity]],
+    qa_items: Sequence[Tuple[str, str, Clause]],
+) -> List[Contradiction]:
     claims: List[_DateClaim] = []
+    seen_claims: set[Tuple[str, str, dt.date]] = set()
+
+    def _add_claim(clause: Clause, role: str, d_val: dt.date, raw: str, sent: str) -> None:
+        key = (str(clause.madde_no), role, d_val)
+        if key not in seen_claims:
+            seen_claims.add(key)
+            claims.append(_DateClaim(clause, role, d_val, raw, sent))
 
     for clause in clauses:
         for sentence in _split_sentences(clause.metin):
@@ -353,14 +464,41 @@ def _detect_date_contradictions(clauses: Sequence[Clause]) -> List[Contradiction
                 d1 = _parse_date(*matches[0].groups())
                 d2 = _parse_date(*matches[1].groups())
                 if d1:
-                    claims.append(_DateClaim(clause, "start", d1, matches[0].group(0), sentence))
+                    _add_claim(clause, "start", d1, matches[0].group(0), sentence)
                 if d2:
-                    claims.append(_DateClaim(clause, "end", d2, matches[1].group(0), sentence))
+                    _add_claim(clause, "end", d2, matches[1].group(0), sentence)
             else:
                 role = "start" if has_start else "end"
                 d = _parse_date(*matches[0].groups())
                 if d:
-                    claims.append(_DateClaim(clause, role, d, matches[0].group(0), sentence))
+                    _add_claim(clause, role, d, matches[0].group(0), sentence)
+
+        # NER `TARIH` zenginleştirmesi
+        clause_low = turkish_lower(clause.metin)
+        role_hint = (
+            "start"
+            if any(c in clause_low for c in _START_DATE_CUES)
+            else ("end" if any(c in clause_low for c in _END_DATE_CUES) else None)
+        )
+        if role_hint:
+            for ent in entities_map.get(str(clause.madde_no), ()):
+                if ent.label != "TARIH" or ent.score < 0.55:
+                    continue
+                m = _DATE_RE.search(ent.text)
+                if m:
+                    d = _parse_date(*m.groups())
+                    if d:
+                        _add_claim(clause, role_hint, d, ent.text, clause.metin)
+
+    # QA başlangıç tarihi yanıtları (`kira_q04`, `nda_q02`)
+    for qid, answer, clause in qa_items:
+        if qid not in ("kira_q04", "nda_q02"):
+            continue
+        m = _DATE_RE.search(answer)
+        if m:
+            d = _parse_date(*m.groups())
+            if d:
+                _add_claim(clause, "start", d, answer, clause.metin)
 
     contradictions: List[Contradiction] = []
     seen: set[Tuple[str, str, str]] = set()
@@ -368,7 +506,6 @@ def _detect_date_contradictions(clauses: Sequence[Clause]) -> List[Contradiction
     for i in range(len(claims)):
         for j in range(i + 1, len(claims)):
             a, b = claims[i], claims[j]
-            # Aynı rol (iki farklı başlangıç veya bitiş tarihi)
             if a.role == b.role and str(a.clause.madde_no) != str(b.clause.madde_no) and a.date_val != b.date_val:
                 key = (f"same_{a.role}", str(a.clause.madde_no), str(b.clause.madde_no))
                 if key not in seen:
@@ -387,7 +524,6 @@ def _detect_date_contradictions(clauses: Sequence[Clause]) -> List[Contradiction
                             ),
                         )
                     )
-            # Mantıksız tarih sırası: başlangıç > bitiş
             if {a.role, b.role} == {"start", "end"}:
                 start_c = a if a.role == "start" else b
                 end_c = b if a.role == "start" else a
@@ -412,7 +548,7 @@ def _detect_date_contradictions(clauses: Sequence[Clause]) -> List[Contradiction
 
 
 # =====================================================================
-# 3. Para / Tutar Çelişkisi
+# 3. Para / Tutar Çelişkisi (Kural + NER `TUTAR`/`CEZAI_SART` + QA)
 # =====================================================================
 
 
@@ -442,18 +578,29 @@ def _classify_money_role(sentence_low: str, header_low: str) -> str | None:
     return None
 
 
-def _detect_amount_contradictions(clauses: Sequence[Clause]) -> List[Contradiction]:
+def _detect_amount_contradictions(
+    clauses: Sequence[Clause],
+    entities_map: Mapping[str, Sequence[ClauseEntity]],
+    qa_items: Sequence[Tuple[str, str, Clause]],
+) -> List[Contradiction]:
     claims: List[_MoneyClaim] = []
+    seen_claims: set[Tuple[str, str, str, float]] = set()
     installment_totals: List[Tuple[Clause, str, float, str]] = []
+
+    def _add_claim(clause: Clause, role: str, amount: float, currency: str, raw: str, sent: str) -> None:
+        key = (str(clause.madde_no), role, currency, round(amount, 2))
+        if key not in seen_claims:
+            seen_claims.add(key)
+            claims.append(_MoneyClaim(clause, role, amount, currency, raw, sent))
 
     for clause in clauses:
         header_low = turkish_lower(clause.baslik)
-        # Ödeme tablosu / taksit toplamı kontrolü
         clause_low = turkish_lower(clause.metin)
+
+        # Ödeme tablosu / taksit toplamı kontrolü
         if _INSTALLMENT_CUE_RE.search(clause_low):
             inst_matches = list(_MONEY_RE.finditer(clause.metin))
             if len(inst_matches) >= 2:
-                # Yalnızca taksit cümlelerindeki aynı para birimli tutarları topla
                 taksit_vals: Dict[str, List[float]] = {}
                 for sent in _split_sentences(clause.metin):
                     if _INSTALLMENT_CUE_RE.search(turkish_lower(sent)) and "toplam" not in turkish_lower(sent):
@@ -476,7 +623,35 @@ def _detect_amount_contradictions(clauses: Sequence[Clause]) -> List[Contradicti
             currency = _normalize_currency(m.group(2))
             if amount <= 0:
                 continue
-            claims.append(_MoneyClaim(clause, role, amount, currency, m.group(0), sentence))
+            _add_claim(clause, role, amount, currency, m.group(0), sentence)
+
+        # NER `TUTAR` / `CEZAI_SART` zenginleştirmesi
+        clause_role = _classify_money_role(clause_low, header_low)
+        for ent in entities_map.get(str(clause.madde_no), ()):
+            if ent.label not in ("TUTAR", "CEZAI_SART") or ent.score < 0.55:
+                continue
+            role = "penalty" if ent.label == "CEZAI_SART" else clause_role
+            if not role:
+                continue
+            m = _MONEY_RE.search(ent.text)
+            if m:
+                amount = _parse_money_value(m.group(1))
+                currency = _normalize_currency(m.group(2))
+                if amount > 0:
+                    _add_claim(clause, role, amount, currency, ent.text, clause.metin)
+
+    # QA tutar yanıtları (`kira_q02` -> aylık kira, `kira_q06` -> depozito, `nda_q07` -> cezai şart)
+    qa_role_map = {"kira_q02": "monthly_rent", "kira_q06": "deposit", "nda_q07": "penalty"}
+    for qid, answer, clause in qa_items:
+        role = qa_role_map.get(qid)
+        if not role:
+            continue
+        m = _MONEY_RE.search(answer)
+        if m:
+            amount = _parse_money_value(m.group(1))
+            currency = _normalize_currency(m.group(2))
+            if amount > 0:
+                _add_claim(clause, role, amount, currency, answer, clause.metin)
 
     contradictions: List[Contradiction] = []
     seen: set[Tuple[str, str, str]] = set()
@@ -496,7 +671,6 @@ def _detect_amount_contradictions(clauses: Sequence[Clause]) -> List[Contradicti
             if str(a.clause.madde_no) == str(b.clause.madde_no):
                 continue
 
-            # Aynı rolde farklı tutar
             if a.role == b.role and abs(a.amount - b.amount) > 1.0:
                 key = (a.role, str(a.clause.madde_no), str(b.clause.madde_no))
                 if key not in seen:
@@ -516,7 +690,6 @@ def _detect_amount_contradictions(clauses: Sequence[Clause]) -> List[Contradicti
                         )
                     )
 
-            # Aylık kira x 12 vs. Yıllık kira aritmetik tutarsızlığı
             if {a.role, b.role} == {"monthly_rent", "annual_rent"}:
                 m_c = a if a.role == "monthly_rent" else b
                 y_c = b if a.role == "monthly_rent" else a
@@ -540,7 +713,6 @@ def _detect_amount_contradictions(clauses: Sequence[Clause]) -> List[Contradicti
                             )
                         )
 
-    # Toplam bedel vs. taksitler toplamı kontrolü
     for total_claim in [c for c in claims if c.role == "total_amount"]:
         for inst_clause, cur, inst_sum, inst_text in installment_totals:
             if cur != total_claim.currency:
@@ -568,7 +740,7 @@ def _detect_amount_contradictions(clauses: Sequence[Clause]) -> List[Contradicti
 
 
 # =====================================================================
-# 4. Yetkili Mahkeme / Tahkim / Uygulanacak Hukuk Çelişkisi
+# 4. Yetkili Mahkeme / Tahkim / Hukuk Çelişkisi (Kural + NER + QA)
 # =====================================================================
 
 
@@ -583,8 +755,39 @@ class _JurisdictionClaim:
     sentence: str
 
 
-def _detect_jurisdiction_contradictions(clauses: Sequence[Clause]) -> List[Contradiction]:
+def _parse_jurisdiction_text(text: str) -> Tuple[Tuple[str, ...], bool, bool, bool, Tuple[str, ...]]:
+    s_low = turkish_lower(text)
+    cities = tuple(city for city in _TR_CITIES if re.search(rf"\b{re.escape(city)}\b", s_low))
+    has_court = "mahkeme" in s_low or "icra daire" in s_low
+    has_arb = any(cue in s_low for cue in _ARBITRATION_CUES)
+    has_tr_law = "türk hukuku" in s_low or "türkiye cumhuriyeti hukuku" in s_low
+    foreign = tuple(label for pat, label in _FOREIGN_LAW_PATTERNS if pat in s_low)
+    return cities, has_court, has_arb, has_tr_law, foreign
+
+
+def _detect_jurisdiction_contradictions(
+    clauses: Sequence[Clause],
+    entities_map: Mapping[str, Sequence[ClauseEntity]],
+    qa_items: Sequence[Tuple[str, str, Clause]],
+) -> List[Contradiction]:
     claims: List[_JurisdictionClaim] = []
+    seen_claims: set[Tuple[str, Tuple[str, ...], bool, bool, bool, Tuple[str, ...]]] = set()
+
+    def _add_claim(
+        clause: Clause,
+        cities: Tuple[str, ...],
+        has_court: bool,
+        has_arb: bool,
+        has_tr_law: bool,
+        foreign: Tuple[str, ...],
+        sentence: str,
+    ) -> None:
+        if not (cities or has_arb or has_tr_law or foreign):
+            return
+        key = (str(clause.madde_no), cities, has_court, has_arb, has_tr_law, foreign)
+        if key not in seen_claims:
+            seen_claims.add(key)
+            claims.append(_JurisdictionClaim(clause, cities, has_court, has_arb, has_tr_law, foreign, sentence))
 
     for clause in clauses:
         header_low = turkish_lower(clause.baslik)
@@ -592,19 +795,25 @@ def _detect_jurisdiction_contradictions(clauses: Sequence[Clause]) -> List[Contr
             s_low = turkish_lower(sentence)
             if not any(cue in s_low or cue in header_low for cue in _JURISDICTION_CONTEXT_CUES):
                 continue
+            _add_claim(clause, *_parse_jurisdiction_text(sentence), sentence)
 
-            cities = tuple(
-                city for city in _TR_CITIES if re.search(rf"\b{re.escape(city)}\b", s_low)
-            )
-            has_court = "mahkeme" in s_low or "icra daire" in s_low
-            has_arb = any(cue in s_low for cue in _ARBITRATION_CUES)
-            has_tr_law = "türk hukuku" in s_low or "türkiye cumhuriyeti hukuku" in s_low
-            foreign = tuple(label for pat, label in _FOREIGN_LAW_PATTERNS if pat in s_low)
+        # NER `YETKILI_MAHKEME` varlık zenginleştirmesi
+        for ent in entities_map.get(str(clause.madde_no), ()):
+            if ent.label != "YETKILI_MAHKEME" or ent.score < 0.55:
+                continue
+            cities, has_court, has_arb, has_tr_law, foreign = _parse_jurisdiction_text(ent.text)
+            if cities and not has_court and not has_arb:
+                has_court = True
+            _add_claim(clause, cities, has_court, has_arb, has_tr_law, foreign, clause.metin)
 
-            if cities or has_arb or has_tr_law or foreign:
-                claims.append(
-                    _JurisdictionClaim(clause, cities, has_court, has_arb, has_tr_law, foreign, sentence)
-                )
+    # QA yetkili mahkeme / uygulanacak hukuk yanıtları (`kira_q12`, `nda_q11`, `nda_q12`)
+    for qid, answer, clause in qa_items:
+        if qid not in ("kira_q12", "nda_q11", "nda_q12"):
+            continue
+        cities, has_court, has_arb, has_tr_law, foreign = _parse_jurisdiction_text(answer)
+        if qid in ("kira_q12", "nda_q12") and cities and not has_court and not has_arb:
+            has_court = True
+        _add_claim(clause, cities, has_court, has_arb, has_tr_law, foreign, clause.metin)
 
     contradictions: List[Contradiction] = []
     seen: set[Tuple[str, str, str]] = set()
@@ -615,7 +824,6 @@ def _detect_jurisdiction_contradictions(clauses: Sequence[Clause]) -> List[Contr
             if str(a.clause.madde_no) == str(b.clause.madde_no):
                 continue
 
-            # Farklı şehir mahkemeleri (ör. İstanbul Mahkemeleri vs. Ankara Mahkemeleri)
             if a.has_court and b.has_court and a.cities and b.cities and not set(a.cities).intersection(b.cities):
                 key = ("city", str(a.clause.madde_no), str(b.clause.madde_no))
                 if key not in seen:
@@ -634,7 +842,6 @@ def _detect_jurisdiction_contradictions(clauses: Sequence[Clause]) -> List[Contr
                         )
                     )
 
-            # Devlet mahkemesi vs. Tahkim çelişkisi
             if (a.has_court and not a.has_arbitration and b.has_arbitration and not b.has_court) or (
                 b.has_court and not b.has_arbitration and a.has_arbitration and not a.has_court
             ):
@@ -655,7 +862,6 @@ def _detect_jurisdiction_contradictions(clauses: Sequence[Clause]) -> List[Contr
                         )
                     )
 
-            # Türk Hukuku vs. Yabancı Hukuk çelişkisi
             if (a.has_turkish_law and b.foreign_laws) or (b.has_turkish_law and a.foreign_laws):
                 key = ("law", str(a.clause.madde_no), str(b.clause.madde_no))
                 if key not in seen:
@@ -679,7 +885,7 @@ def _detect_jurisdiction_contradictions(clauses: Sequence[Clause]) -> List[Contr
 
 
 # =====================================================================
-# 5. Fesih Şartı Çelişkisi
+# 5. Fesih Şartı Çelişkisi (Kural + QA `kira_q08`/`nda_q08`)
 # =====================================================================
 
 
@@ -691,8 +897,18 @@ class _TerminationClaim:
     sentence: str
 
 
-def _detect_termination_contradictions(clauses: Sequence[Clause]) -> List[Contradiction]:
+def _detect_termination_contradictions(
+    clauses: Sequence[Clause],
+    qa_items: Sequence[Tuple[str, str, Clause]],
+) -> List[Contradiction]:
     claims: List[_TerminationClaim] = []
+    seen_claims: set[Tuple[str, int | None]] = set()
+
+    def _add_claim(clause: Clause, notice_days: int | None, raw: str, sent: str) -> None:
+        key = (str(clause.madde_no), notice_days)
+        if key not in seen_claims:
+            seen_claims.add(key)
+            claims.append(_TerminationClaim(clause, notice_days, raw, sent))
 
     for clause in clauses:
         header_low = turkish_lower(clause.baslik)
@@ -707,16 +923,23 @@ def _detect_termination_contradictions(clauses: Sequence[Clause]) -> List[Contra
                 unit = m_notice.group(2)
                 if num is not None and num > 0:
                     days = _duration_to_days(num, unit)
-                    claims.append(
-                        _TerminationClaim(clause, days, sentence[m_notice.start() : m_notice.end()], sentence)
-                    )
+                    _add_claim(clause, days, sentence[m_notice.start() : m_notice.end()], sentence)
                     continue
 
             m_imm = _IMMEDIATE_NO_CAUSE_RE.search(s_low)
             if m_imm:
-                claims.append(
-                    _TerminationClaim(clause, None, sentence[m_imm.start() : m_imm.end()], sentence)
-                )
+                _add_claim(clause, None, sentence[m_imm.start() : m_imm.end()], sentence)
+
+    # QA fesih bildirim süresi yanıtları (`kira_q08`, `nda_q08`)
+    for qid, answer, clause in qa_items:
+        if qid not in ("kira_q08", "nda_q08"):
+            continue
+        m = _DURATION_RE.search(turkish_lower(answer))
+        if m:
+            num = _parse_tr_number(m.group(1))
+            if num and num > 0:
+                days = _duration_to_days(num, m.group(2))
+                _add_claim(clause, days, answer, clause.metin)
 
     contradictions: List[Contradiction] = []
     seen: set[Tuple[str, str, str]] = set()
@@ -727,7 +950,6 @@ def _detect_termination_contradictions(clauses: Sequence[Clause]) -> List[Contra
             if str(a.clause.madde_no) == str(b.clause.madde_no):
                 continue
 
-            # Farklı fesih ihbar süreleri
             if a.notice_days is not None and b.notice_days is not None and a.notice_days != b.notice_days:
                 key = ("notice_diff", str(a.clause.madde_no), str(b.clause.madde_no))
                 if key not in seen:
@@ -746,7 +968,6 @@ def _detect_termination_contradictions(clauses: Sequence[Clause]) -> List[Contra
                         )
                     )
 
-            # Yazılı ihbar şartı vs. bildirimsiz derhal fesih çelişkisi
             if (a.notice_days is not None and b.notice_days is None) or (
                 b.notice_days is not None and a.notice_days is None
             ):
@@ -784,16 +1005,19 @@ def detect_contradictions(
     entities_by_clause: Mapping[str, Sequence[ClauseEntity | Mapping[str, Any]]] | None = None,
     audit_summary: Mapping[str, Any] | None = None,
 ) -> List[Contradiction]:
-    """Sözleşme maddeleri arasındaki tüm mantıksal çelişkileri tespit eder."""
-    _ = entities_by_clause, audit_summary  # İleri sürümlerde NER/QA çapraz doğrulama kancası
+    """Sözleşme maddeleri, NER varlıkları ve QA çıktıları arasındaki mantıksal çelişkileri tespit eder."""
     clauses = contract.maddeler
     if len(clauses) < 2:
         return []
 
+    entities_map = _coerce_entities_map(entities_by_clause)
+    clause_map = {str(c.madde_no): c for c in clauses}
+    qa_items = _iter_valid_qa_items(audit_summary, clause_map)
+
     findings: List[Contradiction] = []
-    findings.extend(_detect_duration_contradictions(clauses))
-    findings.extend(_detect_date_contradictions(clauses))
-    findings.extend(_detect_amount_contradictions(clauses))
-    findings.extend(_detect_jurisdiction_contradictions(clauses))
-    findings.extend(_detect_termination_contradictions(clauses))
+    findings.extend(_detect_duration_contradictions(clauses, entities_map, qa_items))
+    findings.extend(_detect_date_contradictions(clauses, entities_map, qa_items))
+    findings.extend(_detect_amount_contradictions(clauses, entities_map, qa_items))
+    findings.extend(_detect_jurisdiction_contradictions(clauses, entities_map, qa_items))
+    findings.extend(_detect_termination_contradictions(clauses, qa_items))
     return findings
