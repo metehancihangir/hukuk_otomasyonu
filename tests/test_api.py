@@ -70,7 +70,9 @@ def test_health_endpoint_matches_contract_schema(client: TestClient) -> None:
     assert body["status"] == "ok"
     assert set(body["models"].keys()) == {"ner_loaded", "qa_loaded", "hybrid_engine_ready"}
     assert body["models"]["hybrid_engine_ready"] is True
-    assert body["models"]["qa_loaded"] is True
+    assert body["models"]["ner_loaded"] is False
+    assert body["models"]["qa_loaded"] is False
+    assert body["qa_mode"] == "heuristic"
 
 
 def test_frontend_index_and_static_assets_are_served(client: TestClient) -> None:
@@ -256,3 +258,58 @@ def test_error_handling_for_bad_uploads_and_unknown_sessions(client: TestClient)
 
     # Boş soru
     assert client.post("/ask", json={"session_id": "yok_123", "question": "   "}).status_code == 400
+
+    # Bozuk PDF ve bozuk DOCX -> 500 değil 400 dönmeli
+    corrupt_pdf = client.post(
+        "/analyze",
+        files={"file": ("bozuk.pdf", b"not a valid pdf", "application/pdf")},
+    )
+    assert corrupt_pdf.status_code == 400
+    assert "bozuk" in corrupt_pdf.json()["detail"].lower()
+
+    corrupt_docx = client.post(
+        "/analyze",
+        files={
+            "file": (
+                "bozuk.docx",
+                b"not a valid docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        },
+    )
+    assert corrupt_docx.status_code == 400
+
+    # 15 MB üzeri dosya -> 413 Payload Too Large
+    oversized = client.post(
+        "/analyze",
+        files={"file": ("dev.txt", b"a" * (15 * 1024 * 1024 + 5), "text/plain")},
+    )
+    assert oversized.status_code == 413
+
+
+def test_turkish_filename_export_and_cors_security(client: TestClient) -> None:
+    sample_bytes = (RAW_DIR / "kira_ornek_01_temiz.txt").read_bytes()
+    res = client.post(
+        "/analyze",
+        files={"file": ("kira_sözleşmesi_örneği.txt", sample_bytes, "text/plain")},
+    )
+    assert res.status_code == 200
+    sid = res.json()["session_id"]
+
+    for fmt in ("html", "pdf"):
+        exp = client.get(f"/export/{sid}?format={fmt}")
+        assert exp.status_code == 200
+        cd = exp.headers.get("content-disposition", "")
+        assert f'filename="kira_sozlesmesi_ornegi_rapor.{fmt}"' in cd
+        assert "filename*=UTF-8''" in cd
+
+    # Wildcard CORS ile credentials açık olmamalı
+    cors = client.options(
+        "/analyze",
+        headers={
+            "Origin": "https://evil.example",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert cors.headers.get("access-control-allow-credentials") != "true"
+

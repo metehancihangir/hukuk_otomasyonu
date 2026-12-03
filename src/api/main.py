@@ -13,8 +13,11 @@ Ortak sözleşme (`docs/API_SOZLESMESI_FAZ5_FAZ6.md`) uç noktaları:
 from __future__ import annotations
 
 import logging
+import os
+import re
 from pathlib import Path
 from typing import Any, Dict, Literal
+from urllib.parse import quote
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,10 +26,45 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.api.export import render_report_html, render_report_pdf
-from src.api.services import ContractAnalysisService
+from src.api.services import MAX_UPLOAD_BYTES, ContractAnalysisService, PayloadTooLargeError
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 FRONTEND_DIR = ROOT_DIR / "frontend"
+
+logger = logging.getLogger("hukuk_otomasyonu.api")
+
+_TR_ASCII_TABLE = str.maketrans(
+    {
+        "ç": "c",
+        "Ç": "C",
+        "ğ": "g",
+        "Ğ": "G",
+        "ı": "i",
+        "İ": "I",
+        "ö": "o",
+        "Ö": "O",
+        "ş": "s",
+        "Ş": "S",
+        "ü": "u",
+        "Ü": "U",
+    }
+)
+
+
+def _build_content_disposition(stem: str, suffix: str) -> str:
+    """Türkçe dosya adlarında Latin-1 hatasını önleyen RFC 5987 Content-Disposition başlığı üretir."""
+    safe_utf8 = re.sub(r'[\r\n"\\/]+', "_", (stem or "rapor")).strip(" ._") or "rapor"
+    ascii_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", safe_utf8.translate(_TR_ASCII_TABLE)).strip("._-") or "rapor"
+    ascii_name = f"{ascii_stem}_rapor.{suffix}"
+    utf8_name = f"{safe_utf8}_rapor.{suffix}"
+    return f'attachment; filename="{ascii_name}"; filename*=UTF-8\'\'{quote(utf8_name, safe="")}'
+
+
+def _parse_cors_origins() -> list[str]:
+    raw = os.getenv("CORS_ALLOWED_ORIGINS", "*").strip()
+    if not raw or raw == "*":
+        return ["*"]
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
 logging.basicConfig(
     level=logging.INFO,
@@ -52,10 +90,11 @@ def create_app(service: ContractAnalysisService | None = None) -> FastAPI:
         ),
     )
 
+    allowed_origins = _parse_cors_origins()
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
+        allow_origins=allowed_origins,
+        allow_credentials=False if allowed_origins == ["*"] else True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
@@ -90,7 +129,10 @@ def create_app(service: ContractAnalysisService | None = None) -> FastAPI:
         ),
     ) -> Dict[str, Any]:
         """Yüklenen sözleşmeyi uçtan uca analiz eder ve `AnalysisReport` JSON şeması döndürür."""
-        content = file.file.read()
+        try:
+            content = file.file.read(MAX_UPLOAD_BYTES + 1)
+        finally:
+            file.file.close()
         filename = file.filename or "yuklenen_sozlesme.txt"
         try:
             return analysis_service.analyze_upload(
@@ -98,12 +140,15 @@ def create_app(service: ContractAnalysisService | None = None) -> FastAPI:
                 filename,
                 contract_type=contract_type,
             )
+        except PayloadTooLargeError as exc:
+            raise HTTPException(status_code=413, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         except Exception as exc:
+            logger.exception("Sözleşme analizi sırasında beklenmeyen hata: filename=%s", filename)
             raise HTTPException(
                 status_code=500,
-                detail=f"Sözleşme analiz edilirken beklenmeyen hata oluştu: {exc}",
+                detail="Sözleşme analiz edilirken beklenmeyen bir sunucu hatası oluştu.",
             ) from exc
 
     @app.post("/ask")
@@ -142,14 +187,14 @@ def create_app(service: ContractAnalysisService | None = None) -> FastAPI:
             return Response(
                 content=pdf_bytes,
                 media_type="application/pdf",
-                headers={"Content-Disposition": f'attachment; filename="{stem}_rapor.pdf"'},
+                headers={"Content-Disposition": _build_content_disposition(stem, "pdf")},
             )
 
         html_text = render_report_html(session.report)
         return Response(
             content=html_text.encode("utf-8"),
             media_type="text/html; charset=utf-8",
-            headers={"Content-Disposition": f'attachment; filename="{stem}_rapor.html"'},
+            headers={"Content-Disposition": _build_content_disposition(stem, "html")},
         )
 
     @app.get("/samples")

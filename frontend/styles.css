@@ -790,9 +790,19 @@ body {
   background: #fff;
 }
 
+.contra-card.severity-high {
+  border-color: var(--high-border);
+  border-left-color: var(--high);
+}
+
 .contra-card.severity-medium {
   border-color: var(--medium-border);
   border-left-color: var(--medium);
+}
+
+.contra-card.severity-low {
+  border-color: var(--low-border);
+  border-left-color: var(--low);
 }
 
 .contra-head {

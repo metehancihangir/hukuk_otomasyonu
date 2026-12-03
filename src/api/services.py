@@ -5,10 +5,14 @@ from __future__ import annotations
 import logging
 import threading
 import time
+import zipfile
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List
+
+import pymupdf
+from docx.opc.exceptions import PackageNotFoundError
 
 from src.hybrid_engine.analyzer import DEFAULT_NER_DIR, DEFAULT_QA_DIR, HybridContractAnalyzer
 from src.hybrid_engine.schema import AnalysisReport
@@ -21,6 +25,10 @@ logger = logging.getLogger("hukuk_otomasyonu.api")
 ROOT_DIR = Path(__file__).resolve().parents[2]
 RAW_SAMPLES_DIR = ROOT_DIR / "data" / "raw"
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MB
+
+
+class PayloadTooLargeError(ValueError):
+    """Yüklenen dosya boyutu izin verilen sınırı aştığında fırlatılır."""
 
 
 @dataclass
@@ -85,9 +93,10 @@ class ContractAnalysisService:
             "status": "ok",
             "models": {
                 "ner_loaded": bool(eng.ner_loaded),
-                "qa_loaded": bool(eng.qa_transformer_loaded or eng.qa_service is not None),
+                "qa_loaded": bool(eng.qa_transformer_loaded),
                 "hybrid_engine_ready": True,
             },
+            "qa_mode": "transformer" if eng.qa_transformer_loaded else "heuristic",
         }
 
     def _store_session(self, session: AnalysisSession) -> None:
@@ -124,7 +133,7 @@ class ContractAnalysisService:
         if not content:
             raise ValueError("Yüklenen dosya boş.")
         if len(content) > MAX_UPLOAD_BYTES:
-            raise ValueError(
+            raise PayloadTooLargeError(
                 f"Dosya boyutu sınırı ({MAX_UPLOAD_BYTES // (1024 * 1024)} MB) aşıldı."
             )
 
@@ -132,12 +141,28 @@ class ContractAnalysisService:
         if normalized_type == "auto":
             normalized_type = None
 
-        parsed, report = self.analyzer.analyze_bytes(
-            content,
-            clean_name,
-            contract_type=normalized_type,
-            enable_ocr=enable_ocr,
-        )
+        try:
+            parsed, report = self.analyzer.analyze_bytes(
+                content,
+                clean_name,
+                contract_type=normalized_type,
+                enable_ocr=enable_ocr,
+            )
+        except (
+            pymupdf.FileDataError,
+            pymupdf.EmptyFileError,
+            PackageNotFoundError,
+            zipfile.BadZipFile,
+        ) as exc:
+            raise ValueError(
+                "Yüklenen dosya bozuk veya geçerli bir PDF/DOCX belgesi değil."
+            ) from exc
+        except RuntimeError as exc:
+            if "cannot open" in str(exc).lower() or "failed to open" in str(exc).lower():
+                raise ValueError(
+                    "Yüklenen dosya bozuk veya geçerli bir PDF/DOCX belgesi değil."
+                ) from exc
+            raise
         session = AnalysisSession(
             session_id=report.session_id,
             filename=clean_name,
