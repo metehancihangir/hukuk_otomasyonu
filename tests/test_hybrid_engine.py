@@ -444,3 +444,20 @@ Sözleşme süresi 24 ay boyunca geçerlidir. Uyuşmazlıklarda Ankara Mahkemele
     assert "duration" in categories
     assert "jurisdiction" in categories
 
+
+def test_hybrid_analyzer_invokes_ner_predict_text_interface() -> None:
+    from src.models.ner.ner_inference import EntityPrediction
+
+    class _DummyPredictor:
+        def predict_text(self, text: str, *, min_score: float = 0.5):
+            if "25.000 TL" in text:
+                idx = text.index("25.000 TL")
+                return [EntityPrediction(text="25.000 TL", label="TUTAR", score=0.99, start=idx, end=idx + 9)]
+            return []
+
+    analyzer = HybridContractAnalyzer(ner_extractor=_DummyPredictor(), enable_ner=True, enable_qa=False)
+    report = analyzer.analyze_file(SAMPLE_KIRA_PATH)
+    m3 = next(c for c in report.clauses if c.madde_no == "3")
+    assert any(e.text == "25.000 TL" and e.label == "TUTAR" for e in m3.entities)
+
+

@@ -55,6 +55,7 @@
     report: null,
     activeFilter: "all",
     showEntities: true,
+    isAsking: false,
   };
 
   // DOM elemanları
@@ -112,6 +113,17 @@
       .replace(/'/g, "&#39;");
   }
 
+  async function safeReadJson(res) {
+    const raw = await res.text();
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {
+        detail: `Sunucudan beklenmeyen bir yanıt alındı (HTTP ${res.status}).`,
+      };
+    }
+  }
+
   function showError(msg) {
     uploadError.textContent = msg;
     uploadError.classList.remove("hidden");
@@ -137,7 +149,7 @@
       const m = data.models || {};
       healthBadges.innerHTML = `
         <span class="status-pill ${m.hybrid_engine_ready ? "ok" : "warn"}">Hibrit Motor: ${m.hybrid_engine_ready ? "Hazır" : "Kapalı"}</span>
-        <span class="status-pill ${m.qa_loaded ? "ok" : "warn"}">QA: ${m.qa_loaded ? "Aktif" : "Yedek"}</span>
+        <span class="status-pill ${m.qa_loaded ? "ok" : "warn"}">QA: ${m.qa_loaded ? "Model Yüklü" : "Kural Yedek"}</span>
         <span class="status-pill ${m.ner_loaded ? "ok" : "warn"}">NER: ${m.ner_loaded ? "Model Yüklü" : "Kural Katmanı"}</span>
       `;
     } catch {
@@ -218,7 +230,7 @@
 
     try {
       const res = await fetch("/analyze", { method: "POST", body: formData });
-      const data = await res.json();
+      const data = await safeReadJson(res);
       if (!res.ok) {
         throw new Error(data.detail || "Analiz sırasında hata oluştu.");
       }
@@ -238,7 +250,7 @@
       const res = await fetch(`/samples/${encodeURIComponent(sampleName)}/analyze`, {
         method: "POST",
       });
-      const data = await res.json();
+      const data = await safeReadJson(res);
       if (!res.ok) {
         throw new Error(data.detail || "Demo analizi başarısız oldu.");
       }
@@ -531,6 +543,7 @@
       .join("");
     qaSuggestions.querySelectorAll(".qa-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
+        if (state.isAsking) return;
         qaInput.value = chip.textContent;
         qaForm.dispatchEvent(new Event("submit"));
       });
@@ -545,7 +558,7 @@
   qaForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const question = qaInput.value.trim();
-    if (!question || !state.report) return;
+    if (!question || !state.report || state.isAsking) return;
 
     const empty = qaMessages.querySelector(".qa-empty");
     if (empty) empty.remove();
@@ -555,6 +568,7 @@
       `<div class="chat-msg user">${escapeHtml(question)}</div>`
     );
     qaInput.value = "";
+    state.isAsking = true;
     btnAsk.disabled = true;
 
     const pendingId = `pending-${Date.now()}`;
@@ -570,12 +584,16 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session_id: state.report.session_id, question }),
       });
-      const data = await res.json();
+      const data = await safeReadJson(res);
       if (!res.ok) throw new Error(data.detail || "Soru yanıtlanamadı.");
 
       const pendingEl = document.getElementById(pendingId);
       if (data.is_found) {
         const scorePct = Math.round((data.score || 0) * 100);
+        const charRangeHtml =
+          typeof data.char_start === "number" && typeof data.char_end === "number"
+            ? `<span>Karakter: ${data.char_start}–${data.char_end}</span>`
+            : "";
         pendingEl.innerHTML = `
           <div><strong>${escapeHtml(data.answer)}</strong></div>
           ${data.context_snippet ? `<div class="chat-snippet">${escapeHtml(data.context_snippet)}</div>` : ""}
@@ -585,6 +603,7 @@
                 ? `<button class="jump-link" type="button" data-jump="${escapeHtml(data.madde_no)}">Madde ${escapeHtml(data.madde_no)}${data.madde_baslik ? " — " + escapeHtml(data.madde_baslik) : ""} ↗</button>`
                 : ""
             }
+            ${charRangeHtml}
             <span>Güven: %${scorePct}</span>
             <span>Süre: ${data.latency_ms ?? 0} ms</span>
           </div>`;
@@ -600,6 +619,7 @@
       const pendingEl = document.getElementById(pendingId);
       pendingEl.innerHTML = `<span style="color:#dc2626;">Hata: ${escapeHtml(err.message)}</span>`;
     } finally {
+      state.isAsking = false;
       btnAsk.disabled = false;
       qaMessages.scrollTop = qaMessages.scrollHeight;
     }

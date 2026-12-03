@@ -117,9 +117,12 @@ class HybridContractAnalyzer:
         if self.enable_ner and self.ner_extractor is None:
             ner_path = Path(ner_model_dir) if ner_model_dir else None
             if _checkpoint_ready(ner_path):
-                from src.models.ner.ner_inference import LegalNERExtractor
+                from src.models.ner.ner_inference import LegalNERPredictor
 
-                self.ner_extractor = LegalNERExtractor(model_dir=ner_path)
+                self.ner_extractor = LegalNERPredictor(
+                    model_dir=ner_path,
+                    min_score=self.ner_min_score,
+                )
                 self.ner_loaded = True
             else:
                 self._startup_warnings.append(
@@ -146,7 +149,10 @@ class HybridContractAnalyzer:
 
         for clause in contract.maddeler:
             madde_no = str(clause.madde_no)
-            preds = self.ner_extractor.extract_entities(clause.metin, min_score=self.ner_min_score)
+            if hasattr(self.ner_extractor, "predict_text"):
+                preds = self.ner_extractor.predict_text(clause.metin, min_score=self.ner_min_score)
+            else:
+                preds = self.ner_extractor.extract_entities(clause.metin, min_score=self.ner_min_score)
             entities_by_clause[madde_no] = [
                 ClauseEntity(
                     text=p.text,
