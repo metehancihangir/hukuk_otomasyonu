@@ -45,6 +45,8 @@ Sunucu açıldıktan sonra tarayıcıda:
 - **Web Arayüzü:** http://127.0.0.1:8000
 - **Swagger API Dokümantasyonu:** http://127.0.0.1:8000/docs
 
+> Herkese açık 7/24 canlı web linki (Hugging Face Spaces / Docker) yayınlamak için [docs/DEPLOY_REHBERI.md](docs/DEPLOY_REHBERI.md) rehberine bakın.
+
 ---
 
 ## 📁 Proje Klasör Yapısı
