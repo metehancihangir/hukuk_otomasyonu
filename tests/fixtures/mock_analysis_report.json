@@ -1,0 +1,132 @@
+{
+  "session_id": "mock_kira_01",
+  "document": {
+    "filename": "kira_ornek_01_temiz.txt",
+    "contract_type": "kira",
+    "title": "KONUT KİRA SÖZLEŞMESİ (ÖRNEK 01 - STANDART)",
+    "page_count": 1,
+    "clause_count": 8
+  },
+  "overall_risk_score": 68,
+  "overall_risk_level": "high",
+  "risk_summary": {
+    "high_count": 1,
+    "medium_count": 1,
+    "low_count": 6
+  },
+  "clauses": [
+    {
+      "madde_no": "3",
+      "baslik": "KİRA BEDELİ VE ÖDEME ŞEKLİ",
+      "metin": "Aylık net kira bedeli 25.000 TL olup, her ayın en geç 5. günü mesai bitimine kadar Kiraya Veren'in [IBAN_1] numaralı banka hesabına ödenecektir.",
+      "char_start": 412,
+      "char_end": 558,
+      "risk_level": "low",
+      "risk_score": 0,
+      "entities": [
+        {
+          "text": "25.000 TL",
+          "label": "TUTAR",
+          "score": 0.9975,
+          "start": 22,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "madde_no": "6",
+      "baslik": "SÜRE VE FESİH ŞARTLARI",
+      "metin": "İşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiraya veren herhangi bir gerekçe göstermeksizin tek taraflı fesih hakkına sahiptir.",
+      "char_start": 880,
+      "char_end": 1050,
+      "risk_level": "high",
+      "risk_score": 85,
+      "entities": [
+        {
+          "text": "01.01.2026",
+          "label": "TARIH",
+          "score": 0.9954,
+          "start": 21,
+          "end": 31
+        },
+        {
+          "text": "1 yıl",
+          "label": "SURE",
+          "score": 0.9995,
+          "start": 57,
+          "end": 62
+        }
+      ]
+    }
+  ],
+  "missing_clauses": [
+    {
+      "rule_id": "kira_bakim_onarim",
+      "title": "Bakım, Onarım ve Aidat Yükümlülüğü",
+      "severity": "medium",
+      "reason": "Sözleşmede olağan bakım, esaslı onarım ve yan gider/aidat paylaşımına ilişkin açık bir hüküm bulunamadı.",
+      "recommendation": "Olağan kullanım giderleri ile esaslı onarım sorumluluklarını taraflar arasında açıkça paylaştıran bir madde ekleyin."
+    }
+  ],
+  "risky_clauses": [
+    {
+      "madde_no": "6",
+      "madde_baslik": "SÜRE VE FESİH ŞARTLARI",
+      "matched_text": "herhangi bir gerekçe göstermeksizin tek taraflı fesih",
+      "risk_level": "high",
+      "risk_score": 85,
+      "source": "hybrid",
+      "rule_id": "unilateral_termination_no_cause",
+      "explanation": "Haklı sebep göstermeksizin tek taraflı fesih yetkisi, TBK m.347 kapsamında kiracı aleyhine ağır ve dengesiz risk oluşturur."
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "contra_duration_1",
+      "category": "duration",
+      "severity": "high",
+      "clause_a": {
+        "madde_no": "6",
+        "baslik": "SÜRE VE FESİH ŞARTLARI",
+        "excerpt": "İşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir."
+      },
+      "clause_b": {
+        "madde_no": "9",
+        "baslik": "ÖZEL ŞARTLAR",
+        "excerpt": "Sözleşme süresi 24 ay olarak kararlaştırılmıştır."
+      },
+      "explanation": "Madde 6'da belirtilen sözleşme süresi '1 yıl' (12 ay) ile Madde 9'daki '24 ay' (24 ay) birbirleriyle çelişmektedir."
+    }
+  ],
+  "audit_summary": {
+    "contract_type": "kira",
+    "total_questions": 12,
+    "answered_count": 9,
+    "unanswered_count": 3,
+    "items": [
+      {
+        "question_id": "kira_q02",
+        "question": "Aylık kira bedeli ne kadardır?",
+        "target_entity": "TUTAR",
+        "answer": "25.000 TL",
+        "score": 0.998,
+        "madde_no": "3",
+        "madde_baslik": "KİRA BEDELİ VE ÖDEME ŞEKLİ",
+        "char_start": 22,
+        "char_end": 31,
+        "doc_char_start": 434,
+        "doc_char_end": 443,
+        "context_snippet": "Aylık net kira bedeli 25.000 TL olup...",
+        "is_found": true
+      }
+    ]
+  },
+  "timings_ms": {
+    "parse": 14,
+    "ner": 290,
+    "qa_audit": 610,
+    "hybrid_engine": 18,
+    "total": 932
+  },
+  "warnings": []
+}

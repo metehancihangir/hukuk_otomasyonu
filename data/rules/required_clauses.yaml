@@ -1,0 +1,207 @@
+version: "1.1.0"
+
+kira:
+  - rule_id: kira_taraflar
+    title: "Taraflar ve Kimlik Bilgileri"
+    severity: high
+    title_keywords: ["taraflar", "kiraya veren", "kiracı"]
+    body_keywords: ["kiraya veren", "kiracı", "t.c. kimlik", "tebligat adresi"]
+    min_body_hits: 2
+    required_entities: ["TARAF"]
+    qa_question_ids: ["kira_q01"]
+    semantic_reference: "sözleşmenin tarafları kiraya veren ve kiracının ad soyad kimlik vergi numarası ve tebligat adresleri"
+    reason: "Sözleşmede kiraya veren ve kiracı tarafların açık kimlik/tebligat bilgilerini tanımlayan hüküm bulunamadı."
+    recommendation: "Kiraya veren ve kiracının tam unvan/ad-soyad, kimlik/vergi numarası ve tebligat adreslerini içeren Taraflar maddesi ekleyin."
+
+  - rule_id: kira_tasinmaz_tanimi
+    title: "Kiralanan Taşınmazın Tanımı ve Kullanım Amacı"
+    severity: high
+    title_keywords: ["kiralanan", "taşınmaz", "konusu", "kullanım amacı"]
+    body_keywords: ["mesken", "konut", "işyeri", "taşınmaz", "ada", "parsel", "kullanılmak üzere", "kiralanan"]
+    min_body_hits: 2
+    required_entities: []
+    qa_question_ids: ["kira_q10"]
+    semantic_reference: "kiralanan taşınmazın açık adresi ada parsel bağımsız bölüm niteliği ve konut veya işyeri olarak kullanım amacı"
+    reason: "Kiralanan taşınmazın açık adresi/niteliği ve kullanım amacını (konut/işyeri) belirleyen madde eksik."
+    recommendation: "Taşınmazın açık adresini, bağımsız bölüm bilgilerini ve kullanım amacını net biçimde tanımlayın."
+
+  - rule_id: kira_bedeli_odeme
+    title: "Kira Bedeli ve Ödeme Şekli"
+    severity: high
+    title_keywords: ["kira bedeli", "ödeme şekli", "kira parası", "ücret"]
+    body_keywords: ["kira bedeli", "aylık", "banka hesabına", "iban", "ödenecektir", "ödenir", "tl"]
+    min_body_hits: 2
+    required_entities: ["TUTAR"]
+    qa_question_ids: ["kira_q02", "kira_q03"]
+    semantic_reference: "aylık net kira bedeli tutarı ödeme günü banka iban hesabına havale ile ödenmesi"
+    reason: "Aylık/yıllık kira bedelini, ödeme gününü ve ödeme yöntemini belirleyen açık hüküm bulunamadı."
+    recommendation: "Net kira bedelini, son ödeme gününü ve banka/IBAN bilgisini açıkça belirten Kira Bedeli maddesi ekleyin."
+
+  - rule_id: kira_artis_orani
+    title: "Kira Artış Oranı"
+    severity: medium
+    title_keywords: ["artış", "kira artışı", "yenileme"]
+    body_keywords: ["tüfe", "artış", "artırılacaktır", "artırılacağını", "on iki aylık ortalama", "yenilenecek kira"]
+    min_body_hits: 1
+    required_entities: []
+    qa_question_ids: ["kira_q07"]
+    semantic_reference: "yenilenen dönemde tüketici fiyat endeksi tüfe ortalaması oranında zam artırılması"
+    reason: "Yeni kira dönemlerinde uygulanacak yasal kira artış oranı (TBK m.344 / TÜFE) belirtilmemiş."
+    recommendation: "TBK m.344 uyarınca TÜFE 12 aylık ortalamasını aşmamak üzere kira artış esasını ekleyin."
+
+  - rule_id: kira_depozito
+    title: "Güvence Bedeli (Depozito) ve İade Şartları"
+    severity: medium
+    title_keywords: ["depozito", "güvence bedeli", "teminat"]
+    body_keywords: ["depozito", "güvence bedeli", "vadeli mevduat", "iade edilecektir", "iade edilir"]
+    min_body_hits: 1
+    required_entities: ["TUTAR"]
+    qa_question_ids: ["kira_q06"]
+    semantic_reference: "kiracı tarafından yatırılan güvence depozito teminat bedeli vadeli hesap ve tahliye sonunda eksiksiz iadesi"
+    reason: "Güvence bedeli (depozito) tutarı ve tahliye sonrası iade koşulları düzenlenmemiş."
+    recommendation: "TBK m.342 sınırına (en fazla 3 aylık kira) uygun depozito tutarını ve iade koşullarını açıkça yazın."
+
+  - rule_id: kira_sure_fesih
+    title: "Sözleşme Süresi ve Fesih Şartları"
+    severity: high
+    title_keywords: ["süre", "fesih", "tahliye", "sona erme"]
+    body_keywords: ["süre ile geçerlidir", "fesih", "yazılı bildirim", "başlangıç tarihi", "sözleşme süresi", "tahliye"]
+    min_body_hits: 2
+    required_entities: ["SURE", "TARIH"]
+    qa_question_ids: ["kira_q04", "kira_q05", "kira_q08"]
+    semantic_reference: "kira sözleşmesinin başlangıç tarihi geçerlilik süresi ve yazılı bildirimle fesih tahliye koşulları"
+    reason: "Kira sözleşmesinin başlangıç tarihi, süresi ve fesih bildirim usulü eksik."
+    recommendation: "Sözleşme başlangıç tarihini, süresini ve TBK m.347'ye uygun yazılı fesih bildirim süresini ekleyin."
+
+  - rule_id: kira_bakim_onarim
+    title: "Bakım, Onarım ve Aidat/Yan Gider Yükümlülüğü"
+    severity: medium
+    title_keywords: ["bakım", "onarım", "aidat", "giderler", "demirbaş", "teslim"]
+    body_keywords: ["aidat", "elektrik", "su", "doğalgaz", "bakım", "onarım", "demirbaş", "yan gider", "hasarsız"]
+    min_body_hits: 2
+    required_entities: []
+    qa_question_ids: []
+    semantic_reference: "taşınmazın olağan bakımı esaslı onarımı demirbaş eşyaların hasarsız teslimi apartman aidatı ve elektrik su doğalgaz giderleri"
+    reason: "Taşınmazın bakım-onarım sorumluluğu, demirbaş teslim durumu ve aidat/yan gider paylaşımı açıkça düzenlenmemiş."
+    recommendation: "Olağan kullanım/aidat giderleri ile esaslı onarım yükümlülüklerinin taraflar arasındaki paylaşımını belirtin."
+
+  - rule_id: kira_alt_kiralama
+    title: "Alt Kiralama ve Devir Düzenlemesi"
+    severity: low
+    title_keywords: ["alt kira", "devir", "üçüncü kişi"]
+    body_keywords: ["alt kira", "alt kiralama", "devredemez", "üçüncü kişilere", "başkasına kiralayamaz", "yazılı izni olmaksızın"]
+    min_body_hits: 1
+    required_entities: []
+    qa_question_ids: ["kira_q11"]
+    semantic_reference: "kiracının taşınmazı yazılı izin olmadan üçüncü şahıslara alt kiraya verememesi ve kullanım hakkını devredememesi"
+    reason: "Taşınmazın üçüncü kişilere alt kiralanması veya sözleşmenin devri konusunda açık hüküm bulunamadı."
+    recommendation: "TBK m.322 çerçevesinde alt kiralama ve devir için kiraya verenin yazılı onay koşulunu açıkça düzenleyin."
+
+  - rule_id: kira_yetkili_mahkeme
+    title: "Yetkili Mahkeme ve İcra Daireleri"
+    severity: medium
+    title_keywords: ["yetkili mahkeme", "uyuşmazlık", "yetki"]
+    body_keywords: ["mahkemeleri", "icra daireleri", "yetkilidir", "uyuşmazlık"]
+    min_body_hits: 2
+    required_entities: ["YETKILI_MAHKEME"]
+    qa_question_ids: ["kira_q12"]
+    semantic_reference: "sözleşmeden doğacak hukuki uyuşmazlık ve ihtilafların çözümünde yetkili mahkemeler ve icra daireleri"
+    reason: "Sözleşmeden doğacak uyuşmazlıklarda yetkili mahkeme ve icra dairesi belirtilmemiş."
+    recommendation: "Uyuşmazlıklarda yetkili mahkeme ve icra dairelerini (HMK kurallarına uygun biçimde) ekleyin."
+
+nda:
+  - rule_id: nda_taraflar
+    title: "Taraflar (Bilgi Veren / Bilgi Alan)"
+    severity: high
+    title_keywords: ["taraflar", "bilgi veren", "bilgi alan"]
+    body_keywords: ["bilgi veren", "bilgi alan", "taraflar", "imzalanmıştır", "arasında"]
+    min_body_hits: 2
+    required_entities: ["TARAF"]
+    qa_question_ids: ["nda_q01"]
+    semantic_reference: "gizlilik sözleşmesinin bilgi veren ve bilgi alan taraflarının ticaret unvanları ve adres bilgileri"
+    reason: "Gizlilik sözleşmesinin tarafları ve rolleri (Bilgi Veren / Bilgi Alan) açıkça tanımlanmamış."
+    recommendation: "Tarafların tam ticaret unvanlarını, adreslerini ve bilgi veren/alan sıfatlarını açıkça belirtin."
+
+  - rule_id: nda_gizli_bilgi_tanimi
+    title: "Gizli Bilginin Tanımı ve Kapsamı"
+    severity: high
+    title_keywords: ["gizli bilgi", "tanımlar", "kapsam", "konu"]
+    body_keywords: ["gizli bilgi", "ticari sır", "know-how", "yazılı", "sözlü", "elektronik", "teknik", "mali"]
+    min_body_hits: 2
+    required_entities: []
+    qa_question_ids: ["nda_q04"]
+    semantic_reference: "gizli bilgi kapsamına giren ticari sırlar teknik dokümanlar müşteri bilgileri yazılı sözlü ve elektronik veriler"
+    reason: "Hangi bilgilerin gizli bilgi sayılacağına dair kapsamlı bir tanım maddesi bulunamadı."
+    recommendation: "Ticari sır, teknik doküman, müşteri listesi, yazılım ve mali verileri kapsayan açık bir Gizli Bilgi tanımı ekleyin."
+
+  - rule_id: nda_istisnalar
+    title: "Gizlilik Yükümlülüğünün İstisnaları"
+    severity: high
+    title_keywords: ["istisna", "kapsam dışı", "gizli sayılmayan"]
+    body_keywords: ["kamuya açık", "aleni", "kanunen", "mahkeme kararı", "istisna", "halihazırda bilinen", "bağımsız olarak geliştirilen"]
+    min_body_hits: 2
+    required_entities: []
+    qa_question_ids: ["nda_q05"]
+    semantic_reference: "kamuya mal olmuş aleni bilgiler önceden bilinen kayıtlar ve mahkeme emri veya yasal zorunluluk istisnaları"
+    reason: "Kamuya açık bilgiler veya mahkeme/kamu kurumu talepleri gibi zorunlu gizlilik istisnaları yer almıyor."
+    recommendation: "Kamuya mal olmuş bilgiler, önceden bilinen bilgiler ve yasal zorunluluk hallerini kapsayan İstisnalar maddesi ekleyin."
+
+  - rule_id: nda_sure
+    title: "Sözleşme ve Gizlilik Yükümlülüğü Süresi"
+    severity: high
+    title_keywords: ["süre", "yürürlük", "geçerlilik"]
+    body_keywords: ["yürürlüğe girer", "süre", "sona ermesinden", "devam eder", "yıl", "geçerlidir"]
+    min_body_hits: 2
+    required_entities: ["SURE"]
+    qa_question_ids: ["nda_q02", "nda_q03"]
+    semantic_reference: "sözleşmenin yürürlük tarihi geçerlilik süresi ve fesih sonrası gizlilik yükümlülüğünün devam edeceği yıl süresi"
+    reason: "Gizlilik yükümlülüğünün başlangıç tarihi ve sözleşme bitiminden sonra ne kadar süre devam edeceği belirsiz."
+    recommendation: "Yürürlük tarihini ve sözleşme sona erdikten sonraki gizlilik süresini (ör. 3 veya 5 yıl) açıkça belirleyin."
+
+  - rule_id: nda_iade_imha
+    title: "Gizli Bilgilerin İadesi veya İmhası"
+    severity: medium
+    title_keywords: ["iade", "imha", "geri verilmesi"]
+    body_keywords: ["iade", "imha", "silinmesi", "kopya", "yazılı talep", "teslim edecektir"]
+    min_body_hits: 2
+    required_entities: []
+    qa_question_ids: ["nda_q06"]
+    semantic_reference: "sözleşme bitiminde veya yazılı talepte gizli belge ve dijital kopyaların geri verilmesi iadesi veya imha edilerek silinmesi"
+    reason: "Sözleşme sona erdiğinde veya talep halinde gizli belgelerin iade/imha edilme süresi ve usulü eksik."
+    recommendation: "Belirli bir süre (ör. 7 veya 15 gün) içinde tüm fiziksel/dijital kopyaların iadesi veya imhası yükümlülüğünü ekleyin."
+
+  - rule_id: nda_ihlal_cezai_sart
+    title: "İhlal, Tazminat ve Cezai Şart"
+    severity: medium
+    title_keywords: ["ihlal", "cezai şart", "tazminat", "yaptırım", "sorumluluk"]
+    body_keywords: ["ihlal", "cezai şart", "tazmin", "zarar", "tazminat", "sorumlu"]
+    min_body_hits: 2
+    required_entities: ["CEZAI_SART", "TUTAR"]
+    qa_question_ids: ["nda_q07"]
+    semantic_reference: "gizlilik yükümlülüğünün ihlali durumunda doğacak zararların tazmini sorumluluk yaptırımı ve cezai şart ödemesi"
+    reason: "Gizlilik yükümlülüğünün ihlali halinde uygulanacak yaptırım, tazminat veya cezai şart düzenlenmemiş."
+    recommendation: "İhlal halinde doğacak doğrudan zararların tazmini ve/veya ölçülü bir cezai şart hükmü ekleyin."
+
+  - rule_id: nda_fikri_mulkiyet
+    title: "Fikri Mülkiyet ve Lisans Sınırlaması"
+    severity: medium
+    title_keywords: ["fikri mülkiyet", "mülkiyet", "lisans", "patent", "telif"]
+    body_keywords: ["fikri mülkiyet", "lisans", "patent", "marka", "telif", "mülkiyet hakkı", "devir anlamına gelmez"]
+    min_body_hits: 1
+    required_entities: []
+    qa_question_ids: ["nda_q10"]
+    semantic_reference: "paylaşılan gizli bilgilerin patent marka telif fikri sınai mülkiyet devri veya kullanım lisansı hakkı vermemesi"
+    reason: "Gizli bilginin paylaşılmasının herhangi bir fikri mülkiyet devri veya lisans hakkı doğurmadığı belirtilmemiş."
+    recommendation: "Bilgi paylaşımının fikri/sınai mülkiyet hakkı veya lisans vermediğini açıkça belirten madde ekleyin."
+
+  - rule_id: nda_yetkili_mahkeme
+    title: "Uygulanacak Hukuk ve Yetkili Mahkeme / Tahkim"
+    severity: high
+    title_keywords: ["yetkili mahkeme", "uygulanacak hukuk", "uyuşmazlık", "tahkim"]
+    body_keywords: ["türk hukuku", "mahkemeleri", "icra daireleri", "tahkim", "yetkilidir", "uyuşmazlık"]
+    min_body_hits: 2
+    required_entities: ["YETKILI_MAHKEME"]
+    qa_question_ids: ["nda_q11", "nda_q12"]
+    semantic_reference: "uyuşmazlık ve ihtilaflarda uygulanacak türk hukuku ile yetkili mahkemeler icra daireleri veya tahkim mercii"
+    reason: "Uygulanacak hukuk ve uyuşmazlık çözüm mercii (mahkeme veya tahkim) belirtilmemiş."
+    recommendation: "Türkiye Cumhuriyeti hukukunun uygulanacağını ve yetkili mahkeme/tahkim merciini açıkça tanımlayın."

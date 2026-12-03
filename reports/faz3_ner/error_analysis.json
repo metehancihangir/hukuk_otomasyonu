@@ -1,0 +1,402 @@
+{
+  "overall": {
+    "precision": 0.680672268907563,
+    "recall": 0.75,
+    "f1": 0.7136563876651981
+  },
+  "weakest_entities": [
+    {
+      "entity": "RISKLI_IFADE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    {
+      "entity": "YUKUMLULUK",
+      "precision": 0.4166666666666667,
+      "recall": 0.38461538461538464,
+      "f1": 0.4,
+      "support": 26
+    },
+    {
+      "entity": "YETKILI_MAHKEME",
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143,
+      "f1": 0.6250000000000001,
+      "support": 7
+    },
+    {
+      "entity": "TARAF",
+      "precision": 0.6190476190476191,
+      "recall": 0.7222222222222222,
+      "f1": 0.6666666666666666,
+      "support": 18
+    },
+    {
+      "entity": "TUTAR",
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "f1": 0.6666666666666666,
+      "support": 5
+    },
+    {
+      "entity": "SURE",
+      "precision": 0.8125,
+      "recall": 0.9512195121951219,
+      "f1": 0.8764044943820225,
+      "support": 41
+    },
+    {
+      "entity": "TARIH",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    }
+  ],
+  "top_confusion_pairs": [
+    {
+      "transition": "I-YUKUMLULUK -> O",
+      "count": 51
+    },
+    {
+      "transition": "O -> I-YUKUMLULUK",
+      "count": 18
+    },
+    {
+      "transition": "O -> I-SURE",
+      "count": 16
+    },
+    {
+      "transition": "B-YUKUMLULUK -> O",
+      "count": 10
+    },
+    {
+      "transition": "I-RISKLI_IFADE -> O",
+      "count": 9
+    },
+    {
+      "transition": "O -> I-TUTAR",
+      "count": 9
+    },
+    {
+      "transition": "O -> I-YETKILI_MAHKEME",
+      "count": 6
+    },
+    {
+      "transition": "O -> I-TARAF",
+      "count": 5
+    },
+    {
+      "transition": "I-TARAF -> O",
+      "count": 4
+    },
+    {
+      "transition": "O -> B-TARAF",
+      "count": 4
+    }
+  ],
+  "sample_mismatches": [
+    {
+      "index": 1,
+      "errors": [
+        {
+          "token": "yazılı",
+          "gold": "B-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "bildirimde",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "bulunmadıkça",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "sözleşme",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "aynı",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "koşullarla",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "birer",
+          "gold": "I-YUKUMLULUK",
+          "pred": "B-SURE"
+        },
+        {
+          "token": "yıl",
+          "gold": "O",
+          "pred": "I-SURE"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "errors": [
+        {
+          "token": "iki",
+          "gold": "B-TUTAR",
+          "pred": "O"
+        },
+        {
+          "token": "aylık",
+          "gold": "I-TUTAR",
+          "pred": "O"
+        },
+        {
+          "token": "kira",
+          "gold": "I-TUTAR",
+          "pred": "O"
+        },
+        {
+          "token": "bedeli",
+          "gold": "I-TUTAR",
+          "pred": "O"
+        },
+        {
+          "token": "onayı",
+          "gold": "O",
+          "pred": "I-YUKUMLULUK"
+        },
+        {
+          "token": "olmaksızın",
+          "gold": "O",
+          "pred": "I-YUKUMLULUK"
+        },
+        {
+          "token": "çekilmemek",
+          "gold": "O",
+          "pred": "I-YUKUMLULUK"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "errors": [
+        {
+          "token": "tamamen",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "üçüncü",
+          "gold": "B-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "kişiye",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "devredemez",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "errors": [
+        {
+          "token": "ve",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "kira",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "ilişkisini",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "errors": [
+        {
+          "token": "1",
+          "gold": "O",
+          "pred": "B-SURE"
+        },
+        {
+          "token": "yıldır",
+          "gold": "O",
+          "pred": "I-SURE"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "errors": [
+        {
+          "token": "hasarsız",
+          "gold": "B-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "olarak",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "teslim",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "edecektir",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "errors": [
+        {
+          "token": "yazılı",
+          "gold": "B-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "bildirimde",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "bulunmadıkça",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "sözleşme",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "aynı",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "koşullarla",
+          "gold": "I-YUKUMLULUK",
+          "pred": "O"
+        },
+        {
+          "token": "bir",
+          "gold": "I-YUKUMLULUK",
+          "pred": "B-SURE"
+        },
+        {
+          "token": "yıl",
+          "gold": "O",
+          "pred": "I-SURE"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "errors": [
+        {
+          "token": "beş",
+          "gold": "B-SURE",
+          "pred": "O"
+        },
+        {
+          "token": "yıl",
+          "gold": "I-SURE",
+          "pred": "O"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "errors": [
+        {
+          "token": "herhangi",
+          "gold": "B-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "bir",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "sebep",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "göstermeksizin",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "sözleşmeye",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "son",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "verebilir",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "(",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "TBK",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        },
+        {
+          "token": "m.347",
+          "gold": "I-RISKLI_IFADE",
+          "pred": "O"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "errors": [
+        {
+          "token": "Türkiye",
+          "gold": "O",
+          "pred": "B-YETKILI_MAHKEME"
+        },
+        {
+          "token": "Barolar",
+          "gold": "O",
+          "pred": "I-TARAF"
+        }
+      ]
+    }
+  ]
+}

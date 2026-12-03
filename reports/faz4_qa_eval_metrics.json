@@ -1,0 +1,162 @@
+{
+  "config": {
+    "model_name_or_path": "savasy/bert-base-turkish-squad",
+    "train_file": "data/annotated/real_legal_qa_squad.json",
+    "val_file": null,
+    "output_dir": "checkpoints/qa_legal",
+    "pretrain_hf_dataset": null,
+    "pretrain_hf_config": null,
+    "pretrain_epochs": 2.0,
+    "num_train_epochs": 5.0,
+    "learning_rate": 3e-05,
+    "per_device_train_batch_size": 16,
+    "per_device_eval_batch_size": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_length": 512,
+    "doc_stride": 128,
+    "seed": 42,
+    "max_steps": -1,
+    "eval_baseline": true,
+    "fp16": null
+  },
+  "train_runtime_sec": 141.67,
+  "train_loss": 0.2668,
+  "splits": {
+    "train_count": 547,
+    "train_docs": 76,
+    "train_unanswerable": 128,
+    "val_count": 66,
+    "val_docs": 9,
+    "val_unanswerable": 13,
+    "test_count": 103,
+    "test_docs": 19,
+    "test_unanswerable": 23
+  },
+  "stages": {},
+  "baseline": {
+    "null_score_diff_threshold": 11.589,
+    "val_metrics": {
+      "exact_match": 0.4091,
+      "f1": 0.5943,
+      "em_percent": 40.91,
+      "f1_percent": 59.43,
+      "total": 66.0
+    },
+    "val_breakdown": {
+      "overall": {
+        "exact_match": 0.4091,
+        "f1": 0.5943,
+        "em_percent": 40.91,
+        "f1_percent": 59.43,
+        "total": 66.0
+      },
+      "has_answer": {
+        "exact_match": 0.3019,
+        "f1": 0.5326,
+        "em_percent": 30.19,
+        "f1_percent": 53.26,
+        "total": 53.0
+      },
+      "no_answer": {
+        "exact_match": 0.8462,
+        "f1": 0.8462,
+        "em_percent": 84.62,
+        "f1_percent": 84.62,
+        "total": 13.0
+      }
+    },
+    "test_metrics": {
+      "exact_match": 0.3301,
+      "f1": 0.5347,
+      "em_percent": 33.01,
+      "f1_percent": 53.47,
+      "total": 103.0
+    },
+    "test_breakdown": {
+      "overall": {
+        "exact_match": 0.3301,
+        "f1": 0.5347,
+        "em_percent": 33.01,
+        "f1_percent": 53.47,
+        "total": 103.0
+      },
+      "has_answer": {
+        "exact_match": 0.2125,
+        "f1": 0.4759,
+        "em_percent": 21.25,
+        "f1_percent": 47.59,
+        "total": 80.0
+      },
+      "no_answer": {
+        "exact_match": 0.7391,
+        "f1": 0.7391,
+        "em_percent": 73.91,
+        "f1_percent": 73.91,
+        "total": 23.0
+      }
+    }
+  },
+  "calibrated_null_threshold": 8.9259,
+  "val_metrics": {
+    "exact_match": 0.8333,
+    "f1": 0.9052,
+    "em_percent": 83.33,
+    "f1_percent": 90.52,
+    "total": 66.0
+  },
+  "val_breakdown": {
+    "overall": {
+      "exact_match": 0.8333,
+      "f1": 0.9052,
+      "em_percent": 83.33,
+      "f1_percent": 90.52,
+      "total": 66.0
+    },
+    "has_answer": {
+      "exact_match": 0.7925,
+      "f1": 0.8819,
+      "em_percent": 79.25,
+      "f1_percent": 88.19,
+      "total": 53.0
+    },
+    "no_answer": {
+      "exact_match": 1.0,
+      "f1": 1.0,
+      "em_percent": 100.0,
+      "f1_percent": 100.0,
+      "total": 13.0
+    }
+  },
+  "test_metrics": {
+    "exact_match": 0.7476,
+    "f1": 0.8326,
+    "em_percent": 74.76,
+    "f1_percent": 83.26,
+    "total": 103.0
+  },
+  "test_breakdown": {
+    "overall": {
+      "exact_match": 0.7476,
+      "f1": 0.8326,
+      "em_percent": 74.76,
+      "f1_percent": 83.26,
+      "total": 103.0
+    },
+    "has_answer": {
+      "exact_match": 0.675,
+      "f1": 0.7845,
+      "em_percent": 67.5,
+      "f1_percent": 78.45,
+      "total": 80.0
+    },
+    "no_answer": {
+      "exact_match": 1.0,
+      "f1": 1.0,
+      "em_percent": 100.0,
+      "f1_percent": 100.0,
+      "total": 23.0
+    }
+  },
+  "model_dir": "checkpoints/qa_legal"
+}

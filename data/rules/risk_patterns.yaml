@@ -1,0 +1,125 @@
+version: "1.0.0"
+
+rules:
+  - rule_id: unilateral_termination_no_cause
+    contract_types: ["all"]
+    base_score: 85
+    patterns:
+      - "(?:herhangi\\s+bir\\s+(?:gerekçe|sebep|neden)\\s+göstermeksizin|sebep\\s+bildirmeksizin|bildirimsiz\\s+ve\\s+tazminatsız).{0,60}(?:tek\\s+taraflı\\s+)?(?:feshedebilir|fesih\\s+hakkı|son\\s+verebilir|sona\\s+erdirebilir)"
+      - "tek\\s+taraflı\\s+olarak\\s+(?:derhal\\s+)?(?:ve\\s+tazminatsız\\s+)?(?:feshedebilir|sona\\s+erdirebilir)"
+    explanation: "Haklı sebep veya bildirim süresi olmaksızın tek taraflı fesih yetkisi, karşı taraf açısından ağır hukuki belirsizlik ve dengesiz risk oluşturur."
+
+  - rule_id: unlimited_liability
+    contract_types: ["all"]
+    base_score: 88
+    patterns:
+      - "sınırsız\\s+(?:sorumlu|sorumluluk|tazminat)"
+      - "doğrudan\\s+ve\\s+dolaylı\\s+tüm\\s+zararlar(?:dan|ı)\\s+(?:sınırsız|kayıtsız\\s+şartsız)"
+      - "her\\s+türlü\\s+(?:maddi\\s+ve\\s+manevi\\s+)?zararı\\s+kayıtsız\\s+şartsız\\s+tazmin"
+    explanation: "Üst sınırı belirlenmemiş sınırsız tazminat veya dolaylı zarar sorumluluğu, ölçüsüz mali yükümlülük doğurur."
+
+  - rule_id: waiver_of_legal_rights
+    contract_types: ["all"]
+    base_score: 82
+    patterns:
+      - "(?:dava|itiraz|talep|tazminat|rücu|fesih)\\s+hakk(?:ın)?dan\\s+(?:peşinen\\s+|gayrikabili\\s+rücu\\s+)?feragat"
+      - "hiçbir\\s+(?:hak|alacak|tazminat)\\s+talep\\s+edemeyeceğini\\s+(?:peşinen\\s+)?(?:kabul|taahhüt)"
+    explanation: "Yasal haklardan veya dava/itiraz yollarından peşinen feragat edilmesi emredici hukuk kurallarına aykırı olabilir ve ağır hak kaybına yol açar."
+
+  - rule_id: one_sided_all_costs
+    contract_types: ["all"]
+    base_score: 76
+    patterns:
+      - "tüm\\s+(?:vergi|harç|masraf|gider|onarım|bakım)(?:lar|ler)?(?:ın\\s+tamamı)?\\s+(?:yalnızca\\s+|münhasıran\\s+)?(?:kiracıya|bilgi\\s+alan(?:a)?|karşı\\s+tarafa)\\s+aittir"
+      - "her\\s+türlü\\s+(?:masraf|gider|vergi|harç)\\s+(?:istisnasız\\s+)?(?:kiracı|bilgi\\s+alan)\\s+tarafından\\s+karşılanacaktır"
+    explanation: "Tüm masraf, vergi veya esaslı onarım giderlerinin istisnasız tek bir tarafa yüklenmesi sözleşme dengesini bozar."
+
+  - rule_id: unilateral_amendment
+    contract_types: ["all"]
+    base_score: 78
+    patterns:
+      - "tek\\s+taraflı\\s+olarak\\s+(?:sözleşme\\s+şartlarını\\s+|koşulları\\s+|bedeli\\s+)?değiştirme(?:k|ye)?\\s+(?:hakkına\\s+sahiptir|yetkilidir)"
+      - "karşı\\s+tarafın\\s+onayı\\s+(?:alınmaksızın|aranmaksızın)\\s+(?:değişiklik|güncelleme)"
+    explanation: "Karşı tarafın yazılı onayı olmaksızın sözleşme hükümlerini tek taraflı değiştirme yetkisi öngörülemez risk yaratır."
+
+  - rule_id: foreign_jurisdiction_or_law
+    contract_types: ["all"]
+    base_score: 68
+    patterns:
+      - "(?:ingiliz|amerikan|isviçre|alman|fransız|yabancı)\\s+hukuku\\s+(?:uygulanacaktır|geçerlidir|tabidir)"
+      - "(?:londra|new\\s+york|cenevre|paris|singapur)\\s+(?:mahkemeleri|tahkim)"
+    explanation: "Yabancı hukuk veya yurtdışı yargı/tahkim mercii seçimi, uyuşmazlık halinde yüksek yargılama maliyeti ve hukuki belirsizlik doğurur."
+
+  - rule_id: kira_deposit_non_refundable
+    contract_types: ["kira"]
+    base_score: 80
+    patterns:
+      - "depozito(?:nun)?\\s+(?:hiçbir\\s+şartta\\s+|kesinlikle\\s+)?iade\\s+edilmeyece"
+      - "güvence\\s+bedeli(?:nin)?\\s+(?:irad\\s+kaydedilece|iade\\s+edilmeyece|yanacağı)"
+    explanation: "Güvence bedelinin (depozito) koşulsuz iade edilmeyeceği veya irad kaydedileceği yönündeki şartlar TBK m.342'ye aykırı ve kiracı aleyhine yüksek risklidir."
+
+  - rule_id: kira_above_tufe_increase
+    contract_types: ["kira"]
+    base_score: 75
+    patterns:
+      - "tüfe.{0,35}(?:üzerinde|artı|\\+|ek\\s+olarak|fazla)\\s+(?:artırıl|artış)"
+      - "kiraya\\s+verenin\\s+(?:tek\\s+taraflı\\s+)?belirleyeceği\\s+(?:oranda|bedel\\s+üzerinden)\\s+artırıl"
+      - "(?:döviz|dolar|euro|altın)\\s+(?:kuruna\\s+göre|cinsinden)\\s+(?:kira\\s+)?artış"
+    explanation: "TBK m.344 uyarınca konut ve çatılı işyeri kiralarında artış oranı 12 aylık TÜFE ortalamasını aşamaz; üzerindeki tek taraflı artış şartları yüksek risk taşır."
+
+  - rule_id: kira_early_eviction_pressure
+    contract_types: ["kira"]
+    base_score: 72
+    patterns:
+      - "(?:ilk\\s+talepte|derhal|ihtarsız)\\s+tahliye\\s+(?:etmeyi|edeceğini)\\s+(?:kayıtsız\\s+şartsız\\s+)?taahhüt"
+      - "tahliye\\s+taahhütnamesi\\s+sözleşme\\s+ile\\s+birlikte\\s+imzalan"
+    explanation: "Sözleşmeyle aynı anda koşulsuz/ihtarsız tahliye yükümlülüğü getirilmesi kiracı güvencesini zedeler ve uyuşmazlık riski doğurur."
+
+  - rule_id: kira_heavy_penalty_or_acceleration
+    contract_types: ["kira"]
+    base_score: 74
+    patterns:
+      - "muacceliyet\\s+(?:şartı|kazanır|hale\\s+gelir)"
+      - "kalan\\s+tüm\\s+(?:dönem\\s+|yıllık\\s+)?kira\\s+bedelleri(?:nin\\s+tamamı)?\\s+(?:derhal\\s+)?muaccel"
+      - "(?:bir\\s+aylık|tek\\s+bir)\\s+gecikme(?:de|si\\s+halinde).{0,50}(?:cezai\\s+şart|tahliye|fesih)"
+    explanation: "Kira sözleşmelerinde kalan dönem kira bedellerinin tamamının muaccel olması veya ağır cezai şart öngörülmesi TBK m.346'ya aykırıdır."
+
+  - rule_id: nda_perpetual_confidentiality
+    contract_types: ["nda"]
+    base_score: 68
+    patterns:
+      - "(?:süresiz|ilelebet|sonsuza\\s+kadar|zaman\\s+sınırı\\s+olmaksızın)\\s+(?:gizli\\s+tutul|devam\\s+edecek|geçerli\\s+olacak)"
+      - "gizlilik\\s+yükümlülüğü\\s+süre\\s+sınırı\\s+olmaksızın"
+    explanation: "Süresiz (sınırlandırılmamış) gizlilik yükümlülüğü, bilgi alan taraf için uzun vadede ölçüsüz uyum ve sorumluluk riski doğurur."
+
+  - rule_id: nda_unilateral_ip_transfer
+    contract_types: ["nda"]
+    base_score: 84
+    patterns:
+      - "(?:tüm\\s+)?fikri\\s+(?:ve\\s+sınai\\s+)?mülkiyet\\s+hakları(?:nın\\s+tamamı)?\\s+(?:otomatik\\s+olarak\\s+|bedelsiz\\s+)?devredilmiş\\s+sayılır"
+      - "geliştirilen\\s+tüm\\s+(?:buluş|yazılım|eser|fikir).{0,40}münhasıran\\s+(?:bilgi\\s+verene|karşı\\s+tarafa)\\s+ait\\s+olacaktır"
+    explanation: "Gizlilik sözleşmesi içinde bedelsiz veya otomatik fikri mülkiyet devri öngörülmesi NDA kapsamını aşan çok yüksek bir risktir."
+
+  - rule_id: nda_non_compete_overreach
+    contract_types: ["nda"]
+    base_score: 62
+    patterns:
+      - "(?:rekabet\\s+yasağı|rekabet\\s+edemez).{0,50}(?:[5-9]|[1-9]\\d)\\s+yıl"
+      - "hiçbir\\s+(?:sektörde|alanda|rakip\\s+firmada)\\s+(?:faaliyet\\s+gösteremez|çalışamaz)"
+    explanation: "Gizlilik sözleşmesine eklenen aşırı uzun veya yer/konu bakımından sınırsız rekabet yasağı ticari faaliyet özgürlüğünü ciddi biçimde kısıtlar."
+
+  - rule_id: nda_disproportionate_penalty
+    contract_types: ["nda"]
+    base_score: 58
+    patterns:
+      - "her\\s+bir\\s+ihlal\\s+(?:için|başına).{0,45}cezai\\s+şart"
+      - "zarar\\s+ispatı\\s+aranmaksızın.{0,45}cezai\\s+şart"
+    explanation: "Zarar ispatı aranmaksızın veya her ihlal başına tekrarlanan cezai şart maddesi mali riski hızla katlayabilir; üst sınır (cap) eklenmesi önerilir."
+
+  - rule_id: automatic_renewal_trap
+    contract_types: ["all"]
+    base_score: 48
+    patterns:
+      - "kendiliğinden\\s+(?:aynı\\s+şartlarla\\s+)?(?:yenilenir|uzar).{0,60}(?:90|60|120)\\s+gün\\s+önce"
+      - "otomatik\\s+olarak\\s+uzayacaktır"
+    explanation: "Uzun ihbar süreli otomatik yenileme hükümleri, süre kaçırıldığında istenmeyen yeni sözleşme dönemine bağlanma riski yaratır."
