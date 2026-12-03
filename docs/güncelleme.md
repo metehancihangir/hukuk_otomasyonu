@@ -40,10 +40,7 @@ Bu belge, Faz 3 ve Faz 4 teknik denetimi sonrasında **tamamlanmış** işlerin 
 
 ### C. Faz 3 — NER Yeniden Eğitim ve Raporlama (Yüksek Öncelik / DoD)
 - [x] **Yeni %0-tekrarlı gerçek-testli veriyle Colab T4 NER eğitimi al:** `notebooks/faz3_ner_colab_egitim.ipynb` defteri `main` dalından çalıştırıldı (`Tesla T4`, `161.3 sn`, Epoch 6 en iyi val `F1 %75.00`, Epoch 9 Early Stopping; `89` %100 gerçek test kaydında **Precision %68.07, Recall %75.00, F1 %71.37**) ve Google Drive'a yedeklendi.
-- [ ] **Eğitilmiş NER modelini yerelde doğrula:** Drive'daki güncel `ner_turkish_legal` klasörünü `checkpoints/ner_turkish_legal/` altına koy ve test et:
-  ```powershell
-  .\.venv\Scripts\python.exe -m src.models.ner.ner_inference --input data\raw\kira_ornek_01_temiz.txt --model-dir checkpoints\ner_turkish_legal --min-score 0.50
-  ```
+- [x] **Eğitilmiş NER modelini yerelde doğrula:** Drive'daki güncel `ner_turkish_legal` klasörü `checkpoints/ner_turkish_legal/` altına çıkarıldı (`420.6 MB`, ara `optimizer.pt` dosyaları ayıklandı) ve FastAPI `/health` (`ner_loaded: true`) + `/analyze` (`kira_ornek_01_temiz.txt`, `9` NER varlığı, `309 ms`) üzerinden canlı doğrulandı.
 - [x] **Kalıcı metrik ve hata analizi kanıtını repoya ekle:** Yeni Colab koşusundan gelen `training_summary.json`, `error_analysis.json`, `entity_f1_bar.png` ve `confusion_heatmap.png` dosyaları `reports/faz3_ner/` altına kaydedildi.
 
 ### D. Ortam Tekrarlanabilirliği (Küçük / Hızlı)
