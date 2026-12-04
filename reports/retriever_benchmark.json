@@ -1,29 +1,29 @@
 {
   "evaluated_docs": 27,
   "total_queries": 99,
-  "recall@1": 0.5152,
-  "recall@3": 0.8081,
+  "recall@1": 0.5253,
+  "recall@3": 0.8182,
   "recall@5": 0.9091,
-  "mrr": 0.6692,
+  "mrr": 0.6773,
   "per_doc": [
     {
       "doc_id": "real_kira_01",
       "contract_type": "kira",
       "clause_count": 21,
       "recall@1": 0.5,
-      "recall@3": 0.8333,
+      "recall@3": 1.0,
       "recall@5": 1.0,
-      "mrr": 0.7083,
+      "mrr": 0.75,
       "total": 6.0
     },
     {
       "doc_id": "real_kira_02",
       "contract_type": "kira",
       "clause_count": 17,
-      "recall@1": 0.6,
+      "recall@1": 0.8,
       "recall@3": 1.0,
       "recall@5": 1.0,
-      "mrr": 0.7667,
+      "mrr": 0.8667,
       "total": 5.0
     },
     {
@@ -113,7 +113,7 @@
       "recall@1": 0.0,
       "recall@3": 0.3333,
       "recall@5": 0.6667,
-      "mrr": 0.2333,
+      "mrr": 0.25,
       "total": 3.0
     },
     {

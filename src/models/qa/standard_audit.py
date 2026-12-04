@@ -101,7 +101,7 @@ def run_standard_audit(
     *,
     contract_type: str | None = None,
     questions_path: str | Path = DEFAULT_QUESTIONS_PATH,
-    top_k_clauses: int = 3,
+    top_k_clauses: int = 5,
     min_score: float = 0.05,
 ) -> AuditSummary:
     """Sözleşme üzerinde standart hukuk denetim sorularını otomatik çalıştırır."""

@@ -1,134 +1,274 @@
 {
-  "version": "1.0.0",
-  "description": "Faz 7 Çelişki Tespiti & Ablation (Kural vs. DL vs. Hibrit) değerlendirme veri seti (20 sözleşme: 12 çelişkili + 8 temiz/zor negatif)",
+  "version": "2.0.0",
+  "description": "Faz 7 Genişletilmiş Benchmark (40 sözleşme: 20 standart + 20 zorlaştırılmış stres/serbest ifade sözleşmesi)",
   "contracts": [
     {
       "id": "bench_kira_01_duration",
       "contract_type": "kira",
-      "expected_contradictions": ["duration"],
-      "expected_risky_clauses": ["1"],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_depozito", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR VE FESİH\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir. Kiraya veren herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir.\n\nMADDE 2 - KİRALANAN TAŞINMAZ\nİstanbul Kadıköy adresindeki mesken konut olarak kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık kira bedeli 25.000 TL olup her ayın 5. günü banka hesabına ödenecektir.\n\nMADDE 4 - SÜRE\nİşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 6 - ÖZEL ŞARTLAR\nSözleşme süresi 24 ay boyunca geçerlidir."
+      "expected_contradictions": [
+        "duration"
+      ],
+      "expected_risky_clauses": [
+        "1"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR VE FESİH\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir. Kiraya veren herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir.\n\nMADDE 2 - KİRALANAN TAŞINMAZ\nİstanbul Kadıköy adresindeki mesken konut olarak kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık kira bedeli 25.000 TL olup her ayın 5. günü banka hesabına ödenecektir.\n\nMADDE 4 - SÜRE\nİşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 6 - ÖZEL ŞARTLAR\nSözleşme süresi 24 ay boyunca geçerlidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_02_amount_annual",
       "contract_type": "kira",
-      "expected_contradictions": ["amount"],
-      "expected_risky_clauses": ["3"],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_depozito", "kira_sure_fesih", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - KİRALANAN TAŞINMAZ\nİzmir Karşıyaka adresindeki konut mesken olarak kiralanmıştır.\n\nMADDE 3 - AYLIK KİRA BEDELİ\nAylık kira bedeli 20.000 TL olarak ödenecektir. Geç ödemede aylık %12 gecikme faizi uygulanır.\n\nMADDE 4 - YILLIK KİRA TUTARI\nBir yıllık kira bedeli 300.000 TL olarak tespit edilmiştir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir."
+      "expected_contradictions": [
+        "amount"
+      ],
+      "expected_risky_clauses": [
+        "3"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_sure_fesih",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - KİRALANAN TAŞINMAZ\nİzmir Karşıyaka adresindeki konut mesken olarak kiralanmıştır.\n\nMADDE 3 - AYLIK KİRA BEDELİ\nAylık kira bedeli 20.000 TL olarak ödenecektir. Geç ödemede aylık %12 gecikme faizi uygulanır.\n\nMADDE 4 - YILLIK KİRA TUTARI\nBir yıllık kira bedeli 300.000 TL olarak tespit edilmiştir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_03_installments",
       "contract_type": "kira",
-      "expected_contradictions": ["amount"],
+      "expected_contradictions": [
+        "amount"
+      ],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_depozito", "kira_sure_fesih", "kira_bakim_onarim", "kira_alt_kiralama", "kira_yetkili_mahkeme"],
-      "text": "İŞYERİ KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında akdedilmiştir.\n\nMADDE 2 - KİRALANAN\nAnkara Çankaya adresindeki işyeri taşınmaz olarak kiralanmıştır.\n\nMADDE 3 - TOPLAM BEDEL\nSözleşme kapsamında toplam bedel 100.000 TL olarak belirlenmiştir.\n\nMADDE 4 - ÖDEME PLANI\n1. taksit 60.000 TL imza tarihinde ödenecektir. 2. taksit 60.000 TL teslim tarihinde ödenecektir."
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_sure_fesih",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama",
+        "kira_yetkili_mahkeme"
+      ],
+      "text": "İŞYERİ KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında akdedilmiştir.\n\nMADDE 2 - KİRALANAN\nAnkara Çankaya adresindeki işyeri taşınmaz olarak kiralanmıştır.\n\nMADDE 3 - TOPLAM BEDEL\nSözleşme kapsamında toplam bedel 100.000 TL olarak belirlenmiştir.\n\nMADDE 4 - ÖDEME PLANI\n1. taksit 60.000 TL imza tarihinde ödenecektir. 2. taksit 60.000 TL teslim tarihinde ödenecektir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_04_jurisdiction_city",
       "contract_type": "kira",
-      "expected_contradictions": ["jurisdiction"],
-      "expected_risky_clauses": ["3"],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_sure_fesih", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - KİRALANAN\nİstanbul Beşiktaş adresindeki mesken konut olarak kullanılmak üzere verilmiştir.\n\nMADDE 3 - DEPOZİTO VE KİRA\nAylık kira bedeli 30.000 TL tutarındadır. Kiracı 5 aylık kira bedeli tutarında depozito ödeyecektir.\n\nMADDE 4 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 5 - EK YETKİ\nSözleşmeden doğacak tüm davalarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir."
+      "expected_contradictions": [
+        "jurisdiction"
+      ],
+      "expected_risky_clauses": [
+        "3"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_sure_fesih",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - KİRALANAN\nİstanbul Beşiktaş adresindeki mesken konut olarak kullanılmak üzere verilmiştir.\n\nMADDE 3 - DEPOZİTO VE KİRA\nAylık kira bedeli 30.000 TL tutarındadır. Kiracı 5 aylık kira bedeli tutarında depozito ödeyecektir.\n\nMADDE 4 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 5 - EK YETKİ\nSözleşmeden doğacak tüm davalarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_05_termination_notice",
       "contract_type": "kira",
-      "expected_contradictions": ["termination"],
-      "expected_risky_clauses": ["4"],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_depozito", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nBursa Nilüfer adresindeki mesken aylık 18.000 TL kira bedeli ile konut olarak kiralanmıştır.\n\nMADDE 3 - FESİH BİLDİRİMİ\nTaraflar sözleşmeyi en az 30 gün önceden yazılı bildirim ile feshedebilir.\n\nMADDE 4 - ÖZEL FESİH\nKiraya veren herhangi bir bildirim olmaksızın derhal feshedebilir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda Bursa Mahkemeleri yetkilidir."
+      "expected_contradictions": [
+        "termination"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nBursa Nilüfer adresindeki mesken aylık 18.000 TL kira bedeli ile konut olarak kiralanmıştır.\n\nMADDE 3 - FESİH BİLDİRİMİ\nTaraflar sözleşmeyi en az 30 gün önceden yazılı bildirim ile feshedebilir.\n\nMADDE 4 - ÖZEL FESİH\nKiraya veren herhangi bir bildirim olmaksızın derhal feshedebilir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda Bursa Mahkemeleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_06_date_conflict",
       "contract_type": "kira",
-      "expected_contradictions": ["date"],
-      "expected_risky_clauses": ["3"],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR VE TAŞINMAZ\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında Antalya adresindeki mesken konut için akdedilmiştir.\n\nMADDE 2 - KİRA VE BAŞLANGIÇ\nAylık kira bedeli 22.000 TL olup sözleşme 01.02.2026 tarihinde başlar.\n\nMADDE 3 - DEPOZİTO\nDepozito 44.000 TL olup hiçbir şartta iade edilmeyecektir.\n\nMADDE 4 - YÜRÜRLÜK\nİşbu sözleşme 01.05.2026 tarihinde yürürlüğe girer.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda Antalya Mahkemeleri yetkilidir."
+      "expected_contradictions": [
+        "date"
+      ],
+      "expected_risky_clauses": [
+        "3"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR VE TAŞINMAZ\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında Antalya adresindeki mesken konut için akdedilmiştir.\n\nMADDE 2 - KİRA VE BAŞLANGIÇ\nAylık kira bedeli 22.000 TL olup sözleşme 01.02.2026 tarihinde başlar.\n\nMADDE 3 - DEPOZİTO\nDepozito 44.000 TL olup hiçbir şartta iade edilmeyecektir.\n\nMADDE 4 - YÜRÜRLÜK\nİşbu sözleşme 01.05.2026 tarihinde yürürlüğe girer.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda Antalya Mahkemeleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_07_multi_demo",
       "contract_type": "kira",
-      "expected_contradictions": ["duration", "jurisdiction"],
-      "expected_risky_clauses": ["6", "8"],
-      "expected_missing_rule_ids": ["kira_artis_orani"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - KİRALANAN TAŞINMAZ\nİstanbul Kadıköy adresindeki 3+1 mesken konut olarak kullanılmak üzere kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık net kira bedeli 25.000 TL olup her ayın 5. günü banka hesabına ödenecektir.\n\nMADDE 4 - DEPOZİTO\nKiracı 50.000 TL tutarında depozito yatıracaktır; tahliye tarihinde hasar yoksa iade edilecektir.\n\nMADDE 5 - BAKIM VE ALT KİRALAMA\nTaşınmaz hasarsız teslim edilmiştir; aidat, bakım ve elektrik giderleri kiracıya aittir. Kiracı yazılı izni olmaksızın alt kiralama yapamaz.\n\nMADDE 6 - SÜRE VE FESİH\nİşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı 15 gün önce yazılı bildirim ile feshedebilir. Kiraya veren herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir.\n\nMADDE 7 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 8 - ÖZEL ŞARTLAR\nSözleşme süresi 24 ay boyunca geçerlidir. Kiracı doğacak her türlü zarardan sınırsız sorumludur. İhtilaflarda Ankara Mahkemeleri yetkilidir."
+      "expected_contradictions": [
+        "duration",
+        "jurisdiction"
+      ],
+      "expected_risky_clauses": [
+        "6",
+        "8"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - KİRALANAN TAŞINMAZ\nİstanbul Kadıköy adresindeki 3+1 mesken konut olarak kullanılmak üzere kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık net kira bedeli 25.000 TL olup her ayın 5. günü banka hesabına ödenecektir.\n\nMADDE 4 - DEPOZİTO\nKiracı 50.000 TL tutarında depozito yatıracaktır; tahliye tarihinde hasar yoksa iade edilecektir.\n\nMADDE 5 - BAKIM VE ALT KİRALAMA\nTaşınmaz hasarsız teslim edilmiştir; aidat, bakım ve elektrik giderleri kiracıya aittir. Kiracı yazılı izni olmaksızın alt kiralama yapamaz.\n\nMADDE 6 - SÜRE VE FESİH\nİşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı 15 gün önce yazılı bildirim ile feshedebilir. Kiraya veren herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir.\n\nMADDE 7 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 8 - ÖZEL ŞARTLAR\nSözleşme süresi 24 ay boyunca geçerlidir. Kiracı doğacak her türlü zarardan sınırsız sorumludur. İhtilaflarda Ankara Mahkemeleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_01_duration_perpetual",
       "contract_type": "nda",
-      "expected_contradictions": ["duration"],
-      "expected_risky_clauses": ["5"],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_iade_imha", "nda_ihlal_cezai_sart", "nda_fikri_mulkiyet"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ TANIMI\nHer türlü ticari sır, know-how, teknik ve mali doküman gizli bilgi kapsamındadır.\n\nMADDE 3 - SÜRE\nGizlilik yükümlülüğü sözleşmenin sona ermesinden itibaren 3 yıl devam eder.\n\nMADDE 4 - YETKİLİ MAHKEME\nTürk Hukuku uygulanır; İstanbul Mahkemeleri yetkilidir.\n\nMADDE 5 - EK GİZLİLİK\nGizlilik yükümlülüğü sözleşme bitiminden sonra süresiz devam edecektir."
+      "expected_contradictions": [
+        "duration"
+      ],
+      "expected_risky_clauses": [
+        "5"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ TANIMI\nHer türlü ticari sır, know-how, teknik ve mali doküman gizli bilgi kapsamındadır.\n\nMADDE 3 - SÜRE\nGizlilik yükümlülüğü sözleşmenin sona ermesinden itibaren 3 yıl devam eder.\n\nMADDE 4 - YETKİLİ MAHKEME\nTürk Hukuku uygulanır; İstanbul Mahkemeleri yetkilidir.\n\nMADDE 5 - EK GİZLİLİK\nGizlilik yükümlülüğü sözleşme bitiminden sonra süresiz devam edecektir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_02_court_vs_arb_and_law",
       "contract_type": "nda",
-      "expected_contradictions": ["jurisdiction"],
-      "expected_risky_clauses": ["4"],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_sure", "nda_iade_imha", "nda_ihlal_cezai_sart", "nda_fikri_mulkiyet"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ve Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sır ve teknik veriler gizli bilgi sayılır.\n\nMADDE 3 - HUKUK VE YETKİ\nİşbu sözleşmeye Türk Hukuku uygulanacaktır ve uyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.\n\nMADDE 4 - TAHKİM\nTüm uyuşmazlıklar tahkim yoluyla ve İngiliz Hukuku çerçevesinde Londra tahkim merkezinde çözümlenir."
+      "expected_contradictions": [
+        "jurisdiction"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_sure",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ve Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sır ve teknik veriler gizli bilgi sayılır.\n\nMADDE 3 - HUKUK VE YETKİ\nİşbu sözleşmeye Türk Hukuku uygulanacaktır ve uyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.\n\nMADDE 4 - TAHKİM\nTüm uyuşmazlıklar tahkim yoluyla ve İngiliz Hukuku çerçevesinde Londra tahkim merkezinde çözümlenir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_03_penalty_mismatch",
       "contract_type": "nda",
-      "expected_contradictions": ["amount"],
-      "expected_risky_clauses": ["3"],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_sure", "nda_iade_imha", "nda_fikri_mulkiyet", "nda_yetkili_mahkeme"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sır ve yazılı belgeler gizli bilgidir.\n\nMADDE 3 - CEZAİ ŞART\nİhlal halinde zarar ispatı aranmaksızın 50.000 USD cezai şart ödenecektir.\n\nMADDE 4 - ÖZEL YAPTIRIM\nGizlilik ihlali halinde uygulanacak cezai şart tutarı 150.000 USD olarak kararlaştırılmıştır."
+      "expected_contradictions": [
+        "amount"
+      ],
+      "expected_risky_clauses": [
+        "3"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_sure",
+        "nda_iade_imha",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sır ve yazılı belgeler gizli bilgidir.\n\nMADDE 3 - CEZAİ ŞART\nİhlal halinde zarar ispatı aranmaksızın 50.000 USD cezai şart ödenecektir.\n\nMADDE 4 - ÖZEL YAPTIRIM\nGizlilik ihlali halinde uygulanacak cezai şart tutarı 150.000 USD olarak kararlaştırılmıştır.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_04_termination_diff",
       "contract_type": "nda",
-      "expected_contradictions": ["termination"],
-      "expected_risky_clauses": ["4"],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_iade_imha", "nda_ihlal_cezai_sart", "nda_yetkili_mahkeme"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren ve Bilgi Alan arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTicari sırlar ve teknik veriler gizli bilgi kapsamındadır.\n\nMADDE 3 - SÜRE VE FESİH\nSözleşme 2 yıl yürürlüktedir. Taraflar en az 30 gün önceden yazılı bildirim ile feshedebilir.\n\nMADDE 4 - FİKRİ MÜLKİYET VE FESİH\nTüm fikri mülkiyet hakları otomatik olarak devredilmiş sayılır. Fesih için en az 15 gün önce yazılı bildirim gerekir."
+      "expected_contradictions": [
+        "termination"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren ve Bilgi Alan arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTicari sırlar ve teknik veriler gizli bilgi kapsamındadır.\n\nMADDE 3 - SÜRE VE FESİH\nSözleşme 2 yıl yürürlüktedir. Taraflar en az 30 gün önceden yazılı bildirim ile feshedebilir.\n\nMADDE 4 - FİKRİ MÜLKİYET VE FESİH\nTüm fikri mülkiyet hakları otomatik olarak devredilmiş sayılır. Fesih için en az 15 gün önce yazılı bildirim gerekir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_05_date_reversed",
       "contract_type": "nda",
-      "expected_contradictions": ["date"],
-      "expected_risky_clauses": ["4"],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_iade_imha", "nda_ihlal_cezai_sart", "nda_fikri_mulkiyet", "nda_yetkili_mahkeme"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ve Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm teknik, mali ve yazılı veriler gizli bilgi sayılır.\n\nMADDE 3 - BAŞLANGIÇ\nİşbu sözleşme 01.09.2026 tarihinde yürürlüğe girer.\n\nMADDE 4 - BİTİŞ VE SORUMLULUK\nSözleşme 01.03.2026 tarihinde sona erer. Bilgi Alan dava hakkından peşinen feragat eder."
+      "expected_contradictions": [
+        "date"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ve Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm teknik, mali ve yazılı veriler gizli bilgi sayılır.\n\nMADDE 3 - BAŞLANGIÇ\nİşbu sözleşme 01.09.2026 tarihinde yürürlüğe girer.\n\nMADDE 4 - BİTİŞ VE SORUMLULUK\nSözleşme 01.03.2026 tarihinde sona erer. Bilgi Alan dava hakkından peşinen feragat eder.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_08_clean_standard",
       "contract_type": "kira",
       "expected_contradictions": [],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] (Adres: Kadıköy/İstanbul) ile Kiracı [TARAF_2] (Adres: Çankaya/Ankara) arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ\nİstanbul Kadıköy 102 Ada 15 Parsel adresindeki mesken konut olarak kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık net kira bedeli 25.000 TL olup her ayın en geç 5. günü banka hesabına ödenecektir.\n\nMADDE 4 - KİRA ARTIŞ ORANI\nYeni dönemde kira bedeli TÜFE on iki aylık ortalamasını geçmemek üzere artırılacaktır.\n\nMADDE 5 - DEPOZİTO\nKiracı 50.000 TL depozito bedelini vadeli mevduat hesabına yatıracaktır; tahliye sonunda iade edilecektir.\n\nMADDE 6 - SÜRE VE FESİH\nSözleşme 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı en az 15 gün önce yazılı bildirim ile feshedebilir.\n\nMADDE 7 - DEMİRBAŞ VE AİDAT\nTaşınmaz hasarsız teslim edilmiştir; aidat, elektrik ve su giderleri kiracıya aittir.\n\nMADDE 8 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir."
+      "expected_missing_rule_ids": [
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] (Adres: Kadıköy/İstanbul) ile Kiracı [TARAF_2] (Adres: Çankaya/Ankara) arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ\nİstanbul Kadıköy 102 Ada 15 Parsel adresindeki mesken konut olarak kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık net kira bedeli 25.000 TL olup her ayın en geç 5. günü banka hesabına ödenecektir.\n\nMADDE 4 - KİRA ARTIŞ ORANI\nYeni dönemde kira bedeli TÜFE on iki aylık ortalamasını geçmemek üzere artırılacaktır.\n\nMADDE 5 - DEPOZİTO\nKiracı 50.000 TL depozito bedelini vadeli mevduat hesabına yatıracaktır; tahliye sonunda iade edilecektir.\n\nMADDE 6 - SÜRE VE FESİH\nSözleşme 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı en az 15 gün önce yazılı bildirim ile feshedebilir.\n\nMADDE 7 - DEMİRBAŞ VE AİDAT\nTaşınmaz hasarsız teslim edilmiştir; aidat, elektrik ve su giderleri kiracıya aittir.\n\nMADDE 8 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_09_hardneg_equiv_duration",
       "contract_type": "kira",
       "expected_contradictions": [],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_depozito", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nİstanbul adresindeki konut aylık 25.000 TL kira bedeli ile kiralanmıştır.\n\nMADDE 3 - SÜRE\nİşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir.\n\nMADDE 4 - YENİLEME NOTU\nSözleşme süresi 12 ay olarak kararlaştırılmıştır.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir."
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nİstanbul adresindeki konut aylık 25.000 TL kira bedeli ile kiralanmıştır.\n\nMADDE 3 - SÜRE\nİşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir.\n\nMADDE 4 - YENİLEME NOTU\nSözleşme süresi 12 ay olarak kararlaştırılmıştır.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_10_hardneg_exact_annual",
       "contract_type": "kira",
       "expected_contradictions": [],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["kira_artis_orani", "kira_sure_fesih", "kira_bakim_onarim", "kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - TAŞINMAZ\nİzmir adresindeki mesken konut olarak kullanılmak üzere kiraya verilmiştir.\n\nMADDE 3 - AYLIK KİRA\nAylık kira bedeli 25.000 TL olup banka hesabına ödenecektir.\n\nMADDE 4 - YILLIK TOPLAM VE DEPOZİTO\nBir yıllık kira bedeli 300.000 TL olarak hesaplanmıştır. Depozito 50.000 TL tutarındadır ve iade edilir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İzmir Mahkemeleri yetkilidir."
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_sure_fesih",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - TAŞINMAZ\nİzmir adresindeki mesken konut olarak kullanılmak üzere kiraya verilmiştir.\n\nMADDE 3 - AYLIK KİRA\nAylık kira bedeli 25.000 TL olup banka hesabına ödenecektir.\n\nMADDE 4 - YILLIK TOPLAM VE DEPOZİTO\nBir yıllık kira bedeli 300.000 TL olarak hesaplanmıştır. Depozito 50.000 TL tutarındadır ve iade edilir.\n\nMADDE 5 - YETKİLİ MAHKEME\nUyuşmazlıklarda İzmir Mahkemeleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_kira_11_clean_paraphrase_missing",
       "contract_type": "kira",
       "expected_contradictions": [],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["kira_alt_kiralama"],
-      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ\nAnkara adresindeki mesken konut olarak kiralanmıştır.\n\nMADDE 3 - KİRA BEDELİ\nAylık kira bedeli 30.000 TL olup banka hesabına ödenecektir.\n\nMADDE 4 - ZAM ORANI\nYenilenen dönemde tüketici fiyat endeksi TÜFE ortalaması oranında artış uygulanır.\n\nMADDE 5 - GÜVENCE\nGüvence bedeli 60.000 TL olup tahliye sonunda iade edilir.\n\nMADDE 6 - GENEL KULLANIM\nTaşınmazın olağan bakımı, esaslı onarımı ve apartman giderleri ile eşyaların teslimi taraflarca paylaşılır.\n\nMADDE 7 - SÜRE VE FESİH\nSözleşme 01.03.2026 tarihinde başlar, 1 yıl süre ile geçerlidir ve 15 gün önce yazılı bildirimle feshedilebilir.\n\nMADDE 8 - YETKİ\nUyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir."
+      "expected_missing_rule_ids": [
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ\nAnkara adresindeki mesken konut olarak kiralanmıştır.\n\nMADDE 3 - KİRA BEDELİ\nAylık kira bedeli 30.000 TL olup banka hesabına ödenecektir.\n\nMADDE 4 - ZAM ORANI\nYenilenen dönemde tüketici fiyat endeksi TÜFE ortalaması oranında artış uygulanır.\n\nMADDE 5 - GÜVENCE\nGüvence bedeli 60.000 TL olup tahliye sonunda iade edilir.\n\nMADDE 6 - GENEL KULLANIM\nTaşınmazın olağan bakımı, esaslı onarımı ve apartman giderleri ile eşyaların teslimi taraflarca paylaşılır.\n\nMADDE 7 - SÜRE VE FESİH\nSözleşme 01.03.2026 tarihinde başlar, 1 yıl süre ile geçerlidir ve 15 gün önce yazılı bildirimle feshedilebilir.\n\nMADDE 8 - YETKİ\nUyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_06_clean_complete",
@@ -136,31 +276,364 @@
       "expected_contradictions": [],
       "expected_risky_clauses": [],
       "expected_missing_rule_ids": [],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. (Adres: İstanbul) ile Bilgi Alan Ltd. Şti. (Adres: İzmir) arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ TANIMI\nHer türlü ticari sır, know-how, yazılı, sözlü ve elektronik teknik veya mali veriler gizli bilgidir.\n\nMADDE 3 - İSTİSNALAR\nKamuya açık ve aleni hale gelmiş bilgiler ile mahkeme kararı veya kanunen açıklanması zorunlu kayıtlar gizlilik kapsamı dışındadır.\n\nMADDE 4 - SÜRE\nSözleşme 01.01.2026 tarihinde yürürlüğe girer ve 2 yıl geçerlidir. Gizlilik yükümlülüğü sona ermesinden itibaren 3 yıl devam eder.\n\nMADDE 5 - İADE VE İMHA\nSözleşme bitiminde yazılı talep üzerine tüm gizli belge ve kopyalar 10 gün içinde iade veya imha edilecektir.\n\nMADDE 6 - İHLAL VE TAZMİNAT\nGizlilik ihlali halinde doğacak doğrudan zararlar kusurlu tarafça tazmin edilecektir.\n\nMADDE 7 - FİKRİ MÜLKİYET\nGizli bilgi paylaşımı hiçbir fikri mülkiyet hakkı devri veya lisans anlamına gelmez.\n\nMADDE 8 - HUKUK VE YETKİLİ MAHKEME\nİşbu sözleşmeye Türk Hukuku uygulanır; uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir."
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. (Adres: İstanbul) ile Bilgi Alan Ltd. Şti. (Adres: İzmir) arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ TANIMI\nHer türlü ticari sır, know-how, yazılı, sözlü ve elektronik teknik veya mali veriler gizli bilgidir.\n\nMADDE 3 - İSTİSNALAR\nKamuya açık ve aleni hale gelmiş bilgiler ile mahkeme kararı veya kanunen açıklanması zorunlu kayıtlar gizlilik kapsamı dışındadır.\n\nMADDE 4 - SÜRE\nSözleşme 01.01.2026 tarihinde yürürlüğe girer ve 2 yıl geçerlidir. Gizlilik yükümlülüğü sona ermesinden itibaren 3 yıl devam eder.\n\nMADDE 5 - İADE VE İMHA\nSözleşme bitiminde yazılı talep üzerine tüm gizli belge ve kopyalar 10 gün içinde iade veya imha edilecektir.\n\nMADDE 6 - İHLAL VE TAZMİNAT\nGizlilik ihlali halinde doğacak doğrudan zararlar kusurlu tarafça tazmin edilecektir.\n\nMADDE 7 - FİKRİ MÜLKİYET\nGizli bilgi paylaşımı hiçbir fikri mülkiyet hakkı devri veya lisans anlamına gelmez.\n\nMADDE 8 - HUKUK VE YETKİLİ MAHKEME\nİşbu sözleşmeye Türk Hukuku uygulanır; uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_07_clean_minimal",
       "contract_type": "nda",
       "expected_contradictions": [],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_iade_imha", "nda_ihlal_cezai_sart", "nda_fikri_mulkiyet"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTicari sırlar, müşteri listeleri ve teknik dokümanlar gizli bilgidir.\n\nMADDE 3 - SÜRE\nSözleşme 01.04.2026 tarihinde yürürlüğe girer ve 1 yıl geçerlidir.\n\nMADDE 4 - YETKİ\nTürk Hukuku geçerlidir; Ankara Mahkemeleri yetkilidir."
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTicari sırlar, müşteri listeleri ve teknik dokümanlar gizli bilgidir.\n\nMADDE 3 - SÜRE\nSözleşme 01.04.2026 tarihinde yürürlüğe girer ve 1 yıl geçerlidir.\n\nMADDE 4 - YETKİ\nTürk Hukuku geçerlidir; Ankara Mahkemeleri yetkilidir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_08_risky_no_contra",
       "contract_type": "nda",
       "expected_contradictions": [],
-      "expected_risky_clauses": ["3", "4"],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_iade_imha", "nda_fikri_mulkiyet", "nda_yetkili_mahkeme"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında akdedilmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nHer türlü ticari sır ve teknik veri gizli bilgi sayılır.\n\nMADDE 3 - SÜRE VE YAPTIRIM\nGizlilik yükümlülüğü süre sınırı olmaksızın süresiz devam edecektir. İhlal halinde Bilgi Alan sınırsız sorumluluk altındadır.\n\nMADDE 4 - MASRAFLAR\nTüm masraflar karşı tarafa aittir ve karşı tarafın onayı alınmaksızın değişiklik yapılabilir."
+      "expected_risky_clauses": [
+        "3",
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında akdedilmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nHer türlü ticari sır ve teknik veri gizli bilgi sayılır.\n\nMADDE 3 - SÜRE VE YAPTIRIM\nGizlilik yükümlülüğü süre sınırı olmaksızın süresiz devam edecektir. İhlal halinde Bilgi Alan sınırsız sorumluluk altındadır.\n\nMADDE 4 - MASRAFLAR\nTüm masraflar karşı tarafa aittir ve karşı tarafın onayı alınmaksızın değişiklik yapılabilir.",
+      "difficulty": "standard"
     },
     {
       "id": "bench_nda_09_hardneg_same_city",
       "contract_type": "nda",
       "expected_contradictions": [],
       "expected_risky_clauses": [],
-      "expected_missing_rule_ids": ["nda_istisnalar", "nda_sure", "nda_iade_imha", "nda_ihlal_cezai_sart", "nda_fikri_mulkiyet"],
-      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sırlar ve yazılı dokümanlar gizli bilgi sayılır.\n\nMADDE 3 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.\n\nMADDE 4 - İCRA YETKİSİ\nİcra takiplerinde İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir."
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_sure",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sırlar ve yazılı dokümanlar gizli bilgi sayılır.\n\nMADDE 3 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.\n\nMADDE 4 - İCRA YETKİSİ\nİcra takiplerinde İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.",
+      "difficulty": "standard"
+    },
+    {
+      "id": "stress_kira_01_word_duration_and_novel_risk",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [
+        "duration"
+      ],
+      "expected_risky_clauses": [
+        "5"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nİstanbul Kadıköy adresindeki mesken aylık 28.000 TL bedelle konut olarak kiralanmıştır.\n\nMADDE 3 - SÜRE\nİşbu kira sözleşmesi 01.02.2026 tarihinde başlamak üzere iki yıl süre ile geçerlidir.\n\nMADDE 4 - YETKİ\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.\n\nMADDE 5 - ÖZEL HÜKÜM\nSözleşme süresi on iki ay boyunca geçerlidir. Kiraya veren hiçbir mazeret sunmadan kiracıyı 3 gün içinde evden çıkarabilir ve tüm bina dış cephe onarım bedelini kiracıya rücu edebilir."
+    },
+    {
+      "id": "stress_kira_02_deposit_conflict_paraphrase",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [
+        "amount"
+      ],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_sure_fesih",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ve Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nİzmir Konak adresindeki mesken konut amaçlı aylık 20.000 TL kira bedeli ile verilmiştir.\n\nMADDE 3 - GÜVENCE\nKiracı 40.000 TL tutarında depozito ödeyecektir; tahliye sonunda iade edilir.\n\nMADDE 4 - KULLANIM VE GİDERLER\nTaşınmazın olağan bakımı, esaslı onarımı ve apartman giderleri ile eşyaların hasarsız teslimi taraflarca düzenlenmiştir.\n\nMADDE 5 - EK MALİ ŞART\nSözleşme imzasında alınacak güvence bedeli 75.000 TL olarak kararlaştırılmıştır.\n\nMADDE 6 - YETKİ\nUyuşmazlıklarda İzmir Mahkemeleri yetkilidir."
+    },
+    {
+      "id": "stress_kira_03_rent_and_turkish_city_conflict",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [
+        "amount",
+        "jurisdiction"
+      ],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_sure_fesih",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında akdedilmiştir.\n\nMADDE 2 - TAŞINMAZ VE KİRA\nİzmir adresindeki konut aylık 22.000 TL kira bedeli ile kiralanmıştır.\n\nMADDE 3 - YARGI YETKİSİ\nUyuşmazlıklarda İzmir Mahkemeleri ve İcra Daireleri yetkilidir.\n\nMADDE 4 - EK PROTOKOL\nAylık net kira bedeli 27.500 TL olarak ödenecektir. İhtilaflarda Eskişehir Mahkemeleri yetkilidir."
+    },
+    {
+      "id": "stress_kira_04_written_notice_conflict",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [
+        "termination"
+      ],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında imzalanmıştır.\n\nMADDE 2 - KONU VE BEDEL\nBursa adresindeki mesken aylık 19.000 TL kira bedeli ile konut olarak kiraya verilmiştir.\n\nMADDE 3 - FESİH USULÜ\nTaraflar sözleşmeyi en az otuz gün önceden yazılı bildirim ile feshedebilir.\n\nMADDE 4 - YETKİ\nUyuşmazlıklarda Bursa Mahkemeleri yetkilidir.\n\nMADDE 5 - SONA ERME NOTU\nFesih halinde en az on beş gün önce yazılı bildirim yapılması zorunludur."
+    },
+    {
+      "id": "stress_kira_05_indirect_risk_paraphrase",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - KONU VE BEDEL\nAnkara adresindeki mesken aylık 24.000 TL bedelle konut olarak kiralanmıştır.\n\nMADDE 3 - SÜRE\nSözleşme 01.01.2026 tarihinde başlar ve 1 yıl süre ile geçerlidir.\n\nMADDE 4 - CEZAİ YAPTIRIM\nKiracı sözleşmeyi erken sonlandırırsa 250.000 TL tutarında cezai şart ödemeyi kabul eder ve mahkemeye itiraz etmeyeceğini beyan eder.\n\nMADDE 5 - YETKİ\nUyuşmazlıklarda Ankara Mahkemeleri yetkilidir."
+    },
+    {
+      "id": "stress_kira_06_qa_ner_duration_conflict",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [
+        "duration"
+      ],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR VE TAŞINMAZ\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında Antalya adresindeki mesken konut için imzalanmıştır. Aylık kira bedeli 21.000 TL olup banka hesabına ödenecektir.\n\nMADDE 2 - GENEL MUTABAKAT\nKira ilişkisinin geçerli olacağı zaman dilimi 1 yıl olarak belirlenmiştir.\n\nMADDE 3 - YETKİ\nUyuşmazlıklarda Antalya Mahkemeleri yetkilidir.\n\nMADDE 4 - EK KOŞUL\nSözleşme süresi 36 ay boyunca geçerlidir."
+    },
+    {
+      "id": "stress_kira_07_hardneg_multi_dates_amounts",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nİşbu sözleşme 15.12.2025 tarihinde Kiraya Veren [TARAF_1] (Adres: Bornova/İzmir) ile Kiracı [TARAF_2] (Adres: Çankaya/Ankara) arasında imzalanmıştır.\n\nMADDE 2 - TAŞINMAZ\nİstanbul Kadıköy 105 Ada 8 Parsel adresindeki mesken konut olarak kullanılmak üzere kiraya verilmiştir.\n\nMADDE 3 - KİRA BEDELİ\nAylık kira bedeli 30.000 TL olup her ayın 5. günü IBAN hesabına ödenecektir.\n\nMADDE 4 - YENİLEME ZAMMI\nYenilenen dönemde tüketici fiyat endeksi TÜFE ortalaması oranında zam artırılması uygulanır.\n\nMADDE 5 - GÜVENCE BEDELİ\nKiracı 60.000 TL güvence bedelini vadeli mevduat hesabına yatıracaktır; tahliye sonunda eksiksiz iade edilir.\n\nMADDE 6 - GİDERLER VE ALT KİRALAMA\nApartman aidatı 2.500 TL olup olağan bakım ve elektrik giderleri kiracıya, esaslı onarım kiraya verene aittir. Kiracı yazılı izni olmaksızın üçüncü kişilere alt kiralama ve devir yapamaz.\n\nMADDE 7 - SÜRE VE FESİH\nSözleşme 01.01.2026 tarihinde başlar, 31.12.2026 tarihinde sona erer ve 1 yıl süre ile geçerlidir. Kiracı en az 15 gün önce yazılı bildirimle feshedebilir.\n\nMADDE 8 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir."
+    },
+    {
+      "id": "stress_kira_08_hardneg_paraphrased_complete",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - İMZALAYANLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] tebligat adresleriyle işbu sözleşmeyi akdetmiştir.\n\nMADDE 2 - KONUT BİLGİSİ\nAnkara Yenimahalle adresindeki bağımsız bölüm mesken yalnızca konut kullanımı içindir.\n\nMADDE 3 - MALİ HÜKÜMLER\nAylık kira bedeli 25.000 TL olup her ay banka hesabına ödenecektir.\n\nMADDE 4 - YENİ DÖNEM ARTIŞI\nYenilenen dönemde tüketici fiyat endeksi TÜFE ortalaması oranında artış yapılacaktır.\n\nMADDE 5 - TEMİNAT\nKiracı tarafından yatırılan güvence depozito teminat bedeli 50.000 TL olup tahliye sonunda eksiksiz iadesi yapılır.\n\nMADDE 6 - KULLANIM VE ONARIM\nTaşınmazın olağan bakımı, esaslı onarımı, demirbaş eşyaların hasarsız teslimi ile apartman aidatı ve elektrik su doğalgaz giderleri düzenlenmiştir.\n\nMADDE 7 - BAŞKASINA DEVİR\nKiracı taşınmazı yazılı izin olmadan üçüncü şahıslara alt kiraya veremez ve kullanım hakkını devredemez.\n\nMADDE 8 - GEÇERLİLİK\nSözleşme 01.01.2026 başlangıç tarihinden itibaren 1 yıl süre ile geçerlidir; 15 gün önce yazılı bildirimle fesih mümkündür.\n\nMADDE 9 - İHTİLAFLAR\nHukuki uyuşmazlıkların çözümünde Ankara Mahkemeleri ve İcra Daireleri yetkilidir."
+    },
+    {
+      "id": "stress_kira_09_end_date_conflict_and_risks",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [
+        "date"
+      ],
+      "expected_risky_clauses": [
+        "3"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "KONUT KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR VE KONUT\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında Konya adresindeki mesken konut olarak kiralanmıştır.\n\nMADDE 2 - KİRA VE SÜRE\nAylık kira bedeli 15.000 TL olup sözleşme 01.01.2026 tarihinde başlar ve 31.12.2026 tarihinde sona erer.\n\nMADDE 3 - DEPOZİTO\nKiracı 4 aylık kira bedeli tutarında depozito verecektir; güvence bedeli kesinlikle iade edilmeyecektir.\n\nMADDE 4 - BİTİŞ VE YETKİ\nİşbu sözleşme 30.06.2027 tarihinde biter. Uyuşmazlıklarda Konya Mahkemeleri yetkilidir."
+    },
+    {
+      "id": "stress_kira_10_hardneg_diff_currencies",
+      "difficulty": "stress",
+      "contract_type": "kira",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "kira_artis_orani",
+        "kira_depozito",
+        "kira_sure_fesih",
+        "kira_bakim_onarim",
+        "kira_alt_kiralama"
+      ],
+      "text": "İŞYERİ KİRA SÖZLEŞMESİ\n\nMADDE 1 - TARAFLAR\nKiraya Veren [TARAF_1] ile Kiracı [TARAF_2] arasında düzenlenmiştir.\n\nMADDE 2 - TAŞINMAZ\nİstanbul Şişli adresindeki işyeri taşınmaz olarak kiralanmıştır.\n\nMADDE 3 - KİRA BEDELİ\nAylık kira bedeli 45.000 TL olup her ayın 5. günü ödenecektir.\n\nMADDE 4 - MUACCELİYET\nBir aylık gecikme halinde kalan tüm dönem kira bedelleri derhal muaccel hale gelir.\n\nMADDE 5 - YETKİ\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir."
+    },
+    {
+      "id": "stress_nda_01_written_conf_duration",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [
+        "duration"
+      ],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nHer türlü ticari sır, müşteri listesi ve teknik doküman gizli bilgidir.\n\nMADDE 3 - GİZLİLİK SÜRESİ\nGizlilik yükümlülüğü sözleşmenin sona ermesinden itibaren beş yıl devam eder.\n\nMADDE 4 - YETKİ\nTürk Hukuku uygulanır; İstanbul Mahkemeleri yetkilidir.\n\nMADDE 5 - ÖZEL SÜRE\nGizlilik yükümlülüğü sona ermesinden itibaren iki yıl devam eder."
+    },
+    {
+      "id": "stress_nda_02_swiss_law_conflict",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [
+        "jurisdiction"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_sure",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ve Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sırlar ve yazılım kodları gizli bilgi kapsamındadır.\n\nMADDE 3 - HUKUK\nİşbu sözleşmeye Türk Hukuku uygulanacaktır.\n\nMADDE 4 - UYUŞMAZLIK\nİhtilaflarda İsviçre Hukuku uygulanacaktır ve Cenevre tahkim merkezi yetkilidir."
+    },
+    {
+      "id": "stress_nda_03_penalty_conflict_and_ner_risk",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [
+        "amount"
+      ],
+      "expected_risky_clauses": [
+        "3",
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_sure",
+        "nda_iade_imha",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm teknik dokümanlar ve mali veriler gizli bilgidir.\n\nMADDE 3 - İHLAL YAPTIRIMI\nHer bir ihlal başına 100.000 TL cezai şart ödenecektir.\n\nMADDE 4 - EK CEZAİ ŞART\nGizlilik ihlali halinde zarar ispatı aranmaksızın 250.000 TL cezai şart tahsil edilir."
+    },
+    {
+      "id": "stress_nda_04_start_date_and_noncompete",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [
+        "date"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nHer türlü ticari sır ve teknik veri gizli bilgidir.\n\nMADDE 3 - YÜRÜRLÜK\nSözleşme 01.03.2026 tarihinde yürürlüğe girer ve 2 yıl geçerlidir.\n\nMADDE 4 - REKABET VE BAŞLANGIÇ\nİşbu sözleşme 15.04.2026 tarihinde başlar. Bilgi Alan 7 yıl boyunca rekabet edemez."
+    },
+    {
+      "id": "stress_nda_05_term_conflict_and_amendment",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [
+        "termination"
+      ],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ve Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sırlar, yazılı ve elektronik veriler gizli bilgidir.\n\nMADDE 3 - SÜRE VE FESİH\nSözleşme 1 yıl geçerlidir; fesih için en az 30 gün önceden yazılı bildirim gerekir.\n\nMADDE 4 - TEK TARAFLI YETKİ\nBilgi Veren tek taraflı olarak sözleşme şartlarını değiştirmeye yetkilidir ve sebep göstermeksizin derhal feshedebilir."
+    },
+    {
+      "id": "stress_nda_06_hardneg_paraphrased_complete",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - İMZALAYANLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. ticaret unvanları ve adres bilgileri ile sözleşmeyi akdetmiştir.\n\nMADDE 2 - KORUNAN VERİLER\nTicari sırlar, teknik dokümanlar, müşteri bilgileri, yazılı sözlü ve elektronik veriler gizli bilgi kapsamındadır.\n\nMADDE 3 - KAPSAM DIŞI HALLER\nKamuya mal olmuş aleni bilgiler, önceden bilinen kayıtlar ve mahkeme emri veya yasal zorunluluk halleri istisnadır.\n\nMADDE 4 - GEÇERLİLİK DÖNEMİ\nSözleşme 01.01.2026 tarihinde yürürlüğe girer, 2 yıl geçerlidir ve sona ermesinden itibaren gizlilik 3 yıl devam eder.\n\nMADDE 5 - BELGELERİN GERİ VERİLMESİ\nSözleşme bitiminde yazılı talepte gizli belge ve dijital kopyaların geri verilmesi iadesi veya imha edilerek silinmesi 10 gün içinde tamamlanır.\n\nMADDE 6 - SORUMLULUK\nGizlilik yükümlülüğünün ihlali durumunda doğacak doğrudan zararların tazmini sorumluluğu kusurlu tarafa aittir.\n\nMADDE 7 - SINAİ HAKLAR\nPaylaşılan gizli bilgilerin patent marka telif fikri sınai mülkiyet devri veya kullanım lisansı hakkı vermemesi esastır.\n\nMADDE 8 - İHTİLAFLAR\nUyuşmazlıklarda Türk Hukuku uygulanır; İstanbul Mahkemeleri ve İcra Daireleri yetkilidir."
+    },
+    {
+      "id": "stress_nda_07_unseen_risk_phrasing",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [
+        "4"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_fikri_mulkiyet",
+        "nda_yetkili_mahkeme"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nHer türlü ticari sır ve teknik veri gizli bilgidir.\n\nMADDE 3 - SÜRE\nSözleşme 01.01.2026 tarihinde yürürlüğe girer ve 2 yıl geçerlidir.\n\nMADDE 4 - TAZMİNAT\nBilgi Alan taraf karşı tarafın uğrayacağı tüm dolaylı kayıpları ve kâr mahrumiyetini üst sınır olmaksızın karşılayacaktır."
+    },
+    {
+      "id": "stress_nda_08_hardneg_equiv_and_multi_dates",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\n20.12.2025 tarihinde Bilgi Veren A.Ş. (Ankara) ile Bilgi Alan Ltd. Şti. (Bursa) arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ\nTüm ticari sırlar ve yazılı dokümanlar gizli bilgidir.\n\nMADDE 3 - SÜRE\nİşbu sözleşme 01.01.2026 tarihinde yürürlüğe girer ve 2 yıl süre ile geçerlidir.\n\nMADDE 4 - GEÇERLİLİK NOTU\nSözleşme süresi 24 ay olarak kararlaştırılmıştır.\n\nMADDE 5 - YETKİ\nTürk Hukuku uygulanır; Ankara Mahkemeleri ve İcra Daireleri yetkilidir."
+    },
+    {
+      "id": "stress_nda_09_arb_conflict_and_autorenew",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [
+        "jurisdiction"
+      ],
+      "expected_risky_clauses": [
+        "3"
+      ],
+      "expected_missing_rule_ids": [
+        "nda_istisnalar",
+        "nda_iade_imha",
+        "nda_ihlal_cezai_sart",
+        "nda_fikri_mulkiyet"
+      ],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında düzenlenmiştir.\n\nMADDE 2 - GİZLİ BİLGİ\nTicari sırlar ve teknik veriler gizli bilgi kapsamındadır.\n\nMADDE 3 - SÜRE VE YENİLEME\nSözleşme 1 yıl geçerlidir ve 90 gün önce bildirim yapılmazsa otomatik olarak uzayacaktır.\n\nMADDE 4 - YETKİLİ MAHKEME\nUyuşmazlıklarda İstanbul Mahkemeleri yetkilidir.\n\nMADDE 5 - ÇÖZÜM MERCİİ\nSözleşmeden doğacak tüm uyuşmazlıklar İSTAC tahkim hakem heyeti tarafından çözümlenir."
+    },
+    {
+      "id": "stress_nda_10_hardneg_clean_balanced",
+      "difficulty": "stress",
+      "contract_type": "nda",
+      "expected_contradictions": [],
+      "expected_risky_clauses": [],
+      "expected_missing_rule_ids": [],
+      "text": "GİZLİLİK SÖZLEŞMESİ (NDA)\n\nMADDE 1 - TARAFLAR\nBilgi Veren A.Ş. ile Bilgi Alan Ltd. Şti. arasında imzalanmıştır.\n\nMADDE 2 - GİZLİ BİLGİ TANIMI\nYazılı, sözlü ve elektronik ortamda paylaşılan ticari sır, teknik ve mali veriler gizli bilgidir.\n\nMADDE 3 - İSTİSNALAR\nKamuya açık bilgiler, önceden bilinen kayıtlar ve mahkeme kararı ile istenen bilgiler istisnadır.\n\nMADDE 4 - SÜRE\nSözleşme 01.05.2026 tarihinde yürürlüğe girer ve 2 yıl geçerlidir; gizlilik yükümlülüğü sona ermesinden itibaren 3 yıl devam eder.\n\nMADDE 5 - İADE VE İMHA\nYazılı talep üzerine 15 gün içinde tüm gizli belge ve kopyalar iade veya imha edilecektir.\n\nMADDE 6 - İHLAL VE TAZMİNAT\nGizlilik ihlali halinde ispatlanan doğrudan zararlar tazmin edilir.\n\nMADDE 7 - FİKRİ MÜLKİYET\nBu sözleşme herhangi bir fikri mülkiyet devri veya lisans hakkı doğurmaz.\n\nMADDE 8 - HUKUK VE YETKİ\nTürk Hukuku uygulanır; İzmir Mahkemeleri ve İcra Daireleri yetkilidir."
     }
   ]
 }

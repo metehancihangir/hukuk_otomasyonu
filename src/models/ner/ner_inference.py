@@ -27,6 +27,28 @@ DEFAULT_MIN_SCORE = 0.50
 # `anonymizer.py` tarafından üretilen [TARAF_KIRAYA_VEREN_1], [IBAN_1], [TC_KIMLIK_1] yer tutucuları
 _PLACEHOLDER_PATTERN = re.compile(r"\[[A-ZÇĞİÖŞÜ0-9_]+\]")
 
+# `SURE` sınıfında zaman birimi olmayan tekil sayı/kelime false-positive filtresi
+_DURATION_UNIT_RE = re.compile(
+    r"(?:gün|hafta|ay|yıl|sene|saat|dakika|süre|müddet|derhal|hemen|dönem|vade)",
+    re.IGNORECASE,
+)
+_BARE_NUMBER_WORDS_RE = re.compile(
+    r"^(?:\d+[.,]?\d*|sıfır|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin)(?:\s+(?:\d+|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin))*$",
+    re.IGNORECASE,
+)
+
+
+def _filter_spurious_entities(entities: Sequence[EntityPrediction]) -> List[EntityPrediction]:
+    """Zaman birimi içermeyen tekil sayı kelimelerinin (`beş`, `iki`) yanlışlıkla `SURE` olmasını engeller."""
+    cleaned: List[EntityPrediction] = []
+    for ent in entities:
+        if ent.label == "SURE":
+            norm = ent.text.strip().lower()
+            if _BARE_NUMBER_WORDS_RE.match(norm) and not _DURATION_UNIT_RE.search(norm):
+                continue
+        cleaned.append(ent)
+    return cleaned
+
 
 @dataclass(frozen=True)
 class EntityPrediction:
@@ -293,7 +315,7 @@ class LegalNERPredictor:
             )
             all_entities.extend(merge_bio_spans(text, token_preds, min_score=threshold))
 
-        return _deduplicate_entities(all_entities)
+        return _filter_spurious_entities(_deduplicate_entities(all_entities))
 
     def annotate_clauses(
         self,

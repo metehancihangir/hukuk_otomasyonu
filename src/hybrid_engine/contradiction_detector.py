@@ -163,6 +163,19 @@ _IMMEDIATE_NO_CAUSE_RE = re.compile(
 )
 
 
+def _tr_title(text: str) -> str:
+    """Türkçe baş harf büyütme (`istanbul` -> `İstanbul`, `izmir` -> `İzmir`)."""
+    if not text:
+        return text
+    first_map = {"i": "İ", "ı": "I", "ğ": "Ğ", "ü": "Ü", "ş": "Ş", "ö": "Ö", "ç": "Ç"}
+    words = text.split()
+    out: List[str] = []
+    for w in words:
+        first = first_map.get(w[0], w[0].upper())
+        out.append(first + w[1:])
+    return " ".join(out)
+
+
 def _make_excerpt(text: str, max_len: int = 180) -> str:
     clean = " ".join(text.split())
     if len(clean) <= max_len:
@@ -836,8 +849,8 @@ def _detect_jurisdiction_contradictions(
                             clause_a=_clause_ref(a.clause, a.sentence),
                             clause_b=_clause_ref(b.clause, b.sentence),
                             explanation=(
-                                f"Madde {a.clause.madde_no}'de yetkili merci olarak '{a.cities[0].title()}' "
-                                f"belirtilirken Madde {b.clause.madde_no}'de '{b.cities[0].title()}' gösterilmektedir."
+                                f"Madde {a.clause.madde_no}'de yetkili merci olarak '{_tr_title(a.cities[0])}' "
+                                f"belirtilirken Madde {b.clause.madde_no}'de '{_tr_title(b.cities[0])}' gösterilmektedir."
                             ),
                         )
                     )
