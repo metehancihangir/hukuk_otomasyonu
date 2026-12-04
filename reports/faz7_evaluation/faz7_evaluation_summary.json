@@ -21,44 +21,46 @@
     },
     "faz4_retriever": {
       "queries": 99,
-      "recall_at_1_pct": 51.52,
-      "recall_at_3_pct": 80.81,
+      "recall_at_1_pct": 52.53,
+      "recall_at_3_pct": 81.82,
       "recall_at_5_pct": 90.91,
-      "mrr": 0.6692
+      "mrr": 0.6773
     }
   },
   "contradiction_benchmark": {
-    "total_contracts": 20,
-    "positive_contracts": 12,
-    "negative_contracts": 8,
+    "total_contracts": 40,
+    "standard_contracts": 20,
+    "stress_contracts": 20,
+    "positive_contracts": 24,
+    "negative_contracts": 16,
     "document_level": {
-      "tp": 12,
-      "fp": 0,
-      "fn": 0,
-      "tn": 8,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "accuracy": 1.0,
-      "error_rate": 0.0
+      "tp": 22,
+      "fp": 1,
+      "fn": 2,
+      "tn": 15,
+      "precision": 0.9565,
+      "recall": 0.9167,
+      "f1": 0.9362,
+      "accuracy": 0.925,
+      "error_rate": 0.075
     },
     "category_level_overall": {
-      "tp": 13,
-      "fp": 0,
-      "fn": 0,
-      "tn": 87,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "accuracy": 1.0,
-      "error_rate": 0.0
+      "tp": 24,
+      "fp": 1,
+      "fn": 2,
+      "tn": 173,
+      "precision": 0.96,
+      "recall": 0.9231,
+      "f1": 0.9412,
+      "accuracy": 0.985,
+      "error_rate": 0.015
     },
     "per_category": {
       "duration": {
-        "tp": 3,
+        "tp": 6,
         "fp": 0,
         "fn": 0,
-        "tn": 17,
+        "tn": 34,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
@@ -66,21 +68,21 @@
         "error_rate": 0.0
       },
       "date": {
-        "tp": 2,
-        "fp": 0,
+        "tp": 4,
+        "fp": 1,
         "fn": 0,
-        "tn": 18,
-        "precision": 1.0,
+        "tn": 35,
+        "precision": 0.8,
         "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
+        "f1": 0.8889,
+        "accuracy": 0.975,
+        "error_rate": 0.025
       },
       "amount": {
-        "tp": 3,
+        "tp": 6,
         "fp": 0,
         "fn": 0,
-        "tn": 17,
+        "tn": 34,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
@@ -88,149 +90,377 @@
         "error_rate": 0.0
       },
       "jurisdiction": {
-        "tp": 3,
+        "tp": 5,
         "fp": 0,
-        "fn": 0,
-        "tn": 17,
+        "fn": 1,
+        "tn": 34,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "accuracy": 0.975,
+        "error_rate": 0.025
       },
       "termination": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
-        "fn": 0,
-        "tn": 18,
+        "fn": 1,
+        "tn": 36,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
+        "recall": 0.75,
+        "f1": 0.8571,
+        "accuracy": 0.975,
+        "error_rate": 0.025
       }
     }
   },
   "ablation": {
     "rule_only": {
       "contradiction": {
-        "tp": 13,
+        "tp": 23,
         "fp": 0,
-        "fn": 0,
-        "tn": 87,
+        "fn": 3,
+        "tn": 174,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
+        "recall": 0.8846,
+        "f1": 0.9388,
+        "accuracy": 0.985,
+        "error_rate": 0.015
       },
       "risk": {
-        "tp": 14,
+        "tp": 21,
         "fp": 0,
-        "fn": 0,
-        "tn": 91,
+        "fn": 4,
+        "tn": 186,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
+        "recall": 0.84,
+        "f1": 0.913,
+        "accuracy": 0.981,
+        "error_rate": 0.019
       },
       "missing": {
-        "tp": 71,
-        "fp": 1,
-        "fn": 2,
-        "tn": 97,
-        "precision": 0.9861,
-        "recall": 0.9726,
-        "f1": 0.9793,
-        "accuracy": 0.9825,
-        "error_rate": 0.0175
+        "tp": 138,
+        "fp": 2,
+        "fn": 3,
+        "tn": 198,
+        "precision": 0.9857,
+        "recall": 0.9787,
+        "f1": 0.9822,
+        "accuracy": 0.9853,
+        "error_rate": 0.0147
       },
-      "macro_f1": 0.9931,
-      "macro_error_rate": 0.0058
+      "macro_f1": 0.9447,
+      "macro_error_rate": 0.0162
     },
     "dl_only": {
       "contradiction": {
-        "tp": 9,
-        "fp": 10,
-        "fn": 4,
-        "tn": 77,
-        "precision": 0.4737,
+        "tp": 18,
+        "fp": 19,
+        "fn": 8,
+        "tn": 155,
+        "precision": 0.4865,
         "recall": 0.6923,
-        "f1": 0.5625,
-        "accuracy": 0.86,
-        "error_rate": 0.14
+        "f1": 0.5714,
+        "accuracy": 0.865,
+        "error_rate": 0.135
       },
       "risk": {
-        "tp": 6,
+        "tp": 11,
         "fp": 0,
-        "fn": 8,
-        "tn": 91,
+        "fn": 14,
+        "tn": 186,
         "precision": 1.0,
-        "recall": 0.4286,
-        "f1": 0.6,
-        "accuracy": 0.9238,
-        "error_rate": 0.0762
+        "recall": 0.44,
+        "f1": 0.6111,
+        "accuracy": 0.9336,
+        "error_rate": 0.0664
       },
       "missing": {
-        "tp": 53,
-        "fp": 13,
-        "fn": 20,
-        "tn": 85,
-        "precision": 0.803,
-        "recall": 0.726,
-        "f1": 0.7626,
-        "accuracy": 0.807,
-        "error_rate": 0.193
+        "tp": 98,
+        "fp": 33,
+        "fn": 43,
+        "tn": 167,
+        "precision": 0.7481,
+        "recall": 0.695,
+        "f1": 0.7206,
+        "accuracy": 0.7771,
+        "error_rate": 0.2229
       },
-      "macro_f1": 0.6417,
-      "macro_error_rate": 0.1364
+      "macro_f1": 0.6344,
+      "macro_error_rate": 0.1414
     },
     "hybrid": {
       "contradiction": {
-        "tp": 13,
-        "fp": 0,
-        "fn": 0,
-        "tn": 87,
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
+        "tp": 24,
+        "fp": 1,
+        "fn": 2,
+        "tn": 173,
+        "precision": 0.96,
+        "recall": 0.9231,
+        "f1": 0.9412,
+        "accuracy": 0.985,
+        "error_rate": 0.015
       },
       "risk": {
-        "tp": 14,
-        "fp": 0,
-        "fn": 0,
-        "tn": 91,
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "accuracy": 1.0,
-        "error_rate": 0.0
-      },
-      "missing": {
-        "tp": 71,
+        "tp": 23,
         "fp": 0,
         "fn": 2,
-        "tn": 98,
+        "tn": 186,
         "precision": 1.0,
-        "recall": 0.9726,
-        "f1": 0.9861,
+        "recall": 0.92,
+        "f1": 0.9583,
+        "accuracy": 0.9905,
+        "error_rate": 0.0095
+      },
+      "missing": {
+        "tp": 137,
+        "fp": 0,
+        "fn": 4,
+        "tn": 200,
+        "precision": 1.0,
+        "recall": 0.9716,
+        "f1": 0.9856,
         "accuracy": 0.9883,
         "error_rate": 0.0117
       },
-      "macro_f1": 0.9954,
-      "macro_error_rate": 0.0039
+      "macro_f1": 0.9617,
+      "macro_error_rate": 0.0121
+    }
+  },
+  "ablation_by_difficulty": {
+    "standard": {
+      "rule_only": {
+        "contradiction": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "tn": 87,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "error_rate": 0.0
+        },
+        "risk": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 91,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "error_rate": 0.0
+        },
+        "missing": {
+          "tp": 71,
+          "fp": 1,
+          "fn": 2,
+          "tn": 97,
+          "precision": 0.9861,
+          "recall": 0.9726,
+          "f1": 0.9793,
+          "accuracy": 0.9825,
+          "error_rate": 0.0175
+        },
+        "macro_f1": 0.9931,
+        "macro_error_rate": 0.0058
+      },
+      "dl_only": {
+        "contradiction": {
+          "tp": 9,
+          "fp": 9,
+          "fn": 4,
+          "tn": 78,
+          "precision": 0.5,
+          "recall": 0.6923,
+          "f1": 0.5806,
+          "accuracy": 0.87,
+          "error_rate": 0.13
+        },
+        "risk": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 8,
+          "tn": 91,
+          "precision": 1.0,
+          "recall": 0.4286,
+          "f1": 0.6,
+          "accuracy": 0.9238,
+          "error_rate": 0.0762
+        },
+        "missing": {
+          "tp": 50,
+          "fp": 13,
+          "fn": 23,
+          "tn": 85,
+          "precision": 0.7937,
+          "recall": 0.6849,
+          "f1": 0.7353,
+          "accuracy": 0.7895,
+          "error_rate": 0.2105
+        },
+        "macro_f1": 0.6386,
+        "macro_error_rate": 0.1389
+      },
+      "hybrid": {
+        "contradiction": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "tn": 87,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "error_rate": 0.0
+        },
+        "risk": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 91,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "error_rate": 0.0
+        },
+        "missing": {
+          "tp": 71,
+          "fp": 0,
+          "fn": 2,
+          "tn": 98,
+          "precision": 1.0,
+          "recall": 0.9726,
+          "f1": 0.9861,
+          "accuracy": 0.9883,
+          "error_rate": 0.0117
+        },
+        "macro_f1": 0.9954,
+        "macro_error_rate": 0.0039
+      }
+    },
+    "stress": {
+      "rule_only": {
+        "contradiction": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 3,
+          "tn": 87,
+          "precision": 1.0,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "accuracy": 0.97,
+          "error_rate": 0.03
+        },
+        "risk": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 4,
+          "tn": 95,
+          "precision": 1.0,
+          "recall": 0.6364,
+          "f1": 0.7778,
+          "accuracy": 0.9623,
+          "error_rate": 0.0377
+        },
+        "missing": {
+          "tp": 67,
+          "fp": 1,
+          "fn": 1,
+          "tn": 101,
+          "precision": 0.9853,
+          "recall": 0.9853,
+          "f1": 0.9853,
+          "accuracy": 0.9882,
+          "error_rate": 0.0118
+        },
+        "macro_f1": 0.8776,
+        "macro_error_rate": 0.0265
+      },
+      "dl_only": {
+        "contradiction": {
+          "tp": 9,
+          "fp": 10,
+          "fn": 4,
+          "tn": 77,
+          "precision": 0.4737,
+          "recall": 0.6923,
+          "f1": 0.5625,
+          "accuracy": 0.86,
+          "error_rate": 0.14
+        },
+        "risk": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 6,
+          "tn": 95,
+          "precision": 1.0,
+          "recall": 0.4545,
+          "f1": 0.625,
+          "accuracy": 0.9434,
+          "error_rate": 0.0566
+        },
+        "missing": {
+          "tp": 48,
+          "fp": 20,
+          "fn": 20,
+          "tn": 82,
+          "precision": 0.7059,
+          "recall": 0.7059,
+          "f1": 0.7059,
+          "accuracy": 0.7647,
+          "error_rate": 0.2353
+        },
+        "macro_f1": 0.6311,
+        "macro_error_rate": 0.144
+      },
+      "hybrid": {
+        "contradiction": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 2,
+          "tn": 86,
+          "precision": 0.9167,
+          "recall": 0.8462,
+          "f1": 0.88,
+          "accuracy": 0.97,
+          "error_rate": 0.03
+        },
+        "risk": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "tn": 95,
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "accuracy": 0.9811,
+          "error_rate": 0.0189
+        },
+        "missing": {
+          "tp": 66,
+          "fp": 0,
+          "fn": 2,
+          "tn": 102,
+          "precision": 1.0,
+          "recall": 0.9706,
+          "f1": 0.9851,
+          "accuracy": 0.9882,
+          "error_rate": 0.0118
+        },
+        "macro_f1": 0.9217,
+        "macro_error_rate": 0.0202
+      }
     }
   },
   "time_reduction": {
     "methodology_note": "system_compute_sec gerçek yerel CPU çalışma süresidir (Parser + BERTurk NER + BERTurk QA + Hibrit Motor). manual_review_min (~95 kelime/dk + 22 sn/madde çapraz kontrol) ve system_assisted_min (system_compute_sec + 45 sn özet + 25 sn/bulgu doğrulama) tekrarlanabilir analitik zaman modelidir.",
     "contract_count": 8,
-    "avg_system_compute_sec": 12.14,
+    "avg_system_compute_sec": 17.92,
     "total_manual_min": 92.26,
-    "total_system_assisted_min": 16.35,
-    "overall_reduction_percent": 82.28,
+    "total_system_assisted_min": 17.56,
+    "overall_reduction_percent": 80.97,
     "target_met_70_percent": true,
     "contracts": [
       {
@@ -239,35 +469,35 @@
         "word_count": 236,
         "clause_count": 8,
         "flagged_items": 1,
-        "system_compute_sec": 10.088,
+        "system_compute_sec": 18.03,
         "timings_ms": {
           "parse": 1,
-          "ner": 327,
-          "qa_audit": 9728,
-          "hybrid_engine": 32,
-          "total": 10088
+          "ner": 369,
+          "qa_audit": 17620,
+          "hybrid_engine": 39,
+          "total": 18030
         },
         "manual_review_min": 5.42,
-        "system_assisted_min": 1.33,
-        "reduction_percent": 75.36
+        "system_assisted_min": 1.47,
+        "reduction_percent": 72.92
       },
       {
         "filename": "kira_ornek_02_riskli_celiskili.txt",
         "contract_type": "kira",
         "word_count": 162,
         "clause_count": 8,
-        "flagged_items": 5,
-        "system_compute_sec": 12.409,
+        "flagged_items": 6,
+        "system_compute_sec": 17.989,
         "timings_ms": {
           "parse": 0,
-          "ner": 365,
-          "qa_audit": 12008,
-          "hybrid_engine": 35,
-          "total": 12409
+          "ner": 348,
+          "qa_audit": 17604,
+          "hybrid_engine": 36,
+          "total": 17988
         },
         "manual_review_min": 4.64,
-        "system_assisted_min": 3.04,
-        "reduction_percent": 34.46
+        "system_assisted_min": 3.55,
+        "reduction_percent": 23.47
       },
       {
         "filename": "nda_ornek_01_temiz.txt",
@@ -275,17 +505,17 @@
         "word_count": 173,
         "clause_count": 7,
         "flagged_items": 2,
-        "system_compute_sec": 11.334,
+        "system_compute_sec": 17.992,
         "timings_ms": {
           "parse": 1,
-          "ner": 312,
-          "qa_audit": 10984,
-          "hybrid_engine": 38,
-          "total": 11335
+          "ner": 295,
+          "qa_audit": 17662,
+          "hybrid_engine": 35,
+          "total": 17992
         },
         "manual_review_min": 4.39,
-        "system_assisted_min": 1.77,
-        "reduction_percent": 59.61
+        "system_assisted_min": 1.88,
+        "reduction_percent": 57.08
       },
       {
         "filename": "demo_sunum_sozlesmesi.txt",
@@ -293,17 +523,17 @@
         "word_count": 267,
         "clause_count": 8,
         "flagged_items": 5,
-        "system_compute_sec": 11.359,
+        "system_compute_sec": 18.139,
         "timings_ms": {
           "parse": 1,
-          "ner": 419,
-          "qa_audit": 10901,
-          "hybrid_engine": 37,
-          "total": 11359
+          "ner": 414,
+          "qa_audit": 17688,
+          "hybrid_engine": 36,
+          "total": 18140
         },
         "manual_review_min": 5.74,
-        "system_assisted_min": 3.02,
-        "reduction_percent": 47.38
+        "system_assisted_min": 3.14,
+        "reduction_percent": 45.41
       },
       {
         "filename": "real_kira_01.txt",
@@ -311,17 +541,17 @@
         "word_count": 1484,
         "clause_count": 21,
         "flagged_items": 2,
-        "system_compute_sec": 12.643,
+        "system_compute_sec": 19.424,
         "timings_ms": {
           "parse": 2,
-          "ner": 1468,
-          "qa_audit": 11118,
-          "hybrid_engine": 53,
-          "total": 12642
+          "ner": 1435,
+          "qa_audit": 17762,
+          "hybrid_engine": 223,
+          "total": 19423
         },
         "manual_review_min": 23.32,
-        "system_assisted_min": 1.79,
-        "reduction_percent": 92.31
+        "system_assisted_min": 1.91,
+        "reduction_percent": 91.82
       },
       {
         "filename": "real_kira_02.txt",
@@ -329,17 +559,17 @@
         "word_count": 1116,
         "clause_count": 17,
         "flagged_items": 3,
-        "system_compute_sec": 12.252,
+        "system_compute_sec": 18.575,
         "timings_ms": {
-          "parse": 2,
-          "ner": 1202,
-          "qa_audit": 11007,
-          "hybrid_engine": 41,
-          "total": 12252
+          "parse": 1,
+          "ner": 1187,
+          "qa_audit": 17356,
+          "hybrid_engine": 30,
+          "total": 18575
         },
         "manual_review_min": 17.98,
-        "system_assisted_min": 2.2,
-        "reduction_percent": 87.74
+        "system_assisted_min": 2.31,
+        "reduction_percent": 87.16
       },
       {
         "filename": "real_nda_01.txt",
@@ -347,17 +577,17 @@
         "word_count": 1849,
         "clause_count": 11,
         "flagged_items": 0,
-        "system_compute_sec": 15.558,
+        "system_compute_sec": 18.633,
         "timings_ms": {
-          "parse": 5,
-          "ner": 1862,
-          "qa_audit": 13635,
-          "hybrid_engine": 55,
-          "total": 15558
+          "parse": 3,
+          "ner": 1444,
+          "qa_audit": 17138,
+          "hybrid_engine": 48,
+          "total": 18633
         },
         "manual_review_min": 23.5,
-        "system_assisted_min": 1.01,
-        "reduction_percent": 95.7
+        "system_assisted_min": 1.06,
+        "reduction_percent": 95.49
       },
       {
         "filename": "real_nda_02.txt",
@@ -365,17 +595,17 @@
         "word_count": 447,
         "clause_count": 7,
         "flagged_items": 3,
-        "system_compute_sec": 11.504,
+        "system_compute_sec": 14.6,
         "timings_ms": {
           "parse": 1,
-          "ner": 500,
-          "qa_audit": 10964,
-          "hybrid_engine": 39,
-          "total": 11504
+          "ner": 406,
+          "qa_audit": 14166,
+          "hybrid_engine": 27,
+          "total": 14600
         },
         "manual_review_min": 7.27,
-        "system_assisted_min": 2.19,
-        "reduction_percent": 69.86
+        "system_assisted_min": 2.24,
+        "reduction_percent": 69.15
       }
     ]
   },
@@ -389,13 +619,13 @@
     "risky_clauses_count": 2,
     "high_risky_clauses_count": 2,
     "ner_entity_count": 11,
-    "qa_answered_count": 10,
+    "qa_answered_count": 11,
     "timings_ms": {
       "parse": 1,
-      "ner": 417,
-      "qa_audit": 10930,
-      "hybrid_engine": 38,
-      "total": 11386
+      "ner": 332,
+      "qa_audit": 14286,
+      "hybrid_engine": 29,
+      "total": 14649
     },
     "contradictions": [
       {
@@ -428,7 +658,7 @@
           "baslik": "ÖZEL ŞARTLAR",
           "excerpt": "Ayrıca doğabilecek ihtilaflarda Ankara Mahkemeleri yetkilidir."
         },
-        "explanation": "Madde 7'de yetkili merci olarak 'Istanbul' belirtilirken Madde 8'de 'Ankara' gösterilmektedir."
+        "explanation": "Madde 7'de yetkili merci olarak 'İstanbul' belirtilirken Madde 8'de 'Ankara' gösterilmektedir."
       }
     ],
     "missing_clauses": [

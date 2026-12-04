@@ -16,13 +16,66 @@ from src.hybrid_engine import HybridContractAnalyzer
 def test_faz7_benchmark_dataset_structure() -> None:
     payload = json.loads(DEFAULT_BENCHMARK_PATH.read_text(encoding="utf-8"))
     contracts = payload["contracts"]
-    assert len(contracts) == 20
+    assert len(contracts) == 40
+    standard = [c for c in contracts if c.get("difficulty") == "standard"]
+    stress = [c for c in contracts if c.get("difficulty") == "stress"]
+    assert len(standard) == 20
+    assert len(stress) == 20
     positives = [c for c in contracts if c["expected_contradictions"]]
     negatives = [c for c in contracts if not c["expected_contradictions"]]
-    assert len(positives) == 12
-    assert len(negatives) == 8
+    assert len(positives) >= 20
+    assert len(negatives) >= 14
     covered_cats = {cat for c in positives for cat in c["expected_contradictions"]}
     assert covered_cats == {"duration", "date", "amount", "jurisdiction", "termination"}
+
+
+def test_stage1_ner_sure_filter_and_turkish_city_title() -> None:
+    from src.hybrid_engine.contradiction_detector import _tr_title
+    from src.models.ner.ner_inference import EntityPrediction, _filter_spurious_entities
+
+    assert _tr_title("istanbul") == "İstanbul"
+    assert _tr_title("izmir") == "İzmir"
+    assert _tr_title("eskişehir") == "Eskişehir"
+
+    raw = [
+        EntityPrediction(text="beş", label="SURE", score=0.76, start=0, end=3),
+        EntityPrediction(text="iki", label="SURE", score=0.95, start=4, end=7),
+        EntityPrediction(text="1 yıl", label="SURE", score=0.99, start=8, end=13),
+        EntityPrediction(text="15 gün", label="SURE", score=0.99, start=14, end=20),
+    ]
+    kept = _filter_spurious_entities(raw)
+    assert [e.text for e in kept] == ["1 yıl", "15 gün"]
+
+
+def test_human_stopwatch_trial_summary_and_markdown(tmp_path: Path) -> None:
+    from scripts.run_human_timing_trial import (
+        format_markdown_table,
+        load_trials,
+        save_trials,
+        summarize_trials,
+    )
+
+    out = tmp_path / "trials.json"
+    sample_trials = [
+        {
+            "participant": "Üye A",
+            "filename": "real_kira_01.txt",
+            "order": "manual-first",
+            "manual_sec": 1200.0,
+            "system_compute_sec": 12.0,
+            "assisted_total_sec": 180.0,
+            "manual_issues_found": 1,
+            "assisted_issues_found": 2,
+        }
+    ]
+    save_trials(sample_trials, out)
+    loaded = load_trials(out)
+    assert len(loaded) == 1
+    summary = summarize_trials(loaded)
+    assert summary["overall_reduction_percent"] == 85.0
+    md = format_markdown_table(loaded)
+    assert "real_kira_01.txt" in md
+    assert "%85.0" in md
 
 
 def test_demo_sunum_sozlesmesi_meets_roadmap_exact_spec() -> None:

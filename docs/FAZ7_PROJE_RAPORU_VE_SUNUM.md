@@ -14,10 +14,10 @@ Bu çalışma; Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`,
 - **Gerçek Sözleşme Test Performansı:**
   - **NER (BERTurk):** `F1 = %71.37` (`P = %68.07`, `R = %75.00`, `n = 89` %100 gerçek test kaydı)
   - **QA (BERTurk SQuAD v2.0):** Zero-Shot `EM %33.01 / F1 %53.47` → Fine-Tuned **`EM %74.76 / F1 %83.26`** (`+41.75 EM`, `p = 1.85 × 10⁻⁹`), cevapsız sorularda **`%100.00` (23/23 sıfır halüsinasyon)**
-  - **BM25 Madde Bulucu:** `Recall@5 = %90.91`, `MRR = 0.6692` (`99` gerçek çok-maddeli sorgu)
-  - **Mantıksal Çelişki Tespiti:** `20` sözleşmelik benchmark'ta **`%100.00` Belge Doğruluğu** (`12 TP, 8 TN, 0 FP, 0 FN`) ve **`%100.00` Kategori F1**
-- **Ablation Sonucu:** **Hibrit Sistem** (`Makro F1 = %99.54`, `Hata Oranı = %0.39`), hem **Sadece DL** (`%64.17`, Hata `%13.64`) hem de **Sadece Kural Tabanlı** (`%99.31`, Hata `%0.58`) yaklaşımları geride bırakmıştır.
-- **Süre Azaltma Deneyi (Hedef ≥ %70):** 8 sözleşmede ortalama CPU sistem süresi **`12.14 sn`** ölçülmüş; manuel `92.26 dk` toplam inceleme süresi sistem destekli `16.35 dk`'ya inerek **`%82.28` süre azalması** elde edilmiştir (gerçek uzun baro sözleşmelerinde `%87.7–%95.7`).
+  - **BM25 Madde Bulucu:** `Recall@1 = %52.53`, `Recall@3 = %81.82`, `Recall@5 = %90.91`, `MRR = 0.6773` (`99` gerçek çok-maddeli sorgu)
+  - **Mantıksal Çelişki Tespiti (`n = 40` — 20 Standart + 20 Stres/Serbest İfade):** **`%92.50` Belge Doğruluğu** (`F1 = %93.62`, `22 TP, 15 TN, 1 FP, 2 FN`) ve **`%94.12` Kategori F1** (`P = %96.00`, `R = %92.31`)
+- **Ablation Sonucu (`n = 40`):** **Hibrit Sistem** (`Makro F1 = %96.17`, `Hata Oranı = %1.21`), hem **Sadece DL** (`%63.44`, Hata `%14.14`) hem de **Sadece Kural Tabanlı** (`%94.47`, Hata `%1.62`) yaklaşımları geride bırakmıştır. Özellikle **20 zor stres sözleşmesinde** Hibrit sistem Kural motoruna göre **Risk F1'de `+12.22` puan** (`%77.78 → %90.00`), **Makro F1'de `+4.41` puan** (`%87.76 → %92.17`) üstünlük sağlamıştır.
+- **Süre Azaltma Deneyi (Hedef ≥ %70):** 8 sözleşmede (`top_k = 5` ile) ortalama CPU sistem süresi **`17.92 sn`** ölçülmüş; manuel `92.26 dk` toplam inceleme süresi sistem destekli `17.56 dk`'ya inerek **`%80.97` süre azalması** elde edilmiştir (gerçek uzun baro sözleşmelerinde `%87.2–%95.5`).
 
 ---
 
@@ -61,33 +61,43 @@ flowchart TD
 | **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU) | `89` kayıt / `19` görülmemiş gerçek sözleşme | %68.07 | %75.00 | **F1 %71.37** | `TARIH` %100, `SURE` %87.64, `TARAF` %66.67, `TUTAR` %66.67 |
 | **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `103` soru / `19` görülmemiş gerçek sözleşme | — | — | EM %33.01 / F1 %53.47 | Eğitim öncesi referans |
 | **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`) | `103` soru (`80` cevaplı, `23` cevapsız) | — | — | **EM %74.76 / F1 %83.26** | `+41.75 EM` (`p = 1.85×10⁻⁹`), No-Answer **`%100.00`** |
-| **Faz 4 — BM25 Retriever** | `BM25ClauseRetriever` | `27` gerçek çok-maddeli sözleşme (`99` sorgu) | — | **R@5 %90.91** | MRR **0.6692** | `R@1 = %51.52`, `R@3 = %80.81` |
-| **Faz 5 — Çelişki Tespiti (Belge)** | Sembolik + NER + QA Hibrit | `20` sözleşme (`12` çelişkili, `8` temiz/zor negatif) | **%100.00** | **%100.00** | **F1 %100.00** | Doğruluk (Accuracy): **`%100.00`** (`0 FP`, `0 FN`) |
-| **Faz 5 — Çelişki Tespiti (Kategori)** | 5 kategori (`duration`, `date`, `amount`, `jurisdiction`, `termination`) | `100` kategori kararı (`13` pozitif, `87` negatif) | **%100.00** | **%100.00** | **F1 %100.00** | Tüm 5 kategoride `%100` F1 |
+| **Faz 4 — BM25 Retriever** | `ClauseRetriever` (BM25 + hedef tür ipucu) | `27` gerçek çok-maddeli sözleşme (`99` sorgu) | — | **R@5 %90.91** | MRR **0.6773** | `R@1 = %52.53`, `R@3 = %81.82` |
+| **Faz 5 — Çelişki Tespiti (Belge)** | Sembolik + NER + QA Hibrit | `40` sözleşme (`20` standart + `20` stres) | **%95.65** | **%91.67** | **F1 %93.62** | Doğruluk (Accuracy): **`%92.50`** (`22 TP, 15 TN, 1 FP, 2 FN`) |
+| **Faz 5 — Çelişki Tespiti (Kategori)** | 5 kategori (`duration`, `date`, `amount`, `jurisdiction`, `termination`) | `200` kategori kararı (`26` pozitif, `174` negatif) | **%96.00** | **%92.31** | **F1 %94.12** | Standart sette `%100.0`, stres sette `%88.0` F1 |
 
 ---
 
 ## 4. Ablation (Karşılaştırma) Testi: Sadece Kural vs. Sadece DL vs. Hibrit
 
-Aynı `20` altın-etiketli sözleşme (`data/annotated/faz7_benchmark_contracts.json`) üzerinde, gerçek eğitilmiş **BERTurk NER** (`checkpoints/ner_turkish_legal`) ve **BERTurk QA** (`checkpoints/qa_legal`) modelleriyle 3 mimari kıyaslanmıştır:
+Aynı **`40` altın-etiketli sözleşme** (`20` standart + `20` serbest ifadeli stres sözleşmesi — `data/annotated/faz7_benchmark_contracts.json`) üzerinde, gerçek eğitilmiş **BERTurk NER** (`checkpoints/ner_turkish_legal`) ve **BERTurk QA** (`checkpoints/qa_legal`) modelleriyle 3 mimari kıyaslanmıştır:
 
 ![Ablation Karşılaştırması](../reports/faz7_evaluation/ablation_comparison.png)
 
+### Genel Ablation (`n = 40` Sözleşme)
+
 | Yaklaşım | Çelişki F1 (Hata %) | Riskli İfade F1 (Hata %) | Eksik Madde F1 (Hata %) | **Makro F1** | **Makro Hata Oranı** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Sadece Derin Öğrenme (NER + QA)** | %56.25 (`%14.00`) | %60.00 (`%7.62`) | %76.26 (`%19.30`) | %64.17 | %13.64 |
-| **Sadece Kural Tabanlı (Sembolik)** | %100.00 (`%0.00`) | %100.00 (`%0.00`) | %97.93 (`%1.75`) | %99.31 | %0.58 |
-| **Hibrit Sistem (Kural + Semantik + DL)** | **%100.00 (`%0.00`)** | **%100.00 (`%0.00`)** | **%98.61 (`%1.17`)** | **%99.54** | **%0.39** |
+| **Sadece Derin Öğrenme (NER + QA)** | %57.14 (`%13.50`) | %61.11 (`%6.64`) | %72.06 (`%22.29`) | %63.44 | %14.14 |
+| **Sadece Kural Tabanlı (Sembolik)** | %93.88 (`%1.50`) | %91.30 (`%1.90`) | %98.22 (`%1.47`) | %94.47 | %1.62 |
+| **Hibrit Sistem (Kural + Semantik + DL)** | **%94.12 (`%1.50`)** | **%95.83 (`%0.95`)** | **%98.56 (`%1.17`)** | **%96.17** | **%1.21** |
+
+### Zorlaştırılmış Stres & Serbest İfade Alt Kümesi (`n = 20` Sözleşme)
+
+| Yaklaşım (Stres Alt Kümesi) | Çelişki F1 (Recall) | Riskli İfade F1 (Recall) | Eksik Madde F1 (FP) | **Stres Makro F1** | **Stres Hata Oranı** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Sadece Derin Öğrenme (NER + QA)** | %56.25 (`%69.23`) | %62.50 (`%45.45`) | %70.59 (`20 FP`) | %63.11 | %14.40 |
+| **Sadece Kural Tabanlı (Sembolik)** | %86.96 (`%76.92`) | %77.78 (`%63.64`) | %98.53 (`1 FP`) | %87.76 | %2.65 |
+| **Hibrit Sistem (Kural + Semantik + DL)** | **%88.00 (`%84.62`)** | **%90.00 (`%81.82`)** | **%98.51 (`0 FP`)** | **%92.17 (+4.41)** | **%2.02 (-%23.8)** |
 
 ### Akademik Yorum (Neden Hibrit Mimari Gerekli?)
-1. **Sadece DL neden tek başına yetersiz kaldı (`%13.64` hata)?**
-   - Saf NER/QA çıkarımı sembolik birim/aritmetik normalizasyonu yapamadığı için `"1 yıl"` ile `"12 ay"` eşdeğerliğini veya `"25.000 TL × 12 = 300.000 TL"` aritmetik tutarlılığını ayırt edemedi (`10` yanlış pozitif çelişki).
-   - Ayrıca gerçek baro eğitim setinde `RISKLI_IFADE` örnek sayısı sınırlı olduğundan saf NER, sayısal TBK eşik ihlallerinin (`5 aylık depozito`, `aylık %12 faiz`) bir kısmını kaçırdı (`Recall = %42.86`).
-2. **Sadece Kural Tabanlı sistemin sınırları nelerdir?**
-   - Birebir anahtar kelimeye bağlı kaldığında farklı çekim ekleri veya eş anlamlı ifadelerle yazılan maddelerde (`bench_kira_11_clean_paraphrase_missing` gibi) yanlış eksik uyarısı (`FP = 1`) üretti.
-   - Kural listesinde öngörülmemiş yeni risk ifadelerini yakalayamaz ve kullanıcının serbest doğal dil sorularını (`POST /ask`, QA `F1 = %83.26`) yanıtlayamaz.
-3. **Hibrit Sistem neden en iyi dengeyi sağladı (`%0.39` hata)?**
-   - Sayısal, tarihsel ve hukuki kesinlik gerektiren çelişki ve TBK kontrolleri sembolik katmanla **`%0` hata** ile çözüldü; semantik benzerlik + NER + yüksek güvenli QA çapraz doğrulaması eksik madde tespitindeki yanlış alarmı (`FP: 1 → 0`) sıfırladı; riskli ifadelerde NER doğrulaması güven skorunu güçlendirdi (ör. Demo Madde 6: `source = "hybrid"`, `97/100`).
+1. **Sadece DL neden tek başına yetersiz kaldı (`%14.14` hata)?**
+   - Saf NER/QA çıkarımı sembolik birim/aritmetik normalizasyonu yapamadığı için `"1 yıl"` ile `"12 ay"` eşdeğerliğini veya `"25.000 TL × 12 = 300.000 TL"` aritmetik tutarlılığını ayırt edemedi (`19` yanlış pozitif çelişki).
+2. **Sadece Kural Tabanlı sistem stres testinde neden geriledi (`%87.76` Makro F1)?**
+   - Kural regex'leri bilerek farklı ifadelerle yazılan yeni riskli cümlelerde (`stress_kira_01`, `stress_kira_05`, `stress_nda_07`) ciddi biçimde kaçırma yaptı (**Risk Recall = `%63.64`**, **Risk F1 = `%77.78`**).
+   - Standart dışı ifadeli süre çelişkilerinde (`stress_kira_06`) kural motoru tek başına çelişkiyi yakalayamadı (`Recall = %76.92`).
+3. **Hibrit Sistem neden tartışmasız en iyi sonucu verdi (Stres Makro F1 `%92.17`, Genel `%96.17`)?**
+   - Gerçek BERTurk NER + Kural birleşimi stres setinde **Risk Recall'u `%63.64 → %81.82`'ye (+18.18 puan)**, **Risk F1'i `%77.78 → %90.00`'a (+12.22 puan)** çıkardı — üstelik **`0` yanlış pozitif** ile!
+   - NER + QA çapraz doğrulaması çelişki duyarlılığını (Recall) stres setinde **`%76.92 → %84.62`'ye (+7.70 puan)** yükseltti; semantik benzerlik eksik maddede yanlış alarmları sıfırladı (`0 FP`).
 
 ---
 
@@ -99,26 +109,29 @@ Aynı `20` altın-etiketli sözleşme (`data/annotated/faz7_benchmark_contracts.
 
 | Sözleşme | Tür | Kelime | Madde | Bulgu | Sistem CPU (sn) | Manuel (dk) | Sistem Destekli (dk) | **Süre Azalması** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `kira_ornek_01_temiz.txt` | Kira | 236 | 8 | 1 | 10.09 | 5.42 | 1.33 | **%75.36** |
-| `kira_ornek_02_riskli_celiskili.txt` | Kira | 162 | 8 | 5 | 12.41 | 4.64 | 3.04 | %34.46 |
-| `nda_ornek_01_temiz.txt` | NDA | 173 | 7 | 2 | 11.33 | 4.39 | 1.77 | %59.61 |
-| `demo_sunum_sozlesmesi.txt` | Kira | 267 | 8 | 5 | 11.36 | 5.74 | 3.02 | %47.38 |
-| `real_kira_01.txt` *(Gerçek Baro)* | Kira | 1484 | 21 | 2 | 12.64 | 23.32 | 1.79 | **%92.31** |
-| `real_kira_02.txt` *(Gerçek Baro)* | Kira | 1116 | 17 | 3 | 12.25 | 17.98 | 2.20 | **%87.74** |
-| `real_nda_01.txt` *(Gerçek Baro)* | NDA | 1849 | 11 | 0 | 15.56 | 23.50 | 1.01 | **%95.70** |
-| `real_nda_02.txt` *(Gerçek Baro)* | NDA | 447 | 7 | 3 | 11.50 | 7.27 | 2.19 | %69.86 |
-| **TOPLAM / GENEL** | **8 Belge** | **5734** | **87** | **21** | **Ort. 12.14 sn** | **92.26 dk** | **16.35 dk** | **%82.28 ✅** |
+| `kira_ornek_01_temiz.txt` | Kira | 236 | 8 | 1 | 18.03 | 5.42 | 1.47 | **%72.92** |
+| `kira_ornek_02_riskli_celiskili.txt` | Kira | 162 | 8 | 6 | 17.99 | 4.64 | 3.55 | %23.47 |
+| `nda_ornek_01_temiz.txt` | NDA | 173 | 7 | 2 | 17.99 | 4.39 | 1.88 | %57.08 |
+| `demo_sunum_sozlesmesi.txt` | Kira | 267 | 8 | 5 | 18.14 | 5.74 | 3.14 | %45.41 |
+| `real_kira_01.txt` *(Gerçek Baro)* | Kira | 1484 | 21 | 2 | 19.42 | 23.32 | 1.91 | **%91.82** |
+| `real_kira_02.txt` *(Gerçek Baro)* | Kira | 1116 | 17 | 3 | 18.58 | 17.98 | 2.31 | **%87.16** |
+| `real_nda_01.txt` *(Gerçek Baro)* | NDA | 1849 | 11 | 0 | 18.63 | 23.50 | 1.06 | **%95.49** |
+| `real_nda_02.txt` *(Gerçek Baro)* | NDA | 447 | 7 | 3 | 14.60 | 7.27 | 2.24 | %69.15 |
+| **TOPLAM / GENEL** | **8 Belge** | **5734** | **87** | **22** | **Ort. 17.92 sn** | **92.26 dk** | **17.56 dk** | **%80.97 ✅** |
 
-- **Temel Bulgu:** Kısa 1 sayfalık riskli sözleşmelerde avukatın 5 ayrı bulguyu doğrulama süresi sabit taban oluşturduğu için azalma `%34–%47` bandında kalırken, gerçek hukuk pratiğindeki uzun baro sözleşmelerinde (`1.100–1.850` kelime) sistem **12–15 saniyede** tam tarama yaptığı için kazanç **`%87.7–%95.7`** düzeyine çıkmakta, 8 sözleşme toplamında **`%82.28`** ile **`≥ %70`** proje hedefi açık farkla aşılmaktadır.
+- **Temel Bulgu:** `top_k = 5` genişletmesiyle QA erişimi `%90.91`'e çıkarken uzun gerçek baro sözleşmelerinde (`1.100–1.850` kelime) sistem **18–19 saniyede** tam tarama yaparak **`%87.2–%95.5`** kazanç sağlamakta, 8 sözleşme toplamında **`%80.97`** ile **`≥ %70`** proje hedefi açık farkla aşılmaktadır.
 
-### Jüri Öncesi Opsiyonel Canlı Kronometre Kayıt Şablonu (İnsan Deneyi)
-Ekip üyeleri veya gönüllü okuyucularla 5 sözleşmede gerçek kronometre ölçümü eklemek için:
+### Gerçek İnsan Kronometreli Süre Deneyi Aracı (`scripts/run_human_timing_trial.py`)
+Ekip üyeleri ve gönüllü okuyucularla 5 sözleşmede gerçek kronometre kaydı tutmak ve otomatik Markdown tablosu üretmek için etkileşimli araç eklendi:
 
-| Sözleşme | Okuyucu | Manuel Süre (dk:sn) | Sistem Destekli Süre (dk:sn) | Manuel Yakalanan Hata | Sistem Destekli Yakalanan Hata |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `demo_sunum_sozlesmesi.txt` | Üye A / B | ___ : ___ | ___ : ___ | ___ / 5 | ___ / 5 |
-| `real_kira_01.txt` | Üye A / B | ___ : ___ | ___ : ___ | ___ | ___ |
-| `real_nda_01.txt` | Üye A / B | ___ : ___ | ___ : ___ | ___ | ___ |
+```powershell
+# Çapraz (crossover) kronometre deneyi
+.\.venv\Scripts\python.exe scripts/run_human_timing_trial.py --participant "Üye A" --order manual-first
+.\.venv\Scripts\python.exe scripts/run_human_timing_trial.py --participant "Üye B" --order system-first
+
+# Kayıtlı sonuçlardan rapor tablosu yazdırma
+.\.venv\Scripts\python.exe scripts/run_human_timing_trial.py --report-only
+```
 
 ---
 

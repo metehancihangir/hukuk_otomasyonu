@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-BERTurk-EE4C2C?logo=pytorch&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend%20%2B%20Web%20UI-009688?logo=fastapi&logoColor=white)
-![Tests](https://img.shields.io/badge/Pytest-81%20Passed-16a34a?logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/Pytest-83%20Passed-16a34a?logo=pytest&logoColor=white)
 ![KVKK](https://img.shields.io/badge/KVKK-0%20PII%20Leakage-2563eb)
 
 Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`, `.docx`, `.txt`) otomatik olarak maddelere ayıran; ince ayarlı **BERTurk NER** ve **BERTurk Extractive QA** modellerini sembolik **kural, semantik benzerlik ve mantıksal çelişki motoruyla** birleştirerek açıklanabilir risk raporu (0–100), yan yana çelişki görünümü, serbest soru-cevap sohbeti ve HTML/PDF dışa aktarma sunan **hibrit yapay zeka** sistemidir.
@@ -68,20 +68,20 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 | **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU) | `89` kayıt (`19` gerçek belge) | %68.07 | %75.00 | **F1 %71.37** | `TARIH` %100, `SURE` %87.64, `TARAF` %66.67 |
 | **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `103` soru (`19` gerçek belge) | — | — | EM %33.01 / F1 %53.47 | İnce ayar öncesi referans |
 | **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`) | `103` soru (`80` cevaplı, `23` cevapsız) | — | — | **EM %74.76 / F1 %83.26** | **+41.75 EM** (`p = 1.85×10⁻⁹`), No-Answer **`%100.00`** |
-| **Faz 4 — BM25 Retriever** | `BM25ClauseRetriever` | `99` gerçek çok-maddeli sorgu | — | **R@5 %90.91** | MRR **0.6692** | `R@1 = %51.52`, `R@3 = %80.81` |
-| **Faz 5 — Çelişki Tespiti** | Sembolik + NER + QA Hibrit | `20` sözleşme (`12` pozitif, `8` negatif) | **%100.00** | **%100.00** | **F1 %100.00** | Belge doğruluğu `%100.00` (`0 FP`, `0 FN`) |
+| **Faz 4 — BM25 Retriever** | `ClauseRetriever` | `99` gerçek çok-maddeli sorgu | — | **R@5 %90.91** | MRR **0.6773** | `R@1 = %52.53`, `R@3 = %81.82` |
+| **Faz 5 — Çelişki Tespiti** | Sembolik + NER + QA Hibrit | `40` sözleşme (`20` standart + `20` stres) | **%96.00** | **%92.31** | **F1 %94.12** | Belge doğruluğu `%92.50` (Standart: `%100`, Stres: `%88.0`) |
 
 <p align="center">
   <img src="reports/faz7_evaluation/model_performance_overview.png" alt="Model Performans Özeti" width="88%" />
 </p>
 
-### 2. Ablation (Karşılaştırma) Testi: Sadece Kural vs. Sadece DL vs. Hibrit
+### 2. Ablation (Karşılaştırma) Testi: Sadece Kural vs. Sadece DL vs. Hibrit (`n = 40`)
 
-| Mimari Yaklaşım | Çelişki F1 (Hata) | Riskli İfade F1 (Hata) | Eksik Madde F1 (Hata) | **Makro F1** | **Makro Hata Oranı** |
+| Mimari Yaklaşım | Çelişki F1 (Hata) | Riskli İfade F1 (Hata) | Eksik Madde F1 (Hata) | **Genel Makro F1** | **Stres Seti (`n=20`) F1** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Sadece Derin Öğrenme (NER + QA)** | %56.25 (`%14.00`) | %60.00 (`%7.62`) | %76.26 (`%19.30`) | %64.17 | %13.64 |
-| **Sadece Kural Tabanlı (Sembolik)** | %100.00 (`%0.00`) | %100.00 (`%0.00`) | %97.93 (`%1.75`) | %99.31 | %0.58 |
-| **Hibrit Sistem (Kural + Semantik + DL)** | **%100.00 (`%0.00`)** | **%100.00 (`%0.00`)** | **%98.61 (`%1.17`)** | **%99.54** | **%0.39** |
+| **Sadece Derin Öğrenme (NER + QA)** | %57.14 (`%13.50`) | %61.11 (`%6.64`) | %72.06 (`%22.29`) | %63.44 | %63.11 |
+| **Sadece Kural Tabanlı (Sembolik)** | %93.88 (`%1.50`) | %91.30 (`%1.90`) | %98.22 (`%1.47`) | %94.47 | %87.76 |
+| **Hibrit Sistem (Kural + Semantik + DL)** | **%94.12 (`%1.50`)** | **%95.83 (`%0.95`)** | **%98.56 (`%1.17`)** | **%96.17** | **%92.17 (+4.41)** |
 
 <p align="center">
   <img src="reports/faz7_evaluation/ablation_comparison.png" alt="Ablation Karşılaştırması" width="82%" />
@@ -89,7 +89,7 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 
 ### 3. Süre Azaltma Deneyi (Proje Hedefi: ≥ %70)
 
-8 örnek ve gerçek baro sözleşmesi üzerinde ölçülen gerçek CPU çalışma süresi ortalaması **`12.14 sn`** olup, analitik manuel inceleme modeli (`92.26 dk`) ile sistem destekli avukat doğrulama modeli (`16.35 dk`) karşılaştırıldığında **`%82.28` genel süre azalması** (uzun gerçek baro sözleşmelerinde **`%87.7 – %95.7`**) elde edilmiştir.
+8 örnek ve gerçek baro sözleşmesi üzerinde ölçülen gerçek CPU çalışma süresi ortalaması **`17.92 sn`** (`top_k = 5`) olup, analitik manuel inceleme modeli (`92.26 dk`) ile sistem destekli avukat doğrulama modeli (`17.56 dk`) karşılaştırıldığında **`%80.97` genel süre azalması** (uzun gerçek baro sözleşmelerinde **`%87.2 – %95.5`**) elde edilmiştir.
 
 <p align="center">
   <img src="reports/faz7_evaluation/time_reduction_chart.png" alt="Süre Azaltma Deneyi" width="88%" />

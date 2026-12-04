@@ -183,8 +183,32 @@ class RetrievedClause:
     rank: int
 
 
+_MONEY_CUE_RE = re.compile(r"\b\d[\d.,]*\s*(?:tl|₺|usd|eur|dolar|euro|lira)\b|%\s*\d+|yüzde\s+\d+", re.IGNORECASE)
+_DATE_CUE_RE = re.compile(r"\b\d{1,2}[./-]\d{1,2}[./-]\d{4}\b")
+_DURATION_CUE_RE = re.compile(r"\b(?:\d+|bir|iki|üç|dört|beş|altı|on|on\s+beş|otuz)\s*(?:gün|hafta|ay|yıl|sene)\b", re.IGNORECASE)
+_COURT_CUE_RE = re.compile(r"\b(?:mahkeme\w*|icra\s+daire\w*|tahkim|türk\s+hukuku)\b", re.IGNORECASE)
+
+
+def _intent_cue_bonus(question_low: str, clause_low: str) -> float:
+    """Sorunun hedeflediği bilgi türüne (tutar/tarih/süre/yetki) uygun maddeye küçük yapısal bonus verir."""
+    bonus = 0.0
+    if any(k in question_low for k in ("ne kadar", "bedel", "tutar", "oran", "faiz", "depozito", "cezai")):
+        if _MONEY_CUE_RE.search(clause_low):
+            bonus += 0.8
+    if any(k in question_low for k in ("hangi tarih", "başlangıç tarihi", "yürürlüğe")):
+        if _DATE_CUE_RE.search(clause_low):
+            bonus += 0.8
+    if any(k in question_low for k in ("kaç gün", "kaç yıl", "kaç ay", "süresi", "süre")):
+        if _DURATION_CUE_RE.search(clause_low):
+            bonus += 0.8
+    if any(k in question_low for k in ("mahkeme", "tahkim", "uygulanacak hukuk", "yetkili")):
+        if _COURT_CUE_RE.search(clause_low):
+            bonus += 1.0
+    return bonus
+
+
 class ClauseRetriever:
-    """Türkçe sözleşme maddeleri üzerinde BM25 + başlık ağırlıklı getirici."""
+    """Türkçe sözleşme maddeleri üzerinde BM25 + başlık + bigram + hedef tür ağırlıklı getirici."""
 
     def __init__(
         self,
@@ -192,10 +216,12 @@ class ClauseRetriever:
         k1: float = 1.5,
         b: float = 0.75,
         title_boost: float = 2.0,
+        bigram_boost: float = 0.0,
     ) -> None:
         self.k1 = k1
         self.b = b
         self.title_boost = title_boost
+        self.bigram_boost = bigram_boost
 
     def retrieve(
         self,
@@ -216,11 +242,18 @@ class ClauseRetriever:
             ]
 
         weighted_query = _expand_query_tokens(query_tokens)
+        question_low = turkish_lower(question)
+        query_bigrams = [
+            (query_tokens[i], query_tokens[i + 1]) for i in range(len(query_tokens) - 1)
+        ]
 
         doc_title_tokens: List[List[str]] = [tokenize_turkish_legal(c.baslik) for c in clauses]
         doc_body_tokens: List[List[str]] = [tokenize_turkish_legal(c.metin) for c in clauses]
         doc_all_tokens: List[List[str]] = [
             title_t + body_t for title_t, body_t in zip(doc_title_tokens, doc_body_tokens)
+        ]
+        doc_bigrams: List[Set[Tuple[str, str]]] = [
+            {(toks[i], toks[i + 1]) for i in range(len(toks) - 1)} for toks in doc_all_tokens
         ]
 
         n_docs = len(clauses)
@@ -260,6 +293,13 @@ class ClauseRetriever:
                 idf = math.log(1.0 + (n_docs - doc_freq + 0.5) / (doc_freq + 0.5))
                 denom = weighted_tf + self.k1 * (1.0 - self.b + self.b * (dl / max(avg_dl, 1.0)))
                 score += q_weight * idf * ((weighted_tf * (self.k1 + 1.0)) / denom)
+
+            if query_bigrams:
+                matched_bg = sum(1 for bg in query_bigrams if bg in doc_bigrams[idx])
+                score += matched_bg * self.bigram_boost
+
+            clause_low = turkish_lower(f"{clause.baslik} {clause.metin}")
+            score += _intent_cue_bonus(question_low, clause_low)
 
             scored.append((score, idx, clause))
 

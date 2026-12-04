@@ -133,6 +133,10 @@ def run_benchmark_and_ablation(
     counts: Dict[str, Dict[str, List[int]]] = {
         m: {t: [0, 0, 0, 0] for t in tasks} for m in modes
     }
+    split_counts: Dict[str, Dict[str, Dict[str, List[int]]]] = {
+        diff: {m: {t: [0, 0, 0, 0] for t in tasks} for m in modes}
+        for diff in ("standard", "stress")
+    }
     # Belge düzeyinde çelişki var/yok doğruluğu (Hibrit)
     doc_contra_counts = [0, 0, 0, 0]  # tp, fp, fn, tn
     per_category_counts: Dict[str, List[int]] = {
@@ -142,6 +146,9 @@ def run_benchmark_and_ablation(
 
     for entry in contracts:
         ctype = entry["contract_type"]
+        diff = entry.get("difficulty", "standard")
+        if diff not in split_counts:
+            diff = "standard"
         parsed = parse_bytes(entry["text"].encode("utf-8"), f"{entry['id']}.txt", enable_ocr=False)
 
         # Gerçek NER & QA çıkarımı (bir kez hesaplanır, ablation kolları arasında paylaşılır)
@@ -177,6 +184,7 @@ def run_benchmark_and_ablation(
                 in_pred = cat in pred_set
                 idx = 0 if (in_gold and in_pred) else (1 if (not in_gold and in_pred) else (2 if (in_gold and not in_pred) else 3))
                 counts[mode]["contradiction"][idx] += 1
+                split_counts[diff][mode]["contradiction"][idx] += 1
                 if mode == "hybrid":
                     per_category_counts[cat][idx] += 1
 
@@ -209,6 +217,7 @@ def run_benchmark_and_ablation(
                 in_pred = m_no in pred_set
                 idx = 0 if (in_gold and in_pred) else (1 if (not in_gold and in_pred) else (2 if (in_gold and not in_pred) else 3))
                 counts[mode]["risk"][idx] += 1
+                split_counts[diff][mode]["risk"][idx] += 1
 
         # --- 3. EKSİK MADDE TESPİTİ ---
         pred_missing_rule = {
@@ -242,23 +251,33 @@ def run_benchmark_and_ablation(
                 in_pred = rid in pred_set
                 idx = 0 if (in_gold and in_pred) else (1 if (not in_gold and in_pred) else (2 if (in_gold and not in_pred) else 3))
                 counts[mode]["missing"][idx] += 1
+                split_counts[diff][mode]["missing"][idx] += 1
 
-    ablation: Dict[str, Any] = {}
-    for mode in modes:
-        mode_res: Dict[str, Any] = {}
-        f1s: List[float] = []
-        errs: List[float] = []
-        for task in tasks:
-            m_dict = _binary_metrics(*counts[mode][task])
-            mode_res[task] = m_dict
-            f1s.append(m_dict["f1"])
-            errs.append(m_dict["error_rate"])
-        mode_res["macro_f1"] = round(sum(f1s) / len(f1s), 4)
-        mode_res["macro_error_rate"] = round(sum(errs) / len(errs), 4)
-        ablation[mode] = mode_res
+    def _summarize_counts(c_map: Dict[str, Dict[str, List[int]]]) -> Dict[str, Any]:
+        out: Dict[str, Any] = {}
+        for mode in modes:
+            mode_res: Dict[str, Any] = {}
+            f1s: List[float] = []
+            errs: List[float] = []
+            for task in tasks:
+                m_dict = _binary_metrics(*c_map[mode][task])
+                mode_res[task] = m_dict
+                f1s.append(m_dict["f1"])
+                errs.append(m_dict["error_rate"])
+            mode_res["macro_f1"] = round(sum(f1s) / len(f1s), 4)
+            mode_res["macro_error_rate"] = round(sum(errs) / len(errs), 4)
+            out[mode] = mode_res
+        return out
+
+    ablation = _summarize_counts(counts)
+    ablation_by_difficulty = {
+        diff: _summarize_counts(split_counts[diff]) for diff in ("standard", "stress")
+    }
 
     contradiction_benchmark = {
         "total_contracts": len(contracts),
+        "standard_contracts": sum(1 for c in contracts if c.get("difficulty", "standard") == "standard"),
+        "stress_contracts": sum(1 for c in contracts if c.get("difficulty") == "stress"),
         "positive_contracts": sum(1 for c in contracts if c["expected_contradictions"]),
         "negative_contracts": sum(1 for c in contracts if not c["expected_contradictions"]),
         "document_level": _binary_metrics(*doc_contra_counts),
@@ -269,6 +288,7 @@ def run_benchmark_and_ablation(
     return {
         "contradiction_benchmark": contradiction_benchmark,
         "ablation": ablation,
+        "ablation_by_difficulty": ablation_by_difficulty,
     }
 
 
@@ -549,6 +569,7 @@ def run_all(
         "model_performance": phase_metrics,
         "contradiction_benchmark": bench["contradiction_benchmark"],
         "ablation": bench["ablation"],
+        "ablation_by_difficulty": bench["ablation_by_difficulty"],
         "time_reduction": time_res,
         "demo_contract_verification": demo_res,
     }
