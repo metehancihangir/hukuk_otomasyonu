@@ -246,12 +246,15 @@ class HybridContractAnalyzer:
         qa_ms = int(round((time.perf_counter() - t_qa_start) * 1000))
 
         # 3. Faz 5 Hibrit Motor (Eksik Madde + Hibrit Risk + Mantıksal Çelişki)
+        # Yalnızca kalibre edilmiş Transformer QA (veya açıkça verilmiş precomputed_audit) hibrit karara beslenir
+        trusted_audit = audit_summary if (precomputed_audit is not None or self.qa_transformer_loaded) else None
+
         t_hybrid_start = time.perf_counter()
         missing_clauses = detect_missing_clauses(
             contract,
             resolved_type,
             entities_by_clause=entities_by_clause,
-            audit_summary=audit_summary,
+            audit_summary=trusted_audit,
             rules_path=self.required_clauses_path,
         )
         clause_scores, risky_clauses = score_contract_risks(
@@ -263,7 +266,7 @@ class HybridContractAnalyzer:
         contradictions = detect_contradictions(
             contract,
             entities_by_clause=entities_by_clause,
-            audit_summary=audit_summary,
+            audit_summary=trusted_audit,
         )
 
         # Çelişkiye karışan maddelerin kendi risk skorunu da yükselt (UI sol panelde vurgulansın)

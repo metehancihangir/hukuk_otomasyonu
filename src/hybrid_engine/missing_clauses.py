@@ -143,23 +143,47 @@ def load_required_clause_rules(
     return rules_by_type
 
 
-def _extract_answered_qa_ids(
+def _extract_answered_qa_items(
     audit_summary: Mapping[str, Any] | None,
     *,
-    min_qa_score: float = 0.45,
-) -> set[str]:
-    """QA standart denetim özetinde yüksek güvenle yanıtlanmış soru kimliklerini toplar."""
+    min_qa_score: float = 0.85,
+) -> Dict[str, List[Mapping[str, Any]]]:
+    """QA standart denetim özetinde yüksek güvenle yanıtlanmış öğeleri soru kimliğine göre gruplar."""
     if not audit_summary:
-        return set()
-    answered: set[str] = set()
+        return {}
+    answered: Dict[str, List[Mapping[str, Any]]] = {}
     for item in audit_summary.get("items", []):
         if (
             bool(item.get("is_found"))
             and str(item.get("answer", "")).strip()
             and float(item.get("score", 0.0)) >= min_qa_score
         ):
-            answered.add(str(item.get("question_id", "")))
+            qid = str(item.get("question_id", ""))
+            answered.setdefault(qid, []).append(item)
     return answered
+
+
+def _qa_item_corroborates_rule(
+    rule: RequiredClauseRule,
+    item: Mapping[str, Any],
+    clause_map: Mapping[str, Clause],
+) -> bool:
+    """QA yanıtının ilgisiz bir maddeden yanlış çekilmediğini domain sinyalleriyle doğrular."""
+    ans_low = turkish_lower(str(item.get("answer", "")))
+    m_no = item.get("madde_no")
+    clause_text = ""
+    if m_no is not None and str(m_no) in clause_map:
+        cl = clause_map[str(m_no)]
+        clause_text = turkish_lower(f"{cl.baslik} {cl.metin}")
+
+    combined = f"{ans_low} {clause_text}".strip()
+    if any(kw in combined for kw in rule.title_keywords):
+        return True
+    if any(kw in ans_low for kw in rule.body_keywords):
+        return True
+    if rule.semantic_reference and compute_semantic_similarity(combined, rule.semantic_reference) >= 0.20:
+        return True
+    return False
 
 
 def _normalize_clause_entities(
@@ -185,14 +209,17 @@ def _is_rule_satisfied(
     clauses: Sequence[Clause],
     full_text_low: str,
     entity_labels_by_clause: Mapping[str, set[str]],
-    answered_qa_ids: set[str],
+    answered_qa_items: Mapping[str, Sequence[Mapping[str, Any]]],
+    clause_map: Mapping[str, Clause],
     *,
     semantic_threshold: float = 0.36,
 ) -> bool:
     """Kuralın QA, başlık, gövde, NER veya semantik benzerlik kanıtlarıyla karşılanmasını kontrol eder."""
-    # 1. Faz 4 QA semantik doğrulaması
-    if rule.qa_question_ids and any(qid in answered_qa_ids for qid in rule.qa_question_ids):
-        return True
+    # 1. Faz 4 QA semantik doğrulaması (yüksek güven + domain çapraz doğrulaması)
+    for qid in rule.qa_question_ids:
+        for item in answered_qa_items.get(qid, ()):
+            if _qa_item_corroborates_rule(rule, item, clause_map):
+                return True
 
     # 2. Madde bazlı başlık + gövde + NER + semantik benzerlik kontrolü
     for clause in clauses:
@@ -237,7 +264,7 @@ def detect_missing_clauses(
     entities_by_clause: Mapping[str, Sequence[ClauseEntity | Mapping[str, Any]]] | None = None,
     audit_summary: Mapping[str, Any] | None = None,
     rules_path: str | Path = DEFAULT_REQUIRED_CLAUSES_PATH,
-    min_qa_score: float = 0.45,
+    min_qa_score: float = 0.85,
     semantic_threshold: float = 0.36,
 ) -> List[MissingClause]:
     """Sözleşmede bulunmayan zorunlu maddeleri tespit edip önem derecesine göre sıralar."""
@@ -247,8 +274,9 @@ def detect_missing_clauses(
     if not rules:
         return []
 
-    answered_qa_ids = _extract_answered_qa_ids(audit_summary, min_qa_score=min_qa_score)
+    answered_qa_items = _extract_answered_qa_items(audit_summary, min_qa_score=min_qa_score)
     entity_labels_by_clause = _normalize_clause_entities(entities_by_clause)
+    clause_map = {str(c.madde_no): c for c in contract.maddeler}
     full_text_low = turkish_lower(
         f"{contract.title}\n{contract.preamble}\n{contract.document.cleaned_text}"
     )
@@ -260,7 +288,8 @@ def detect_missing_clauses(
             contract.maddeler,
             full_text_low,
             entity_labels_by_clause,
-            answered_qa_ids,
+            answered_qa_items,
+            clause_map,
             semantic_threshold=semantic_threshold,
         ):
             missing.append(

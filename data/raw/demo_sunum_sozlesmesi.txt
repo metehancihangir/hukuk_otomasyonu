@@ -1,0 +1,28 @@
+KONUT KİRA SÖZLEŞMESİ (CANLI DEMO SENARYOSU)
+
+MADDE 1 - TARAFLAR
+Kiraya Veren: [TARAF_KIRAYA_VEREN_1] (T.C. Kimlik No: [TC_KIMLIK_1])
+Adres: Örnek Mahallesi, Çiçek Sokak No: 12 Daire: 4, Kadıköy/İstanbul
+Kiracı: [TARAF_KIRACI_1] (T.C. Kimlik No: [TC_KIMLIK_2])
+Adres: Yıldız Mahallesi, Bahar Caddesi No: 8 Daire: 2, Beşiktaş/İstanbul
+
+MADDE 2 - KİRALANAN TAŞINMAZIN TANIMI VE KULLANIM AMACI
+İstanbul ili, Kadıköy ilçesi, Örnek Mahallesi, 102 Ada, 15 Parsel adresinde bulunan 3+1 nitelikli mesken, yalnızca konut olarak kullanılmak üzere kiraya verilmiştir.
+
+MADDE 3 - KİRA BEDELİ VE ÖDEME ŞEKLİ
+Aylık net kira bedeli 25.000 TL olup, her ayın en geç 5. günü mesai bitimine kadar Kiraya Veren'in [IBAN_1] numaralı banka hesabına ödenecektir.
+
+MADDE 4 - GÜVENCE BEDELİ (DEPOZİTO)
+Kiracı, sözleşme imzalanırken 50.000 TL tutarında depozito bedelini vadeli mevduat hesabına yatıracaktır. Tahliye tarihinde taşınmazda hasar bulunmaması halinde depozito eksiksiz iade edilecektir.
+
+MADDE 5 - BAKIM, ONARIM, AİDAT VE ALT KİRALAMA
+Taşınmaz boyalı, kombi ve ankastre seti çalışır vaziyette hasarsız teslim edilmiştir. Olağan bakım, apartman aidatı, elektrik, su ve doğalgaz giderleri Kiracıya; esaslı onarımlar Kiraya Verene aittir. Kiracı, Kiraya Verenin yazılı izni olmaksızın taşınmazı üçüncü kişilere alt kiraya veremez ve devredemez.
+
+MADDE 6 - SÜRE VE FESİH ŞARTLARI
+İşbu kira sözleşmesi 01.01.2026 tarihinde başlamak üzere 1 yıl süre ile geçerlidir. Kiracı, sözleşme bitiminden en az 15 gün önce yazılı bildirimde bulunarak sözleşmeyi feshedebilir. Kiraya veren herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir.
+
+MADDE 7 - YETKİLİ MAHKEME
+İşbu sözleşmeden doğacak uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.
+
+MADDE 8 - ÖZEL ŞARTLAR
+Taraflarca kararlaştırıldığı üzere işbu sözleşme süresi 24 ay boyunca geçerlidir. Kiracı doğacak her türlü zarardan sınırsız sorumludur. Ayrıca doğabilecek ihtilaflarda Ankara Mahkemeleri yetkilidir.

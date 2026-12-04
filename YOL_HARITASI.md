@@ -174,10 +174,10 @@ Projeyi AI ile geliştirirken sadece kopyala-yapıştır yaparsanız jüri sorul
 **Hedef:** Projenin hedefini sayısal verilerle kanıtlamak ve akademik raporu/sunumu hazırlamak.
 
 - **Ortak Görevler:**
-  - [ ] **Model Performans Tablosu:** NER F1 skoru, QA EM/F1 skoru, Çelişki tespit Doğruluk (Accuracy/Recall) oranı.
-  - [ ] **Süre Azaltma Deneyi (Proje Hedefi: %70):** 5–10 örnek sözleşme üzerinde manuel inceleme süresi vs. sistem destekli inceleme süresini ölçüp tablo/grafik haline getirin (örn. 18 dk → 4.5 dk = %75 azalma).
-  - [ ] **Ablation (Karşılaştırma) Testi:** Sadece kural tabanlı vs. sadece DL vs. Hibrit sistemin hata oranlarını kıyaslayın (hocanız buna bayılacaktır!).
-  - [ ] Proje raporu, sistem mimari diyagramı ve canlı demo senaryosu hazırlayın (içinde bilerek oluşturulmuş 2 çelişki, 1 eksik madde ve 2 yüksek riskli ifade barındıran bir "Demo Sözleşmesi" hazırlayın).
+  - [x] **Model Performans Tablosu:** NER F1 (%71.37), QA EM/F1 (%74.76 / %83.26, No-Answer %100), BM25 Recall@5 (%90.91) ve 20 sözleşmelik Çelişki Benchmark (%100 Belge Doğruluğu / %100 Kategori F1) raporlandı (`scripts/run_faz7_evaluation.py`, `reports/faz7_evaluation/faz7_evaluation_summary.json`, `reports/faz7_evaluation/model_performance_overview.png`).
+  - [x] **Süre Azaltma Deneyi (Proje Hedefi: %70):** 8 örnek/gerçek baro sözleşmesi üzerinde gerçek CPU sistem süreleri (ort. `12.14 sn`) ile manuel vs. sistem destekli inceleme kıyaslandı: `92.26 dk` → `16.35 dk` (**%82.28 azalma**, `reports/faz7_evaluation/time_reduction_chart.png`).
+  - [x] **Ablation (Karşılaştırma) Testi:** Gerçek BERTurk NER + QA modelleriyle *Sadece Kural Tabanlı* (Makro F1 `%99.31`, Hata `%0.58`) vs. *Sadece DL* (`%64.17`, Hata `%13.64`) vs. *Hibrit Sistem* (**`%99.54`, Hata `%0.39`**) kıyaslandı (`reports/faz7_evaluation/ablation_comparison.png`).
+  - [x] **Proje Raporu, Sistem Mimari Diyagramı ve Canlı Demo Senaryosu:** `docs/FAZ7_PROJE_RAPORU_VE_SUNUM.md` ve tam olarak 2 çelişki, 1 eksik madde, 2 yüksek riskli ifade içeren `data/raw/demo_sunum_sozlesmesi.txt` hazırlandı ve doğrulandı.
 
 ---
 

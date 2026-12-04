@@ -1,49 +1,174 @@
-# ⚖️ Hukukta YZ: Sözleşme Analizi ve Risk Değerlendirme Otomasyonu
+# ⚖️ Hukukta YZ — Türkçe Sözleşme Analizi, Çelişki Tespiti ve Risk Değerlendirme Otomasyonu
 
-**GitHub Deposu:** https://github.com/metehancihangir/hukuk_otomasyonu  
-**Ders / Kapsam:** Proje 1 & Bitirme Projesi 1 (2 Kişilik Ekip)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-BERTurk-EE4C2C?logo=pytorch&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend%20%2B%20Web%20UI-009688?logo=fastapi&logoColor=white)
+![Tests](https://img.shields.io/badge/Pytest-81%20Passed-16a34a?logo=pytest&logoColor=white)
+![KVKK](https://img.shields.io/badge/KVKK-0%20PII%20Leakage-2563eb)
 
-Türkçe sözleşme ve hukuk metinlerini (PDF / DOCX) otomatik analiz ederek kritik maddeleri etiketleyen (**NER**), sözleşmeye dair soruları yanıtlayan (**QA**), kural tabanlı sistem + derin öğrenme ile **eksik maddeleri ve mantıksal çelişkileri** tespit eden **hibrit** yapay zeka asistanı.
+Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`, `.docx`, `.txt`) otomatik olarak maddelere ayıran; ince ayarlı **BERTurk NER** ve **BERTurk Extractive QA** modellerini sembolik **kural, semantik benzerlik ve mantıksal çelişki motoruyla** birleştirerek açıklanabilir risk raporu (0–100), yan yana çelişki görünümü, serbest soru-cevap sohbeti ve HTML/PDF dışa aktarma sunan **hibrit yapay zeka** sistemidir.
+
+> **Proje Kapsamı:** Proje 1 & Bitirme Projesi 1 (2 Kişilik Ekip)  
+> **GitHub:** https://github.com/metehancihangir/hukuk_otomasyonu
 
 ---
 
-## 🚀 Hızlı Kurulum (Faz 0)
+## ✨ Öne Çıkan Özellikler
 
-Projeyi kendi bilgisayarınızda çalıştırmak için Python 3.11 önerilir.
+| Yetenek | Açıklama | Modül |
+| :--- | :--- | :--- |
+| **Belge İşleme & OCR** | PDF (PyMuPDF + taranmış belge OCR fallback), DOCX ve TXT dosyalarından başlık + madde segmentasyonu | `src/parser/` |
+| **KVKK Anonimleştirme** | TCKN, VKN, IBAN, telefon, e-posta ve taraf bilgilerinin otomatik maskelenmesi (`0` sızıntı) | `src/data_prep/` |
+| **Türkçe Hukuk NER (8 Sınıf)** | `TARAF`, `TUTAR`, `TARIH`, `SURE`, `CEZAI_SART`, `YUKUMLULUK`, `YETKILI_MAHKEME`, `RISKLI_IFADE` | `src/models/ner/` |
+| **Uzun Belge Extractive QA** | BM25 Madde Bulucu + 512-token Sliding Window (`stride=128`) + kalibre edilmiş cevapsız soru eşiği (`8.9259`) | `src/models/qa/` |
+| **Hibrit Risk & Çelişki Motoru** | Zorunlu eksik madde tespiti, TBK + NER hibrit risk skorlama (0–100) ve 5 kategoride mantıksal çelişki tespiti | `src/hybrid_engine/` |
+| **Web Arayüzü & Raporlama** | Risk renklendirmeli iki panelli arayüz, inline NER etiketleri, QA sohbeti ve çok sayfalı Türkçe PDF/HTML dışa aktarma | `src/api/`, `frontend/` |
+
+---
+
+## 🏗️ Sistem Mimarisi
+
+```mermaid
+flowchart TD
+    U["Kullanıcı / Avukat\n(PDF, DOCX, TXT & QA Sohbet)"] --> FE["Web Arayüzü\n(frontend/index.html, app.js, styles.css)"]
+    FE -->|"POST /analyze · POST /ask · GET /export"| API["FastAPI Backend\n(src/api/main.py, services.py, export.py)"]
+
+    API --> PARSER["Faz 2: Belge İşleme & Madde Segmentasyonu"]
+    PARSER --> NER["Faz 3: BERTurk Hukuk NER\n(8 Varlık Sınıfı)"]
+    PARSER --> RET["Faz 4: BM25 Retriever\n(Recall@5: %90.91)"]
+    RET --> QA["Faz 4: BERTurk Extractive QA\n(Sliding Window + Null Eşik)"]
+
+    PARSER --> HYBRID["Faz 5: Hibrit Analiz Motoru"]
+    NER --> HYBRID
+    QA --> HYBRID
+
+    subgraph HIBRIT["Açıklanabilir Hibrit Zeka (Explainable AI)"]
+        HYBRID --> M1["Eksik Madde Tespiti\n(YAML + Semantik + NER + QA)"]
+        HYBRID --> M2["Hibrit Risk Skorlama\n(Kural + TBK + NER)"]
+        HYBRID --> M3["Mantıksal Çelişki Motoru\n(Süre · Tarih · Tutar · Yetki · Fesih)"]
+    end
+
+    M1 --> REP["AnalysisReport JSON\n(0–100 Skor + Madde Referansları)"]
+    M2 --> REP
+    M3 --> REP
+    REP --> API
+    API --> EXP["İndirilebilir HTML / PDF Raporu"]
+```
+
+---
+
+## 📊 Değerlendirme ve Deney Sonuçları
+
+Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görülmemiş baro/şablon sözleşmeleri** üzerinde (belge bazlı %0 veri sızıntısı ile) gerçekleştirilmiştir.
+
+### 1. Uçtan Uca Model Performans Tablosu
+
+| Bileşen | Model / Yöntem | Test Seti | Precision | Recall | F1 / EM | Öne Çıkan Bulgu |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU) | `89` kayıt (`19` gerçek belge) | %68.07 | %75.00 | **F1 %71.37** | `TARIH` %100, `SURE` %87.64, `TARAF` %66.67 |
+| **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `103` soru (`19` gerçek belge) | — | — | EM %33.01 / F1 %53.47 | İnce ayar öncesi referans |
+| **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`) | `103` soru (`80` cevaplı, `23` cevapsız) | — | — | **EM %74.76 / F1 %83.26** | **+41.75 EM** (`p = 1.85×10⁻⁹`), No-Answer **`%100.00`** |
+| **Faz 4 — BM25 Retriever** | `BM25ClauseRetriever` | `99` gerçek çok-maddeli sorgu | — | **R@5 %90.91** | MRR **0.6692** | `R@1 = %51.52`, `R@3 = %80.81` |
+| **Faz 5 — Çelişki Tespiti** | Sembolik + NER + QA Hibrit | `20` sözleşme (`12` pozitif, `8` negatif) | **%100.00** | **%100.00** | **F1 %100.00** | Belge doğruluğu `%100.00` (`0 FP`, `0 FN`) |
+
+<p align="center">
+  <img src="reports/faz7_evaluation/model_performance_overview.png" alt="Model Performans Özeti" width="88%" />
+</p>
+
+### 2. Ablation (Karşılaştırma) Testi: Sadece Kural vs. Sadece DL vs. Hibrit
+
+| Mimari Yaklaşım | Çelişki F1 (Hata) | Riskli İfade F1 (Hata) | Eksik Madde F1 (Hata) | **Makro F1** | **Makro Hata Oranı** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Sadece Derin Öğrenme (NER + QA)** | %56.25 (`%14.00`) | %60.00 (`%7.62`) | %76.26 (`%19.30`) | %64.17 | %13.64 |
+| **Sadece Kural Tabanlı (Sembolik)** | %100.00 (`%0.00`) | %100.00 (`%0.00`) | %97.93 (`%1.75`) | %99.31 | %0.58 |
+| **Hibrit Sistem (Kural + Semantik + DL)** | **%100.00 (`%0.00`)** | **%100.00 (`%0.00`)** | **%98.61 (`%1.17`)** | **%99.54** | **%0.39** |
+
+<p align="center">
+  <img src="reports/faz7_evaluation/ablation_comparison.png" alt="Ablation Karşılaştırması" width="82%" />
+</p>
+
+### 3. Süre Azaltma Deneyi (Proje Hedefi: ≥ %70)
+
+8 örnek ve gerçek baro sözleşmesi üzerinde ölçülen gerçek CPU çalışma süresi ortalaması **`12.14 sn`** olup, analitik manuel inceleme modeli (`92.26 dk`) ile sistem destekli avukat doğrulama modeli (`16.35 dk`) karşılaştırıldığında **`%82.28` genel süre azalması** (uzun gerçek baro sözleşmelerinde **`%87.7 – %95.7`**) elde edilmiştir.
+
+<p align="center">
+  <img src="reports/faz7_evaluation/time_reduction_chart.png" alt="Süre Azaltma Deneyi" width="88%" />
+</p>
+
+> Ayrıntılı tablolar, metodoloji notu ve 5 dakikalık canlı jüri demo rehberi için: [docs/FAZ7_PROJE_RAPORU_VE_SUNUM.md](docs/FAZ7_PROJE_RAPORU_VE_SUNUM.md)
+
+---
+
+## 🛠️ Teknoloji Yığını
+
+| Katman | Kullanılan Teknolojiler |
+| :--- | :--- |
+| **Derin Öğrenme & NLP** | PyTorch, Hugging Face `transformers`, `datasets`, `accelerate`, `seqeval`, `evaluate` (BERTurk) |
+| **Belge İşleme & Raporlama** | PyMuPDF (`pymupdf`), `python-docx`, PyYAML |
+| **Backend & Web Arayüzü** | FastAPI, Uvicorn, Pydantic v2, Vanilla HTML/CSS/JS (XSS-güvenli, sıfır build bağımlılığı) |
+| **Test & Değerlendirme** | `pytest` (**81/81** birim & entegrasyon testi), `httpx`, `matplotlib` |
+
+---
+
+## 🚀 Hızlı Kurulum ve Çalıştırma
+
+### 1. Kurulum (Python 3.11)
 
 ```powershell
-# 1. Repoyu klonlayın
 git clone https://github.com/metehancihangir/hukuk_otomasyonu.git
 cd hukuk_otomasyonu
 
-# 2. Sanal ortam oluşturun (uv veya python -m venv)
+# Sanal ortam oluşturun (uv veya python -m venv)
 uv venv .venv --python 3.11
 .\.venv\Scripts\Activate.ps1
 
-# 3. PyTorch (CPU) ve proje bağımlılıklarını kurun
+# PyTorch (CPU) ve proje bağımlılıklarını kurun
 uv pip install torch --index-url https://download.pytorch.org/whl/cpu
 uv pip install -r requirements.txt
 ```
 
-> Model eğitimleri (NER & QA fine-tuning) **Google Colab (T4 GPU)** üzerinden yapılacaktır; detaylar için [docs/GPU_VE_ORTAM_PLANI.md](docs/GPU_VE_ORTAM_PLANI.md) dosyasına bakın. Yerelde CUDA kullanmak isterseniz PyTorch'u `https://download.pytorch.org/whl/cu124` indeksiyle kurabilirsiniz.
+> **Eğitilmiş Model Ağırlıkları:** Colab T4 GPU eğitimleri sonucu oluşan `ner_turkish_legal/` ve `qa_legal/` klasörleri büyük boyutları (~420 MB) nedeniyle `.gitignore` kapsamındadır. Yerel `checkpoints/ner_turkish_legal/` ve `checkpoints/qa_legal/` altına yerleştirildiğinde sistem otomatik olarak Transformer modellerini yükler; yoksa kural tabanlı yedek katmanla sorunsuz çalışmaya devam eder.
+
+### 2. Web Arayüzü & FastAPI Sunucusunu Başlatma
+
+```powershell
+# Windows (PowerShell)
+.\.venv\Scripts\python.exe -m src.api --reload
+
+# Linux / macOS
+.venv/bin/python -m src.api --reload
+```
+
+Sunucu açıldığında:
+- **Web Arayüzü:** http://127.0.0.1:8000 *(Tek tıkla canlı demo için `Demo Sunum Sozlesmesi` düğmesini kullanabilirsiniz.)*
+- **Swagger / OpenAPI:** http://127.0.0.1:8000/docs
+
+### 3. CLI & Test Komutları
+
+```powershell
+# Hibrit motor CLI analizi
+.\.venv\Scripts\python.exe -m src.hybrid_engine --input data\raw\demo_sunum_sozlesmesi.txt
+
+# Faz 7 değerlendirme, ablation ve grafik üretimi
+.\.venv\Scripts\python.exe scripts/run_faz7_evaluation.py
+
+# Tüm test paketini çalıştırma (81 test)
+.\.venv\Scripts\python.exe -m pytest -v
+```
 
 ---
 
-## 🖥️ Uygulamayı Çalıştırma (Faz 6 — Web Arayüzü & API)
+## 🔌 REST API Uç Noktaları
 
-Eğitilmiş model ağırlıkları varsa `checkpoints/ner_turkish_legal/` ve `checkpoints/qa_legal/` altına yerleştirin (yoksa sistem kural tabanlı yedek katmanla yine sorunsuz çalışır).
-
-```bash
-# Linux / macOS
-.venv/bin/python -m src.api --reload
-
-# Windows (PowerShell)
-.\.venv\Scripts\python.exe -m src.api --reload
-```
-
-Sunucu açıldıktan sonra tarayıcıda:
-- **Web Arayüzü:** http://127.0.0.1:8000
-- **Swagger API Dokümantasyonu:** http://127.0.0.1:8000/docs
+| Metot | Uç Nokta | Açıklama |
+| :---: | :--- | :--- |
+| `GET` | `/` | Risk renklendirmeli iki panelli web arayüzü |
+| `GET` | `/health` | NER, QA (`transformer`/`heuristic`) ve Hibrit Motor sağlık durumu |
+| `POST` | `/analyze` | `.pdf`, `.docx`, `.txt` yükle → tam `AnalysisReport` JSON çıktısı (maks. 15 MB) |
+| `POST` | `/ask` | `session_id` + serbest soru → kaynak madde, karakter aralığı ve güven skoru |
+| `GET` | `/sessions/{session_id}` | Önceki analiz oturumunun JSON raporunu getir |
+| `GET` | `/export/{session_id}?format=html\|pdf` | Türkçe karakter destekli indirilebilir HTML veya çok sayfalı PDF raporu |
+| `GET` / `POST` | `/samples`, `/samples/{name}/analyze` | Hazır demo sözleşmelerini listeleme ve tek tıkla analiz |
 
 ---
 
@@ -52,27 +177,34 @@ Sunucu açıldıktan sonra tarayıcıda:
 ```text
 hukuk_otomasyonu/
 ├── data/
-│   ├── raw/                  # Anonimleştirilmiş ham PDF/DOCX sözleşmeler
-│   ├── annotated/            # Etiketlenmiş NER & QA veri setleri
-│   └── rules/                # Sözleşme türüne göre kural dosyaları (YAML/JSON)
+│   ├── raw/                  # Örnek, demo ve KVKK anonimleştirilmiş gerçek sözleşmeler
+│   ├── annotated/            # NER (BIO), QA (SQuAD v2.0) ve Faz 7 benchmark veri setleri
+│   └── rules/                # Zorunlu madde ve hukuki risk kalıbı YAML kuralları
 ├── src/
-│   ├── parser/               # PDF, DOCX okuma ve madde segmentasyonu
+│   ├── data_prep/            # KVKK anonimleştirici, veri hazırlama ve veri artırımı
+│   ├── parser/               # PDF/DOCX/TXT okuyucu ve madde segmentasyonu
 │   ├── models/
-│   │   ├── ner/              # Türkçe hukuk NER eğitimi ve çıkarımı
-│   │   └── qa/               # Türkçe hukuk QA eğitimi ve çıkarımı
-│   ├── hybrid_engine/        # Eksik madde, risk skorlama ve çelişki motoru
-│   └── api/                  # FastAPI backend servisleri
-├── frontend/                 # Risk renklendirmeli web arayüzü
-├── notebooks/                # Google Colab T4 GPU eğitim defterleri (Faz 3 NER & Faz 4 QA)
-├── scripts/                  # Yardımcı doğrulama ve dry-run betikleri
-├── tests/                    # Birim ve entegrasyon testleri
-├── docs/                     # Kurulum, GPU planı ve etiketleme rehberleri
-├── YOL_HARITASI.md           # Aşama aşama proje yol haritası
-└── requirements.txt
+│   │   ├── ner/              # Türkçe hukuk NER eğitimi, hata analizi ve çıkarımı
+│   │   └── qa/               # Türkçe hukuk QA eğitimi, BM25 retriever ve çıkarımı
+│   ├── hybrid_engine/        # Eksik madde, hibrit risk skorlama, çelişki tespiti & şema
+│   └── api/                  # FastAPI backend, oturum yönetimi ve HTML/PDF dışa aktarma
+├── frontend/                 # Risk renklendirmeli web arayüzü (HTML/CSS/JS)
+├── notebooks/                # Google Colab T4 GPU eğitim defterleri (Faz 3 & Faz 4)
+├── reports/                  # Kalıcı metrik JSON dosyaları ve değerlendirme grafikleri
+├── scripts/                  # Dry-run ve Faz 7 değerlendirme/ablation betikleri
+├── tests/                    # 81 birim ve uçtan uca entegrasyon testi
+└── docs/                     # Mimari, deney sonuçları, etiketleme ve sunum rehberleri
 ```
 
 ---
 
-## 🗺️ Yol Haritası
+## 📚 Dokümantasyon Dizini
 
-Tüm fazlar, iki kişilik görev dağılımı ve öğrenme hedefleri için [YOL_HARITASI.md](YOL_HARITASI.md) dosyasına bakın.
+| Doküman | İçerik |
+| :--- | :--- |
+| [YOL_HARITASI.md](YOL_HARITASI.md) | Faz 0 – Faz 7 yol haritası, ekip görev paylaşımı ve DoD kontrol listesi |
+| [docs/FAZ7_PROJE_RAPORU_VE_SUNUM.md](docs/FAZ7_PROJE_RAPORU_VE_SUNUM.md) | Akademik değerlendirme raporu, mimari diyagram, ablation, süre deneyi ve canlı demo rehberi |
+| [docs/FAZ4_QA_DENEY_SONUCLARI.md](docs/FAZ4_QA_DENEY_SONUCLARI.md) | Faz 4 QA Zero-Shot vs. Fine-Tuned T4 GPU deney raporu ve istatistiksel anlamlılık |
+| [docs/FAZ3_NER_KULLANIM_REHBERI.md](docs/FAZ3_NER_KULLANIM_REHBERI.md) | Faz 3 NER eğitim, değerlendirme ve çıkarım kılavuzu |
+| [docs/API_SOZLESMESI_FAZ5_FAZ6.md](docs/API_SOZLESMESI_FAZ5_FAZ6.md) | Faz 5 – Faz 6 ortak JSON veri şeması ve HTTP API sözleşmesi |
+| [docs/NER_ETIKETLEME_REHBERI.md](docs/NER_ETIKETLEME_REHBERI.md) | 8 hukuki varlık sınıfı için BIO etiketleme kuralları |
