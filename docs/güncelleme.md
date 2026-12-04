@@ -31,10 +31,7 @@ Bu belge, Faz 3 ve Faz 4 teknik denetimi sonrasında **tamamlanmış** işlerin 
 
 ### B. Faz 4 — QA Colab T4 Eğitimi ve Raporlama (Yüksek Öncelik / DoD)
 - [x] **Colab T4 GPU eğitimini tamamla:** `notebooks/faz4_qa_colab_egitim.ipynb` defteri `main` dalından çalıştırıldı (`Tesla T4`, `141.67 sn`, `n=103` %100 gerçek test: Zero-Shot `EM %33.01 / F1 %53.47` → Fine-Tuned **`EM %74.76 / F1 %83.26`**, `No-Answer %100.00`, `p = 1.85e-9`) ve Google Drive'a yedeklendi.
-- [ ] **Eğitilmiş QA modelini yerelde doğrula:** Drive'daki `qa_legal` klasörünü `checkpoints/qa_legal/` altına indirip gerçek sözleşme üzerinde test et:
-  ```powershell
-  .\.venv\Scripts\python.exe -m src.models.qa --input data\raw\kira_ornek_01_temiz.txt --audit --model-path checkpoints\qa_legal
-  ```
+- [x] **Eğitilmiş QA modelini yerelde doğrula:** Drive'daki güncel `qa_legal` klasörü `checkpoints/qa_legal/` altına çıkarıldı (`420.5 MB`, ara `optimizer.pt` dosyaları ayıklandı) ve FastAPI `/health` (`qa_loaded: true`, `qa_mode: "transformer"`), `/analyze` (`kira_ornek_01_temiz.txt`: `10/12` doğru yanıt, `kira_q09`/`kira_q11` sıfır halüsinasyon) ve `/ask` (`15 gün`, `Madde 6`, `118–124`, `score: 1.0`) üzerinden canlı doğrulandı.
 - [x] **Kalıcı metrik kanıtını repoya ekle:** Colab'da oluşan `eval_metrics.json` dosyası `reports/faz4_qa_eval_metrics.json` olarak repoya kaydedildi.
 - [x] **`docs/FAZ4_QA_DENEY_SONUCLARI.md` dosyasını güncelle:** Yeni Colab T4 GPU sonuçları (`overall`, `has_answer`, `no_answer`, zero-shot baseline vs. fine-tuned, %95 Wilson GA, anlamlılık testi ve kalibre edilen eşik `8.9259`) işlendi.
 

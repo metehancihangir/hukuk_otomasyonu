@@ -5,7 +5,7 @@ rules:
     contract_types: ["all"]
     base_score: 85
     patterns:
-      - "(?:herhangi\\s+bir\\s+(?:gerekçe|sebep|neden)\\s+göstermeksizin|sebep\\s+bildirmeksizin|bildirimsiz\\s+ve\\s+tazminatsız).{0,60}(?:tek\\s+taraflı\\s+)?(?:feshedebilir|fesih\\s+hakkı|son\\s+verebilir|sona\\s+erdirebilir)"
+      - "(?:herhangi\\s+bir\\s+(?:gerekçe|sebep|neden|bildirim)\\s+(?:göstermeksizin|olmaksızın)|sebep\\s+bildirmeksizin|bildirimsiz\\s+(?:ve\\s+tazminatsız\\s+)?derhal).{0,60}(?:tek\\s+taraflı\\s+)?(?:derhal\\s+)?(?:feshedebilir|fesih\\s+hakkı|son\\s+verebilir|sona\\s+erdirebilir)"
       - "tek\\s+taraflı\\s+olarak\\s+(?:derhal\\s+)?(?:ve\\s+tazminatsız\\s+)?(?:feshedebilir|sona\\s+erdirebilir)"
     explanation: "Haklı sebep veya bildirim süresi olmaksızın tek taraflı fesih yetkisi, karşı taraf açısından ağır hukuki belirsizlik ve dengesiz risk oluşturur."
 
@@ -54,8 +54,8 @@ rules:
     contract_types: ["kira"]
     base_score: 80
     patterns:
-      - "depozito(?:nun)?\\s+(?:hiçbir\\s+şartta\\s+|kesinlikle\\s+)?iade\\s+edilmeyece"
-      - "güvence\\s+bedeli(?:nin)?\\s+(?:irad\\s+kaydedilece|iade\\s+edilmeyece|yanacağı)"
+      - "depozito(?:nun)?\\b.{0,40}(?:hiçbir\\s+şartta\\s+|kesinlikle\\s+)?iade\\s+edilmeyece"
+      - "güvence\\s+bedeli(?:nin)?\\b.{0,40}(?:irad\\s+kaydedilece|iade\\s+edilmeyece|yanacağı)"
     explanation: "Güvence bedelinin (depozito) koşulsuz iade edilmeyeceği veya irad kaydedileceği yönündeki şartlar TBK m.342'ye aykırı ve kiracı aleyhine yüksek risklidir."
 
   - rule_id: kira_above_tufe_increase
