@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import re
+import warnings
 from pathlib import Path
 from typing import Any, Dict, List, Protocol, Sequence, Tuple, Union
 
@@ -71,7 +72,13 @@ class QAReader(Protocol):
 
 
 class TransformerQAReader:
-    """Hugging Face Extractive QA modeli üzerinde kaydırmalı pencere (sliding window) okuyucu."""
+    """Hugging Face Extractive QA modeli üzerinde kaydırmalı pencere (sliding window) okuyucu.
+
+    Aşama 4 hızlandırmaları:
+    - Uzunluk sıralı dinamik dolgulama (`padding=True` mini-batch bazında)
+    - Toplu çıkarım (`predict_batch`, varsayılan `batch_size=16`)
+    - CPU ortamında opsiyonel dinamik INT8 kuantizasyon (`quantize_int8=True`)
+    """
 
     def __init__(
         self,
@@ -84,6 +91,8 @@ class TransformerQAReader:
         n_best_size: int = 20,
         allow_unanswerable: bool = False,
         null_score_diff_threshold: float = 0.0,
+        batch_size: int = 16,
+        quantize_int8: bool = True,
         device: str | None = None,
     ) -> None:
         self.model = model
@@ -94,9 +103,29 @@ class TransformerQAReader:
         self.n_best_size = n_best_size
         self.allow_unanswerable = allow_unanswerable
         self.null_score_diff_threshold = null_score_diff_threshold
+        self.batch_size = max(1, int(batch_size))
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.is_quantized_int8 = False
         self.model.to(self.device)
         self.model.eval()
+        if quantize_int8 and self.device == "cpu":
+            self._apply_cpu_int8_quantization()
+
+    def _apply_cpu_int8_quantization(self) -> None:
+        """CPU çıkarımını hızlandırmak için dinamik INT8 kuantizasyonu güvenle uygular."""
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", DeprecationWarning)
+                warnings.simplefilter("ignore", UserWarning)
+                self.model = torch.ao.quantization.quantize_dynamic(
+                    self.model,
+                    {torch.nn.Linear},
+                    dtype=torch.qint8,
+                )
+            self.model.eval()
+            self.is_quantized_int8 = True
+        except Exception:
+            self.is_quantized_int8 = False
 
     @classmethod
     def from_pretrained(
@@ -108,6 +137,8 @@ class TransformerQAReader:
         max_answer_length: int = 40,
         allow_unanswerable: bool = True,
         null_score_diff_threshold: float | None = None,
+        batch_size: int = 16,
+        quantize_int8: bool = True,
         device: str | None = None,
     ) -> "TransformerQAReader":
         import json
@@ -133,27 +164,100 @@ class TransformerQAReader:
             max_answer_length=max_answer_length,
             allow_unanswerable=allow_unanswerable,
             null_score_diff_threshold=resolved_threshold,
+            batch_size=batch_size,
+            quantize_int8=quantize_int8,
             device=device,
         )
 
-    def predict(self, question: str, context: str) -> Dict[str, Any]:
-        if not question.strip() or not context.strip():
-            return {"text": "", "score": 0.0, "char_start": None, "char_end": None}
+    def predict_batch(
+        self,
+        pairs: Sequence[Tuple[str, str]],
+        *,
+        batch_size: int | None = None,
+    ) -> List[Dict[str, Any]]:
+        """Birden fazla `(soru, bağlam)` çiftini uzunluk sıralı dinamik mini-batch ile yanıtlar."""
+        if not pairs:
+            return []
 
-        example = {"id": "single", "question": question, "context": context}
-        batch_inputs = {
-            "id": ["single"],
-            "question": [question],
-            "context": [context],
-        }
+        empty_res = {"text": "", "score": 0.0, "char_start": None, "char_end": None}
+        results: List[Dict[str, Any]] = [dict(empty_res) for _ in range(len(pairs))]
+
+        valid_indices: List[int] = []
+        examples: List[Dict[str, Any]] = []
+        ids_in: List[str] = []
+        questions_in: List[str] = []
+        contexts_in: List[str] = []
+
+        for idx, (question, context) in enumerate(pairs):
+            if question.strip() and context.strip():
+                ex_id = f"ex_{idx}"
+                valid_indices.append(idx)
+                ids_in.append(ex_id)
+                questions_in.append(question)
+                contexts_in.append(context)
+                examples.append({"id": ex_id, "question": question, "context": context})
+
+        if not valid_indices:
+            return results
+
         prepared = prepare_validation_features(
-            batch_inputs,
+            {"id": ids_in, "question": questions_in, "context": contexts_in},
             self.tokenizer,
             max_length=self.max_length,
             doc_stride=self.doc_stride,
+            padding=False,
         )
 
         num_windows = len(prepared["input_ids"])
+        if num_windows == 0:
+            return results
+
+        pad_token_id = getattr(self.tokenizer, "pad_token_id", 0)
+        if pad_token_id is None:
+            pad_token_id = 0
+        has_token_type_ids = "token_type_ids" in prepared
+
+        # Pencereleri uzunluğa göre sıralayarak her mini-batch'te minimum padding kullan
+        order = sorted(range(num_windows), key=lambda i: len(prepared["input_ids"][i]))
+        eff_bs = max(1, int(batch_size or self.batch_size))
+
+        start_logits_all: List[List[float]] = [[] for _ in range(num_windows)]
+        end_logits_all: List[List[float]] = [[] for _ in range(num_windows)]
+
+        with torch.inference_mode():
+            for chunk_start in range(0, num_windows, eff_bs):
+                chunk_indices = order[chunk_start : chunk_start + eff_bs]
+                max_len_chunk = max(len(prepared["input_ids"][i]) for i in chunk_indices)
+
+                padded_ids: List[List[int]] = []
+                padded_mask: List[List[int]] = []
+                padded_ttids: List[List[int]] = []
+                for i in chunk_indices:
+                    seq_ids = prepared["input_ids"][i]
+                    seq_mask = prepared["attention_mask"][i]
+                    pad_len = max_len_chunk - len(seq_ids)
+                    padded_ids.append(seq_ids + [pad_token_id] * pad_len)
+                    padded_mask.append(seq_mask + [0] * pad_len)
+                    if has_token_type_ids:
+                        padded_ttids.append(prepared["token_type_ids"][i] + [0] * pad_len)
+
+                model_kwargs: Dict[str, torch.Tensor] = {
+                    "input_ids": torch.tensor(padded_ids, dtype=torch.long, device=self.device),
+                    "attention_mask": torch.tensor(padded_mask, dtype=torch.long, device=self.device),
+                }
+                if has_token_type_ids:
+                    model_kwargs["token_type_ids"] = torch.tensor(
+                        padded_ttids, dtype=torch.long, device=self.device
+                    )
+
+                outputs = self.model(**model_kwargs)
+                s_batch = outputs.start_logits.detach().cpu().tolist()
+                e_batch = outputs.end_logits.detach().cpu().tolist()
+                for local_k, orig_i in enumerate(chunk_indices):
+                    orig_len = len(prepared["input_ids"][orig_i])
+                    start_logits_all[orig_i] = s_batch[local_k][:orig_len]
+                    end_logits_all[orig_i] = e_batch[local_k][:orig_len]
+
         features_meta: List[Dict[str, Any]] = [
             {
                 "example_id": prepared["example_id"][i],
@@ -162,33 +266,25 @@ class TransformerQAReader:
             for i in range(num_windows)
         ]
 
-        model_kwargs: Dict[str, torch.Tensor] = {
-            "input_ids": torch.tensor(prepared["input_ids"], dtype=torch.long, device=self.device),
-            "attention_mask": torch.tensor(
-                prepared["attention_mask"], dtype=torch.long, device=self.device
-            ),
-        }
-        if "token_type_ids" in prepared:
-            model_kwargs["token_type_ids"] = torch.tensor(
-                prepared["token_type_ids"], dtype=torch.long, device=self.device
-            )
-
-        with torch.no_grad():
-            outputs = self.model(**model_kwargs)
-            start_logits = outputs.start_logits.detach().cpu().tolist()
-            end_logits = outputs.end_logits.detach().cpu().tolist()
-
         decoded = postprocess_qa_predictions(
-            examples=[example],
+            examples=examples,
             features=features_meta,
-            start_logits_list=start_logits,
-            end_logits_list=end_logits,
+            start_logits_list=start_logits_all,
+            end_logits_list=end_logits_all,
             n_best_size=self.n_best_size,
             max_answer_length=self.max_answer_length,
             allow_unanswerable=self.allow_unanswerable,
             null_score_diff_threshold=self.null_score_diff_threshold,
         )
-        return decoded["single"]
+
+        for idx in valid_indices:
+            results[idx] = decoded.get(f"ex_{idx}", dict(empty_res))
+        return results
+
+    def predict(self, question: str, context: str) -> Dict[str, Any]:
+        if not question.strip() or not context.strip():
+            return {"text": "", "score": 0.0, "char_start": None, "char_end": None}
+        return self.predict_batch([(question, context)])[0]
 
 
 class HeuristicQAReader:
@@ -454,6 +550,9 @@ class LegalQAService:
         doc_stride: int = 128,
         allow_unanswerable: bool = True,
         null_score_diff_threshold: float | None = None,
+        batch_size: int = 16,
+        quantize_int8: bool = True,
+        use_hybrid_retriever: bool = True,
         device: str | None = None,
     ) -> "LegalQAService":
         """Eğitilmiş Hugging Face / yerel checkpoint ile QA servisini başlatır."""
@@ -463,9 +562,115 @@ class LegalQAService:
             doc_stride=doc_stride,
             allow_unanswerable=allow_unanswerable,
             null_score_diff_threshold=null_score_diff_threshold,
+            batch_size=batch_size,
+            quantize_int8=quantize_int8,
             device=device,
         )
-        return cls(reader=reader)
+        retriever = (
+            ClauseRetriever.with_dense_reranker(local_files_only=True, quantize_int8=quantize_int8)
+            if use_hybrid_retriever
+            else ClauseRetriever()
+        )
+        return cls(reader=reader, retriever=retriever)
+
+    def answer_questions_batch(
+        self,
+        questions: Sequence[str],
+        contract: ContractInput,
+        *,
+        top_k_clauses: int = 3,
+        min_score: float = 0.05,
+    ) -> List[QAAnswer]:
+        """Birden fazla soruyu aynı sözleşme üzerinde tek toplu çıkarım çağrısıyla yanıtlar."""
+        if not questions:
+            return []
+
+        clauses, doc_text = _normalize_clauses(contract)
+        if not clauses:
+            return [
+                QAAnswer(question=q, answer="", score=0.0, is_found=False)
+                for q in questions
+            ]
+
+        # 1. Her soru için ilgili maddeleri getir ve tüm (soru, madde) çiftlerini topla
+        per_q_candidates: List[Tuple[str, List[Any], float]] = []
+        flat_pairs: List[Tuple[str, str]] = []
+        pair_slices: List[Tuple[int, int]] = []
+
+        for question in questions:
+            if not question.strip():
+                per_q_candidates.append((question, [], 0.0))
+                pair_slices.append((len(flat_pairs), len(flat_pairs)))
+                continue
+            retrieved = self.retriever.retrieve(question, clauses, top_k=top_k_clauses)
+            non_empty = [r for r in retrieved if r.clause.metin.strip()]
+            max_ret_score = max((r.score for r in non_empty), default=0.0)
+            start_idx = len(flat_pairs)
+            for item in non_empty:
+                flat_pairs.append((question, item.clause.metin))
+            end_idx = len(flat_pairs)
+            per_q_candidates.append((question, non_empty, max_ret_score))
+            pair_slices.append((start_idx, end_idx))
+
+        # 2. Tüm (soru, madde) çiftlerini toplu çıkarımla (veya yedek tekil predict ile) çalıştır
+        if flat_pairs:
+            predict_batch_fn = getattr(self.reader, "predict_batch", None)
+            if callable(predict_batch_fn):
+                flat_preds = predict_batch_fn(flat_pairs)
+            else:
+                flat_preds = [self.reader.predict(q, ctx) for q, ctx in flat_pairs]
+        else:
+            flat_preds = []
+
+        # 3. Her soru için en yüksek bileşik skorlu yanıtı seç
+        answers_out: List[QAAnswer] = []
+        for (question, non_empty, max_ret_score), (s_idx, e_idx) in zip(per_q_candidates, pair_slices):
+            preds = flat_preds[s_idx:e_idx]
+            best_answer: QAAnswer | None = None
+            best_combined = float("-inf")
+
+            for item, pred in zip(non_empty, preds):
+                clause = item.clause
+                ans_text = str(pred.get("text") or "").strip()
+                reader_score = float(pred.get("score") or 0.0)
+                char_start = pred.get("char_start")
+                char_end = pred.get("char_end")
+
+                if not ans_text or reader_score < min_score or pred.get("is_unanswerable"):
+                    continue
+
+                norm_ret = (item.score / max_ret_score) if max_ret_score > 0 else 0.0
+                if "null_score_diff" in pred and math.isfinite(float(pred["null_score_diff"])):
+                    calibrated_reader = _sigmoid(float(pred["null_score_diff"]))
+                    combined = (0.75 * calibrated_reader) + (0.25 * norm_ret)
+                else:
+                    combined = (0.70 * reader_score) + (0.30 * norm_ret)
+
+                if combined > best_combined:
+                    best_combined = combined
+                    doc_start, doc_end = _resolve_doc_offsets(clause, doc_text, char_start, char_end)
+                    best_answer = QAAnswer(
+                        question=question,
+                        answer=ans_text,
+                        score=round(reader_score, 4),
+                        char_start=int(char_start) if char_start is not None else None,
+                        char_end=int(char_end) if char_end is not None else None,
+                        doc_char_start=doc_start,
+                        doc_char_end=doc_end,
+                        madde_no=clause.madde_no,
+                        madde_baslik=clause.baslik,
+                        context_snippet=_build_snippet(clause.metin, char_start, char_end),
+                        is_found=True,
+                    )
+
+            if best_answer is None:
+                answers_out.append(
+                    QAAnswer(question=question, answer="", score=0.0, is_found=False)
+                )
+            else:
+                answers_out.append(best_answer)
+
+        return answers_out
 
     def answer_question(
         self,
@@ -476,67 +681,9 @@ class LegalQAService:
         min_score: float = 0.05,
     ) -> QAAnswer:
         """Sözleşme üzerinde soruya en uygun madde ve karakter aralığıyla yanıt üretir."""
-        clauses, doc_text = _normalize_clauses(contract)
-        if not question.strip() or not clauses:
-            return QAAnswer(
-                question=question,
-                answer="",
-                score=0.0,
-                is_found=False,
-            )
-
-        retrieved = self.retriever.retrieve(question, clauses, top_k=top_k_clauses)
-        max_ret_score = max((r.score for r in retrieved), default=0.0)
-
-        best_answer: QAAnswer | None = None
-        best_combined = float("-inf")
-
-        for item in retrieved:
-            clause = item.clause
-            if not clause.metin.strip():
-                continue
-
-            pred = self.reader.predict(question, clause.metin)
-            ans_text = str(pred.get("text") or "").strip()
-            reader_score = float(pred.get("score") or 0.0)
-            char_start = pred.get("char_start")
-            char_end = pred.get("char_end")
-
-            if not ans_text or reader_score < min_score or pred.get("is_unanswerable"):
-                continue
-
-            norm_ret = (item.score / max_ret_score) if max_ret_score > 0 else 0.0
-            # TransformerQAReader çıktısında maddeler arası karşılaştırılabilir
-            # `null_score_diff` (raw_span_logit - cls_null_logit) kullan;
-            # aksi halde (HeuristicQAReader) doğrudan kural skorunu kullan.
-            if "null_score_diff" in pred and math.isfinite(float(pred["null_score_diff"])):
-                calibrated_reader = _sigmoid(float(pred["null_score_diff"]))
-                combined = (0.75 * calibrated_reader) + (0.25 * norm_ret)
-            else:
-                combined = (0.70 * reader_score) + (0.30 * norm_ret)
-
-            if combined > best_combined:
-                best_combined = combined
-                doc_start, doc_end = _resolve_doc_offsets(clause, doc_text, char_start, char_end)
-                best_answer = QAAnswer(
-                    question=question,
-                    answer=ans_text,
-                    score=round(reader_score, 4),
-                    char_start=int(char_start) if char_start is not None else None,
-                    char_end=int(char_end) if char_end is not None else None,
-                    doc_char_start=doc_start,
-                    doc_char_end=doc_end,
-                    madde_no=clause.madde_no,
-                    madde_baslik=clause.baslik,
-                    context_snippet=_build_snippet(clause.metin, char_start, char_end),
-                    is_found=True,
-                )
-
-        if best_answer is None:
-            return QAAnswer(
-                question=question,
-                answer="",
-                score=0.0,
-                is_found=False,
-            )
-        return best_answer
+        return self.answer_questions_batch(
+            [question],
+            contract,
+            top_k_clauses=top_k_clauses,
+            min_score=min_score,
+        )[0]

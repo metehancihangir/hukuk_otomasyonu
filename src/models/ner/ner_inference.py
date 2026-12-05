@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import warnings
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
@@ -245,6 +246,7 @@ class LegalNERPredictor:
         *,
         min_score: float = DEFAULT_MIN_SCORE,
         ignore_placeholders: bool = True,
+        quantize_int8: bool = True,
     ) -> None:
         self.model_dir = Path(model_dir)
         if not self.model_dir.exists():
@@ -259,6 +261,21 @@ class LegalNERPredictor:
         self.model = AutoModelForTokenClassification.from_pretrained(str(self.model_dir))
         self.model.to(self.device)
         self.model.eval()
+        self.is_quantized_int8 = False
+        if quantize_int8 and self.device.type == "cpu":
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", DeprecationWarning)
+                    warnings.simplefilter("ignore", UserWarning)
+                    self.model = torch.ao.quantization.quantize_dynamic(
+                        self.model,
+                        {torch.nn.Linear},
+                        dtype=torch.qint8,
+                    )
+                self.model.eval()
+                self.is_quantized_int8 = True
+            except Exception:
+                self.is_quantized_int8 = False
         self.id2label = {int(k): v for k, v in self.model.config.id2label.items()}
 
     def predict_text(
@@ -299,7 +316,7 @@ class LegalNERPredictor:
             word_ids = encoded.word_ids(batch_index=0)
             inputs = {k: v.to(self.device) for k, v in encoded.items()}
 
-            with torch.no_grad():
+            with torch.inference_mode():
                 logits = self.model(**inputs).logits[0]
                 probs = torch.softmax(logits, dim=-1)
                 pred_ids = torch.argmax(probs, dim=-1).tolist()

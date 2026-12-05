@@ -252,6 +252,7 @@ def prepare_validation_features(
     *,
     max_length: int = 512,
     doc_stride: int = 128,
+    padding: str | bool = "max_length",
 ) -> Dict[str, List[Any]]:
     """Doğrulama/çıkarım verisini sliding window + context offset haritasıyla hazırlar."""
     questions = [q.strip() for q in examples["question"]]
@@ -263,7 +264,7 @@ def prepare_validation_features(
         stride=doc_stride,
         return_overflowing_tokens=True,
         return_offsets_mapping=True,
-        padding="max_length",
+        padding=padding,
     )
 
     sample_mapping = tokenized.pop("overflow_to_sample_mapping")

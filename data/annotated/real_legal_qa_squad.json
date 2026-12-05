@@ -4634,6 +4634,696 @@
       "source": "synthetic"
     },
     {
+      "id": "synth_kvkk_party_01",
+      "title": "KVKK Taraf Örneği 1",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR\nİşbu kira sözleşmesi, Kiraya Veren [TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1] arasında İstanbul ilinde bulunan taşınmaz için akdedilmiştir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_01_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_01_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_01_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 88
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_02",
+      "title": "KVKK Taraf Örneği 2",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "1. TARAFLAR: Bir tarafta malik sıfatıyla Kiraya Veren [TARAF_KIRAYA_VEREN_1] (TCKN: [TC_KIMLIK_1]) ile diğer tarafta Kiracı [TARAF_KIRACI_1] aşağıda yazılı şartlarda anlaşmışlardır.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_02_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_02_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_02_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 124
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_03",
+      "title": "KVKK Taraf Örneği 3",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - SÖZLEŞMENİN TARAFLARI\nKiraya Veren: [TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]\nKira Bedeli: Aylık 25.000 TL olup [IBAN_1] hesabına ödenir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_03_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]",
+                  "answer_start": 46
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_03_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 46
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_03_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 77
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_04",
+      "title": "KVKK Taraf Örneği 4",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR\nİşbu gizlilik sözleşmesi, Bilgi Veren [TARAF_1] ile Bilgi Alan [TARAF_2] arasında İstanbul merkezli proje kapsamında imzalanmıştır.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_04_q1",
+              "question": "Gizlilik sözleşmesinin tarafları kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_1] ile Bilgi Alan [TARAF_2]",
+                  "answer_start": 57
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_04_q2",
+              "question": "Bilgi veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_1]",
+                  "answer_start": 57
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_04_q3",
+              "question": "Bilgi alan taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_2]",
+                  "answer_start": 82
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_05",
+      "title": "KVKK Taraf Örneği 5",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "1. TARAFLAR: Bir tarafta Bilgi Veren Anadolu Teknoloji A.Ş. ile diğer tarafta Bilgi Alan Kuzey Yazılım Ltd. Şti. arasında ticari sırların korunması amacıyla işbu NDA düzenlenmiştir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_05_q1",
+              "question": "Gizlilik sözleşmesinin tarafları kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Anadolu Teknoloji A.Ş. ile diğer tarafta Bilgi Alan Kuzey Yazılım Ltd. Şti.",
+                  "answer_start": 37
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_05_q2",
+              "question": "Bilgi veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Anadolu Teknoloji A.Ş.",
+                  "answer_start": 37
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_05_q3",
+              "question": "Bilgi alan taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kuzey Yazılım Ltd. Şti.",
+                  "answer_start": 89
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_06",
+      "title": "KVKK Taraf Örneği 6",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR\nİşbu kira sözleşmesi, Kiraya Veren [TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1] arasında Ankara ilinde bulunan taşınmaz için akdedilmiştir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_06_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_06_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_06_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 88
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_07",
+      "title": "KVKK Taraf Örneği 7",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "1. TARAFLAR: Bir tarafta malik sıfatıyla Kiraya Veren [TARAF_KIRAYA_VEREN_1] (TCKN: [TC_KIMLIK_1]) ile diğer tarafta Kiracı [TARAF_KIRACI_1] aşağıda yazılı şartlarda anlaşmışlardır.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_07_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_07_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_07_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 124
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_08",
+      "title": "KVKK Taraf Örneği 8",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - SÖZLEŞMENİN TARAFLARI\nKiraya Veren: [TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]\nKira Bedeli: Aylık 30.000 TL olup [IBAN_1] hesabına ödenir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_08_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]",
+                  "answer_start": 46
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_08_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 46
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_08_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 77
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_09",
+      "title": "KVKK Taraf Örneği 9",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR\nİşbu gizlilik sözleşmesi, Bilgi Veren [TARAF_1] ile Bilgi Alan [TARAF_2] arasında Ankara merkezli proje kapsamında imzalanmıştır.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_09_q1",
+              "question": "Gizlilik sözleşmesinin tarafları kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_1] ile Bilgi Alan [TARAF_2]",
+                  "answer_start": 57
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_09_q2",
+              "question": "Bilgi veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_1]",
+                  "answer_start": 57
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_09_q3",
+              "question": "Bilgi alan taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_2]",
+                  "answer_start": 82
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_10",
+      "title": "KVKK Taraf Örneği 10",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "1. TARAFLAR: Bir tarafta Bilgi Veren Başkent Bilişim A.Ş. ile diğer tarafta Bilgi Alan Ege Veri Sistemleri Ltd. Şti. arasında ticari sırların korunması amacıyla işbu NDA düzenlenmiştir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_10_q1",
+              "question": "Gizlilik sözleşmesinin tarafları kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Başkent Bilişim A.Ş. ile diğer tarafta Bilgi Alan Ege Veri Sistemleri Ltd. Şti.",
+                  "answer_start": 37
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_10_q2",
+              "question": "Bilgi veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Başkent Bilişim A.Ş.",
+                  "answer_start": 37
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_10_q3",
+              "question": "Bilgi alan taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Ege Veri Sistemleri Ltd. Şti.",
+                  "answer_start": 87
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_11",
+      "title": "KVKK Taraf Örneği 11",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR\nİşbu kira sözleşmesi, Kiraya Veren [TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1] arasında İzmir ilinde bulunan taşınmaz için akdedilmiştir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_11_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_11_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_11_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 88
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_12",
+      "title": "KVKK Taraf Örneği 12",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "1. TARAFLAR: Bir tarafta malik sıfatıyla Kiraya Veren [TARAF_KIRAYA_VEREN_1] (TCKN: [TC_KIMLIK_1]) ile diğer tarafta Kiracı [TARAF_KIRACI_1] aşağıda yazılı şartlarda anlaşmışlardır.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_12_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_12_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 54
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_12_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 124
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_13",
+      "title": "KVKK Taraf Örneği 13",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - SÖZLEŞMENİN TARAFLARI\nKiraya Veren: [TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]\nKira Bedeli: Aylık 18.500 TL olup [IBAN_1] hesabına ödenir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_13_q1",
+              "question": "Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]",
+                  "answer_start": 46
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_13_q2",
+              "question": "Kiraya veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRAYA_VEREN_1]",
+                  "answer_start": 46
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_13_q3",
+              "question": "Kiracı taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_KIRACI_1]",
+                  "answer_start": 77
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_14",
+      "title": "KVKK Taraf Örneği 14",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "MADDE 1 - TARAFLAR\nİşbu gizlilik sözleşmesi, Bilgi Veren [TARAF_1] ile Bilgi Alan [TARAF_2] arasında İzmir merkezli proje kapsamında imzalanmıştır.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_14_q1",
+              "question": "Gizlilik sözleşmesinin tarafları kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_1] ile Bilgi Alan [TARAF_2]",
+                  "answer_start": 57
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_14_q2",
+              "question": "Bilgi veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_1]",
+                  "answer_start": 57
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_14_q3",
+              "question": "Bilgi alan taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "[TARAF_2]",
+                  "answer_start": 82
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_kvkk_party_15",
+      "title": "KVKK Taraf Örneği 15",
+      "split": "train",
+      "source": "synthetic",
+      "paragraphs": [
+        {
+          "context": "1. TARAFLAR: Bir tarafta Bilgi Veren Marmara Ar-Ge A.Ş. ile diğer tarafta Bilgi Alan Boğaziçi Danışmanlık Ltd. Şti. arasında ticari sırların korunması amacıyla işbu NDA düzenlenmiştir.",
+          "qas": [
+            {
+              "id": "synth_kvkk_party_15_q1",
+              "question": "Gizlilik sözleşmesinin tarafları kimlerdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Marmara Ar-Ge A.Ş. ile diğer tarafta Bilgi Alan Boğaziçi Danışmanlık Ltd. Şti.",
+                  "answer_start": 37
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_15_q2",
+              "question": "Bilgi veren taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Marmara Ar-Ge A.Ş.",
+                  "answer_start": 37
+                }
+              ]
+            },
+            {
+              "id": "synth_kvkk_party_15_q3",
+              "question": "Bilgi alan taraf kimdir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Boğaziçi Danışmanlık Ltd. Şti.",
+                  "answer_start": 85
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "real_kira_01",
       "title": "KONUT KİRA SÖZLEŞMESİ (STANDART, BELİRLİ SÜRELİ)",
       "split": "test",
@@ -4648,7 +5338,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 1289
                 }
               ]
@@ -4725,7 +5415,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 65
                 }
               ]
@@ -4803,22 +5493,6 @@
           ]
         },
         {
-          "context": "Kiracı, kiralananı sözleşmeye uygun olarak özenle kullanmak; aynı binada oturanlara ve komşulara gerekli saygıyı göstermek; apartman yönetim planına ve kat malikleri kurulu kararlarına uymakla yükümlüdür.\nKiralananda yanıcı, patlayıcı, tehlikeli madde bulundurulamaz; ortak alanlar eşya depolamak için kullanılamaz.",
-          "qas": [
-            {
-              "id": "real_kira_01_m8_kira_purpose",
-              "question": "Madde 8 kapsamında: Kiralanan taşınmazın kullanım amacı nedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "depolamak için kullanılamaz",
-                  "answer_start": 287
-                }
-              ]
-            }
-          ]
-        },
-        {
           "context": "Gerçek kişiler arasında konut olarak kullanılmak üzere yapılan bu kira sözleşmesi, Damga Vergisi Kanunu’na ekli (2) sayılı tablo uyarınca damga vergisinden istisnadır. Sözleşmeye kefil eklenmesi hâlinde kefalet şerhi bakımından vergi durumu ayrıca değerlendirilir.",
           "qas": [
             {
@@ -4827,7 +5501,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 24
                 }
               ]
@@ -4851,7 +5525,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 849
                 }
               ]
@@ -4917,7 +5591,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 95
                 }
               ]
@@ -4984,7 +5658,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 760
                 }
               ]
@@ -5050,7 +5724,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 38
                 }
               ]
@@ -5314,17 +5988,6 @@
           "context": "ARSA VE AÇIK ALAN KİRA SÖZLEŞMESİ (ÇATISIZ TAŞINMAZ:\nOTOPARK, DEPOLAMA, KONTEYNER)\nSözleşme No: [ ] Düzenleme yeri ve tarihi: [İL], [GG.AA.YYYY]\nTaşınmaz\n[İL] ili, [İLÇE] ilçesi, [MAHALLE] mahallesi, [ ] ada [ ]\nparsel — [ ] m² — tapu niteliği: [arsa / tarla / bahçe]\nİmar durumu\n[Konut alanı / ticaret alanı / imarsız] — belediye imar durum belgesi Ek 1’de\nKiraya veren (malik)\n[AD SOYAD / UNVAN] — T.C./Vergi No: [ ] — Adres:\n[ ]\nKiracı\n[AD SOYAD / UNVAN] — T.C./Vergi No: [ ] — Adres:\n[ ]\nBaşlangıç tarihi ve süre\n[GG.AA.YYYY] — [iki (2)] yıl; sürenin sonunda kendiliğinden sona erer\nKira bedeli\nAylık [ ] TL / Yıllık [ ] TL — [aylık / üç aylık peşin] olarak [IBAN] hesabına\nGüvence bedeli\n[ ] TL\nKullanım amacı\n[Açık otopark işletmesi / konteyner depolama / açık malzeme stok sahası] — yapı yapılmaksızın\nTeslim durumu\nBoş, çevrili [/ çevrilmemiş], üzerinde yapı bulunmayan\nSÖZLEŞME HÜKÜMLERİ\nMadde 1 — Konu\nKiraya veren, yukarıda ada ve parseli yazılı çatısız taşınmazı, yalnızca [amaç] olarak ve üzerine kalıcı yapı yapılmaksızın kullanılmak üzere kiracıya kiralamıştır. Taraflar, bu kiralamanın konut ve çatılı işyeri kiralarına ilişkin hükümlere değil, kira sözleşmesinin genel hükümlerine tabi olduğunu bilmektedir.\nMadde 2 — Süre ve sona erme\nSözleşme [iki] yıl sürelidir ve sürenin sonunda bildirim gerekmeksizin kendiliğinden sona erer. Sürenin sonunda taraflar açık bir anlaşma olmaksızın kira ilişkisini sürdürürlerse sözleşme belirsiz süreli hâle gelir; bu durumda taraflardan her biri, altı aylık kira döneminin sonu için üç aylık fesih bildirim süresine uyarak sözleşmeyi feshedebilir. Taraflar, süre sonunda sözleşmeyi yazılı ek protokolle uzatabilir.\nMadde 3 — Kira bedeli, ödeme ve artış\nKira bedeli [aylık / üç aylık dönemler için peşin] olarak banka hesabına ödenir. Yenilenen her yılda kira bedeli, bir önceki yılın tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranında artırılır;\ntaraflar farklı bir oran ya da yöntemi de yazılı olarak kararlaştırabilir. Kiraya veren gerçek kişi ve kiracı vergi mükellefi ise kira ödemesinden gelir vergisi tevkifatı yapılır.\nMadde 4 — Yapı yasağı ve geçici tesisler\nKiracı, taşınmaz üzerinde kalıcı yapı, temel, betonarme zemin, duvar ve benzeri inşaat yapamaz; yapı ruhsatı gerektiren hiçbir iş yürütemez. Konteyner, prefabrik kulübe, seyyar bariyer, kamera direği ve aydınlatma gibi sökülüp götürülebilir geçici tesisler, kiraya verenin yazılı onayıyla ve Ek 2’deki yerleşim planına uygun olarak kurulabilir. Onaysız kurulan tesis, kiraya verenin yazılı uyarısından itibaren on beş gün içinde kaldırılır;\nkaldırılmazsa kiraya veren masrafı kiracıya ait olmak üzere kaldırtabilir.\n\nMadde 5 — İzinler ve ruhsatlar\nOtopark işletme ruhsatı, belediye ve ilgili kurum izinleri, çevre ve iş güvenliği yükümlülükleri kiracıya",
           "qas": [
             {
-              "id": "real_kira_07_p1_kira_purpose",
-              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "DEPOLAMA",
-                  "answer_start": 62
-                }
-              ]
-            },
-            {
               "id": "real_kira_07_p1_unans_1",
               "question": "Müteselsil kefilin azami kefalet tutarı kaç TL'dir?",
               "is_impossible": true,
@@ -5476,7 +6139,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 81
                 }
               ]
@@ -5671,22 +6334,6 @@
               "answers": []
             }
           ]
-        },
-        {
-          "context": "n hükümler dahilinde SOĞUK HAVA DEPO KİRA\nSÖZLEŞMESİ akdedilmiştir.\n\n1.\nBu kira sözleşmesinin süresi ......... olup, / / 20 tarihinde başlar. Taraflarca herhangi bir ihtar ve ihbarda bulunulmadığı takdirde aynı şartlarla aynı süre için uzatılmış sayılır. Kira sözleşmesinin süresi\nKİRACININ Faaliyetinin bitim tarihinde kendiliğinden sona erer.\n\n2.\nKiracı, hizmet bedellerine yansıyacak artış oranlarında olabilecek artışları şimdiden kabul eder.\n\n3.\nKiracı, kira bedelini Genel Şartlarda belirtilen şekilde ödemekle yükümlü olup, ödemediği takdirde ihbar yapılmaksızın, Türk Lirası bazında aylık % …. (Aylık enflasyon oranı) gecikme faizine tabi olur.\n\n4.\nKiracı, kiralanan işyerini faaliyet konusu dışında kullanamaz, hiçbir şekil ve surette başka gerçek ve tüzel kişilere devredemez, kiralayamaz, ortak alamaz, başkasının kullanıcı olarak işletmesine imkân tanıyamaz. Bu haller Kiraya Veren lehine tek taraflı Fesh sebebidir.\n\n5.\nKiracı, kiraladığı işyerinde Kiraya Verenin, izni olmaksızın hiçbir tadilat veya sabit iç dekorasyon yapamaz.\nKiracı, tadilat veya sabit iç dekorasyon izni verilmesi halinde Tarsus Ticaret Borsası’nın isteyeceği bilgi ve belgeleri temin etmek ve her türlü masrafı bizzat karşılamakla yükümlüdür.\n\n6.\nKiracı, kiraladığı alanda, her türlü temizlik, emniyet, sağlık ile yangın, sel, su baskınları, su atıkları, nem ve diğer tehlikelere karşı gerekli ve yeterli tedbirleri almakla, Tarsus Ticaret Borsası’nca çıkarılan ve Tarsus\nTicaret Borsası’nca gerekli görülen alanların düzeni, çalışma şekli ve usulü ile ilgili talimat ve emirlere uymakla sorumludur.Kiracı, emtianın evsafındaki değişmelerden, fireden, ve sair bozulmalardan ve böceklenmeden, hastalıklardan v.b. gibi zarar ziyandan tamamen sorumlu olup, odaların kullanımı ile her türlü idare, hak ve insiyatif ile tasarruf kiracıya aittir. Ayrıca, odaların ısısı ve rutubeti mal sahibi kiracı tarafından kendi serbest iradesi ile saptanarak koruma altına aldığı mallarda malların niteliğinden yitikli veya tüketilmez durumda olması halinde ortam ısısından, rutubet ve nemden değişime uğradığı savında bulunamayacağını da peşinen kabul eder ve üstlenir.Her türlü zarardan bizzat kendisinin sorumlu olduğunu ve Tarsus Ticaret\nBorsası’nın hiçbir sorumluluğu olmadığını, hiç bir şekilde zarar tanziminde bulunamayacağını, gayrikabilirücu kabul,beyan ve taahhüt eder.Bu konularda Tarsus Ticaret Borsası’nın hiç bir şekil ve surette sorumlu olmayacağını, sorumlu tutmayacağını peşine kabul ve taahhüt eder.Diğer bir durumda şöyle ki; Kiracı depolama ve muhafaza için getirdiği malı/ürünü ithal etti ise ve bunu beyan etmeden depolama ve muhafaza etmesi halinde doğacak bütün sorumluluklardan, ceza ve benzeri hususlardan dolayı Tarsus Ticaret Borsasını uğratacağı ve uğrayacağı tüm maddi ve manevi zararları ve cezaları",
-          "qas": [
-            {
-              "id": "real_kira_13_p2_kira_purpose",
-              "question": "Kiralanan taşınmazın kullanım amacı nedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "depolama ve muhafaza için",
-                  "answer_start": 2522
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -5751,7 +6398,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 715
                 }
               ]
@@ -5897,7 +6544,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 952
                 }
               ]
@@ -5941,7 +6588,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 28
                 }
               ]
@@ -6187,7 +6834,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 1264
                 }
               ]
@@ -6241,7 +6888,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 19
                 }
               ]
@@ -6366,7 +7013,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 1368
                 }
               ]
@@ -6467,7 +7114,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 710
                 }
               ]
@@ -6530,7 +7177,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "konut olarak",
+                  "text": "konut",
                   "answer_start": 399
                 }
               ]
@@ -6582,7 +7229,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "işyeri olarak",
+                  "text": "işyeri",
                   "answer_start": 1314
                 }
               ]
@@ -6631,7 +7278,7 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "işyeri olarak",
+                  "text": "işyeri",
                   "answer_start": 35
                 }
               ]
@@ -7211,38 +7858,6 @@
           ]
         },
         {
-          "context": " sarfedeceği tüm çabayı işbu sözleşme süresince değil, herhangi bir süreye bağlı olmaksızın süresiz şekilde korumak, saklamak, paylaşmamak yükümlülüğü altında olduklarını kabul beyan ve taahhüt ederler.\nBu Gizlilik Sözleşmesi, Taraflar arasındaki sözleşme görüşmeleri sırasında ya da taraflar arasında akdedilen ve/veya akdedilecek olan sözleşmelerin ve/veya ticari ilişkinin ifası kapsamında BİLGİ VEREN’in\nBİLGİ ALAN ile paylaştığı ya da BİLGİ ALAN’ın eriştiği Gizli Bilgilerin ve bunlara ait tüm belge ve kayıtların, elektronik olanlar dahil, BİLGİ ALAN, BİLGİ ALAN’ın ortakları, yöneticileri, personeli, temsilcileri, vekilleri, ve varsa alt yüklenicileri ve alt yüklenicilerinin personelleri tarafından korunması ve 3.şahıslara ifşa edilmemesi, aktarılmaması ve bunlarla sınırlı olmaksızın Gizli Bilgi’nin ve 6698 sayılı KVKK Kanunu kapsamında kişisel verilerin korunması amacıyla gerekli her türlü kayıt ve koşulların belirlenmesi için düzenlenmiştir.\n3. Tanımlar\nGizli Bilgi: BİLGİ VEREN’in BİLGİ ALAN tarafa teslim ettiği ya da ticari ilişki sırasında BİLGİ ALAN tarafından erişilen yazılı, basılı, sözlü, görsel olarak ve/veya elektronik, manyetik, mekanik v.b. veri depolama ve/veya aktarma alet, ekipman ve donanımı aracılığı ile açıkladığı, niteliği gereği “gizli” olan\n(sayılanlarla sınırlı olmamak üzere) çizimler, resimler, skeçler, modeller, fikirler, usuller, mühendislik önerileri, parça örnekleri, kalıplar, numuneler, taslak resimler, parça listesi, mühendislik bilgisi, parça bilgileri, ürün ve üretim bilgisi/programları, CAD Data, plan, dizayn, spesifikasyon, ölçü, formül, araştırma sonuçları, kodlar, şifreler, yazışmalar, mutabakatlar, projeksiyonlar, ürün ve ürün dönüşüm planları, iş planları, projeler, pazarlama programları, uygulamalar, yazılım ve uygulama kodları, güvenlik ayarları, şifreler, fotograf, prototip, ar-ge çalışmaları, endüstriyel tasarım, faydalı model, patent, marka haklarına tescil edilebilir mahiyetteki diğer her türlü “GİZLİ” kalması gereken bilgi.\nTicari Bilgi (Sır) : BİLGİ VEREN’in ticari işletmesine dair olarak kullandığı ticaret unvanı, işletme adı, markası, logosu, ekonomik durumu, her türlü satış geliri bilgisi, maliyet bilgisi, brüt ve net karlılık bilgisi, ticari defter bilgi ve kayıtları, personel sayısı, müşteri bilgileri, tedarikçi bilgileri, sipariş içerik ve adetleri, fiyatlandırmalar, üretim organizasyonu, iş planları, ticari koşullar ve benzeri her türlü “SÜRESİZ\nOLARAK GİZLİ KALMASI GEREKEN” bilgi.\nAzami Özen: BİLGİ ALAN Taraf’ın kendisinin “GİZLİ” nitelikteki bilgileri için gösterdiği özenle (her halükarda basiretli bir tacirin göstermesi gereken makul dikkat ve özen seviyesi üzerinde olmak üzere) aynı derecedeki özen demektir.\n4. Gizli/Ticari Bilginin Diğer Bilgilerle Birleşmesi Hali\nGizli/Ticari Bilgi’nin, Tarafl",
-          "qas": [
-            {
-              "id": "real_nda_01_p2_nda_kvkk",
-              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 826
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "BİLGİ ALAN, BİLGİ VEREN tarafından kendisine aktarılan ya da taraflar arasındaki bu Sözleşme ilişkisi nedeniyle sayılanlarla sınırlı olmaksızın eriştiği ad, soyad, iletişim bilgisi gibi kişisel verilere ilişkin olarak, a.Söz konusu kişisel verilere sadece sözleşme konusu hizmetlerin gerçekleştirilmesi amacıyla sınırlı olmak üzere erişim hak ve yetkisi bulunduğunu;\n\nb.Sözleşme konusu hizmetlerin gerçekleştirilmesi amacı dışında gerçek kişilere ilişkin verilere hiçbir şekilde erişmeyeceğini, söz konusu verileri aktarmayacağını vb.işleme faaliyetlerinde bulunmayacağını, personelinin bu anlamda fiillerinden sorumlu olduğunu,\n\nc.Söz konusu kişisel verilere ilişkin olarak hak sahibi gerçek kişilerden ya da Kişisel Verileri Koruma\nKurumu dahil 3.kişi konumundaki herhangi bir kurum ya da kuruluştan herhangi bir bilgi talebi gelmesi halinde her halükarda yanıt verilmeden evvel gerekli tedbirlerin alınmasını temin amacıyla\nBİLGİ VEREN’i konu hakkında derhal yazılı olarak bilgilendireceğini,\n\nd.Kişisel verilerin korunmasına ilişkin gerekli teknik ve idari tedbirlerin alınmasını da içerecek şekilde başta 6698 sayılı KVKK olmak üzere konu hakkında çıkartılan yönetmelikler, tebliğler dahil tüm ikincil mevzuata ve Kişisel Verileri Koruma Kurumu kararlarına uyacağını aksi davranış nedeniyle BİLGİ\nVEREN’in herhangi bir ceza ya da yaptırıma maruz kalması halinde kendisine rücu edileceğini kabul, beyan ve taahhüt eder.",
-          "qas": [
-            {
-              "id": "real_nda_01_m9_nda_kvkk",
-              "question": "Madde 9 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 1122
-                }
-              ]
-            }
-          ]
-        },
-        {
           "context": "10.1. Taraflardan hiçbiri, diğer Taraf’ın önceden yazılı izni olmaksızın, bu Sözleşme’deki hak ve yükümlülüklerini devir veya temlik edemez.\n\n10.2. Sözleşme’den doğan hak ve yetkilerin kısmen veya tamamen kullanılmaması, geç kullanılması veya bu Sözleşme’nin herhangi bir hükmünün ihlal edildiğinin ileri sürülmemiş olması veya sayılan bir haklı sebep nedeniyle fesih hakkının kullanılmamış olması ya da bu konuda yapılan feragat, takip eden ihlallerde, ilgili tarafın Sözleşme’den doğan haklarını ileri sürmekten feragati şeklinde yorumlanamaz veya ihlal edilen hükmün geçerliliğini herhangi bir biçimde etkilemez.\nYazılı olmayan ve haklarından feragat eden Tarafça imzalanmayan feragatler geçerli olmayacaktır.\n\n10.3. Taraflar işbu Sözleşme’nin uygulanmasından dolayı meydana gelebilecek bütün uyuşmazlıkları öncelikle sulh yolu ile çözmeye çalışacaklarını kabul, beyan ve taahhüt ederler. Sulh görüşmelerinin Taraflardan birinin ilk görüşme talebinden itibaren 1 (bir) ay içerisinde başlamaması, yine bu süre içerisinde olumlu veya olumsuz olarak sonuçlandırılamaması veya olumsuz sonuçlanması halinde başarısız olduğu kabul edilir.\n\nİşbu sözleşmenin, eklerinin ve ayrılmaz parçalarının uygulanmasından ve yorumlanmasından doğan ve sulh ile çözülemeyen tüm uyuşmazlıklar, İstanbul Tahkim Merkezi (ISTAC) Tahkim\nKuralları uyarınca nihai olarak tahkim yoluyla ISTAC nezdinde çözümlenecektir. Tahkim dili\nTürkçe olacaktır. Tahkim yeri İstanbul/Türkiye’dir. Uyuşmazlığın esasına Türk hukuku uygulanacaktır.\n\nHakem Sayısı, uyuşmazlığa göre ISTAC Kurallarında öngörüldüğü şekilde uygulanacaktır. Taraflar gerektiğinde ISTAC Acil Durum Hakem Kuralları uyarınca ihtiyati tedbir talep edebilir.",
           "qas": [
             {
@@ -7544,17 +8159,6 @@
                   "answer_start": 1131
                 }
               ]
-            },
-            {
-              "id": "real_nda_04_m2_nda_kvkk",
-              "question": "Madde 2 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 717
-                }
-              ]
             }
           ]
         },
@@ -7580,22 +8184,6 @@
                 {
                   "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
                   "answer_start": 850
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "6.1. İşlemler ve işbu Sözleşme hükümleri ve gerçekleşecek görüşmelerin içerikleri kesinlikle gizli tutulacaktır.\n6.2. Umuma yapılacak ilanlara yönelik olarak ilgili Taraflar karşılıklı olarak karar verecektir.\n6.3 Kişisel veriler KVKK madde 12’ye uygun şartlarda işlenecek ve bu kişisel veriler mevzuata uygun şekilde korunup, saklanacaktır.",
-          "qas": [
-            {
-              "id": "real_nda_04_m6_nda_kvkk",
-              "question": "Madde 6 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 230
                 }
               ]
             }
@@ -7672,8 +8260,8 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "KVKK",
-                  "answer_start": 1551
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 1627
                 }
               ]
             },
@@ -7721,8 +8309,8 @@
               "is_impossible": false,
               "answers": [
                 {
-                  "text": "KVKK",
-                  "answer_start": 615
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 691
                 }
               ]
             }
@@ -8295,54 +8883,6 @@
                 {
                   "text": "6698 sayılı Kişisel Verilerin Korunması\nKanunu",
                   "answer_start": 879
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "5.1. Taraflardan her biri, işbu Sözleşme tarafından kendilerine yüklenen yükümlülüklerden herhangi birinin ihlali halinde, Gizli Bilginin iade edilmesine rağmen diğer tarafın sırf yukarıda bahsedilen yükümlülüklerin ihlal edilmesi sebebiyle önemli bir zarara uğrayabileceğini kabul eder. Bu sebeple, taraflardan her biri diğer tarafın uğradığı böyle bir zararı kusuru oranında tazmin edeceğini taahhüt eder.\n5.2 Taraflardan her biri, Gizliliğe yönelik her tür tehdidi önleme veya devam eden gizliliğin bilgiyi alan tarafça ihlalini hukuki yollarla durdurma hakkına sahip olduklarını ve ihlalde bulunan taraf aleyhine karar elde edilmesi durumunda, söz konusu taraf diğer tarafın avukatlık ücreti de dâhil olmak üzere yargılama masraf ve giderlerini tazmin edeceğini kabul eder.\n5.3 KVKK uyarınca da kişisel veriyi elinde bulunduran veri sorumlusu bu verilerin korunmasında gerekli özeni göstermekle yükümlüdür. Aksi takdirde zarara uğrayan tarafın bu zararlarını tazmin etmekle yükümlüdür.",
-          "qas": [
-            {
-              "id": "real_nda_13_m5_nda_kvkk",
-              "question": "Madde 5 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 782
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "6.1. İşlemler ve işbu Sözleşme hükümleri ve gerçekleşecek görüşmelerin içerikleri kesinlikle gizli tutulacaktır.\n6.2. Umuma yapılacak ilanlara yönelik olarak ilgili Taraflar karşılıklı olarak karar verecektir.\n6.3 Taraflar kişisel verileri KVKK madde 12’ye uygun olarak hukuka aykırı olarak işlenmesini ve erişilmesini önleyerek bu kişisel verilerin muhafazasını mevzuata uygun şekilde koruyup, saklayacaktır. Bununla beraber veri sorumlusu, aydınlatma yükümlülüğü ve açık rıza çerçevesinde belirtilen şekillerle kişisel verileri işleyebilecektir.",
-          "qas": [
-            {
-              "id": "real_nda_13_m6_nda_kvkk",
-              "question": "Madde 6 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 240
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "7.1. İşbu Sözleşme yukarıda belirtilen imza tarihinde yürürlüğe girecektir. Taraflar birbirlerinin\n“Gizli Bilgilerini”, iş bu sözleşmenin konusunu oluşturan iş sona ermiş olsa dahi, süresiz gizli tutmakla yükümlü olduğunu kabul ve beyan etmiştir.\n\nBu Sözleşme burada belirtildiği üzere feshedildiği veya sona erdiği takdirde, bilgiyi açan\nTarafa ait olan ve diğer Tarafın elinde bulunan tüm bilgiler ve belgelerin kopyaları, bilgiyi açan Tarafın talebi halinde iade edilecek veya imha edilecektir.\nKVKK madde 7 uyarınca da veri sorumlusu, kişisel verilerin işlenme sebebi ortadan kalktığında bu verileri silecek, yok edecek ya da anonim hale getirecektir.",
-          "qas": [
-            {
-              "id": "real_nda_13_m7_nda_kvkk",
-              "question": "Madde 7 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 498
                 }
               ]
             }
@@ -9082,38 +9622,6 @@
               "answers": []
             }
           ]
-        },
-        {
-          "context": "Kişisel veriler, KVKK Madde 8 ve Madde 9’da öngörülen koşulların gerçekleşmesi durumunda üçüncü kişilere aktarılabilir. Üyelerin e-posta ve/veya telefon numarası, tekilleştirme ve eşleştirme yapılması amacıyla yurtdışı 3. Kişilerle paylaşılabilmektedir.\nSiteye üye olmayan çevrimiçi ziyaretçilerin anonim nitelikteki bilgileri, site kullanım alışkanlıkları ilkeler ile toplanmakta paylaşılabilmektedir.\n\n8.2) Kişisel Verilerin Aktarıldığı Üçüncü Kişiler ve Aktarılma Amaçları\nKişisel verileriniz aşağıda sıralanan veri konusu kişi gruplarına aktarılabilir:\nCovtex feizy nin iş ortaklarına, geliştiricilerine (İlgili Geliştiriciler), iştiraklerine, hissedarlarına,\nHukuken yetkili kamu kurum ve kuruluşlarına,\nHukuken yetkili özel hukuk kişilerine.\nAktarımda bulunulan yukarıda belirtilen kişilerin kapsamı ve veri aktarım amaçları aşağıda yer almaktadır.",
-          "qas": [
-            {
-              "id": "real_nda_22_m8.1_nda_kvkk",
-              "question": "Madde 8.1 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 17
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "Kişisel verilere ilişkin olarak kişi gruplarının kullanabileceği haklar KVKK Madde 11’de yer\nalmakta olup, aşağıdaki gibidir:\n-Kişisel veri işlenip işlenmediğini öğrenme,\n-Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,\n-Kişisel verileri işlenmişse buna ilişkin bilgi talep etme,\n-Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme,\n-Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,\n-İlgili mevzuatta öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme,\n-(d) ve (e) bentleri uyarınca yapılan işlemlerin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,\n-İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme,\n-Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme.\n10.2) Kişisel Verilere İlişkin Hakların Kullanılmasına İlişkin Esaslar\nKişisel verilere ilişkin hakları kullanmak için Covtex Feizy kullanıcıları, üye olurken sisteme kaydettikleri e-posta adresleri üzerinden kisiselverilerim [EPOSTA_1] adresine gönderecekleri e-posta ile başvuru yapabileceklerdir.",
-          "qas": [
-            {
-              "id": "real_nda_22_m10.1_nda_kvkk",
-              "question": "Madde 10.1 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 72
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -9157,17 +9665,6 @@
               ]
             },
             {
-              "id": "real_nda_24_p1_nda_kvkk",
-              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 706
-                }
-              ]
-            },
-            {
               "id": "real_nda_24_p1_unans_1",
               "question": "Sözleşmede aylık kira bedeli kaç TL olarak belirlenmiştir?",
               "is_impossible": true,
@@ -9181,6 +9678,17 @@
             {
               "id": "real_nda_24_p4_gov_law",
               "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 1735
+                }
+              ]
+            },
+            {
+              "id": "real_nda_24_p4_nda_kvkk",
+              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
               "is_impossible": false,
               "answers": [
                 {
@@ -9225,53 +9733,10 @@
               ]
             },
             {
-              "id": "real_nda_25_p1_nda_kvkk",
-              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 922
-                }
-              ]
-            },
-            {
               "id": "real_nda_25_p1_unans_1",
               "question": "Rekabet yasağı süresi sözleşme bitiminden sonra kaç yıl sürer?",
               "is_impossible": true,
               "answers": []
-            }
-          ]
-        },
-        {
-          "context": "- Danışman, gizli bilgileri yalnızca hizmet amacıyla kullanır.\n- Gizli bilgiler önceden yazılı izin olmaksızın üçüncü kişilere açıklanamaz.\n- KVKK kapsamında gerekli teknik ve idari tedbirler alınacaktır.",
-          "qas": [
-            {
-              "id": "real_nda_25_m3_nda_kvkk",
-              "question": "Madde 3 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 142
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "context": "Sözleşmenin ihlali halinde, zarar gören taraf her türlü zararın tazminini talep edebilir.\nKVKK ihlallerinde sorumluluk ihlali yapan tarafa aittir.",
-          "qas": [
-            {
-              "id": "real_nda_25_m6_nda_kvkk",
-              "question": "Madde 6 kapsamında: Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 90
-                }
-              ]
             }
           ]
         },
@@ -9648,17 +10113,6 @@
         {
           "context": "KİŞİSEL VERİLERİN KORUNMASINA DAİR GİZLİLİK SÖZLEŞMESİ\nİş bu sözleşme Turhan Çelik Endüstriyel Mutfak Ekipmanları San. ve Tic. A.Ş. ile …………..…………….………………………………… arasında ….../……/…….. tarihinde yürürlüğe girmek üzere yapılmıştır.\nTaraflar, kurmuş oldukları iş ilişkisi (ticari ve/veya hizmet ilişkisi) gereğince yazılı, sözlü ya da elektronik ortamda bilgi alışverişinde bulunacaklarından, iş bu “Kişisel Verilerin Korunmasına Dair Gizlilik Sözleşmesi”nin imzalanması hususunda mutabakata varmışlardır.\nBuna göre;\na) Taraflar birbirleri arasında aktarılan kişisel verileri, 6698 Sayılı Kişisel Verilerin Korunması Hakkında Kanun’da (KVKK) öngörülen veri işlemeye ilişkin ilkelere ve işlenme şartlarına uygun olarak işleyeceklerdir. Taraflar, birbirlerine aktardıkları kişisel verilere ilişkin olarak; KVKK md. 10 uyarınca veri sahibini bilgilendirmek, md. 11 uyarınca kişisel verileri üzerindeki haklarını kullanmalarını temin etmek ve KVKK md. 5 uyarınca gerekli olan durumlarda açık rızalarını almakla yükümlüdürler. Taraflar bu yükümlülüklerini yerine getirmemelerinden kaynaklanacak her türlü zarardan sorumlu olacaklardır. Özellikle KVKK gereği aydınlatma ödevinin yerine getirilmemesi dolayısıyla söz konusu olacak idari para cezasından bu ödevini yerine getirmeyen taraf sorumlu olacaktır. Mevzu bahis yükümlülüklerin yerine getirilmemesi nedeniyle ilgili kişinin zararını tazmin eden taraf, diğer tarafa rücu edecektir.\nb) Taraflar birbirleri arasında aktarılan kişisel verileri, KVKK md. 7 uyarınca yasal olarak öngörülen süreler ve işleme amacının gerekli kıldığı süreler boyunca muhafaza edeceklerdir. Kişisel veriler içeren her türlü materyal, taraflar arasındaki ticari ilişkinin ya da iş bu gizlilik sözleşmesinin sona ermesi halinde ve karşı tarafın yazılı ihtarı üzerine derhal bu bilgilerin ait olduğu tarafa iade edilir.\nc) Taraflar birbirlerine aktardıkları kişisel verileri, sadece işleme amacı doğrultusunda kullanmakla yükümlü olup, iş ilişkisinin gerektirdiği amaçlar haricinde herhangi bir amaçla kullanmayacaklarını ve bu cihetle bu verileri üçüncü kişi ve/veya kişiler ile paylaşmayacaklarını kabul, beyan ve taahhüt ederler. Söz konusu kişisel verilerin, bu verileri talep etmeye yetkili olan kamu kurum ve kuruluşları ile paylaşılması hali istisnadır.\nd) Taraflar birbirlerine aktardıkları kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, kişisel verilere hukuka aykırı olarak erişilmesini önlemek ve kişisel verilerin muhafazasını sağlamak amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü fiziki, teknik ve idari tedbirleri alacaklardır. Taraflar birbirlerine aktardıkları kişisel verilerin güvenliğini KVKK md.12 anlamında sağlayamamaları durumunda doğacak zarardan birbirlerine karşı sorumlu olacaktır.\ne) Taraflar, birbirlerine aktard",
           "qas": [
-            {
-              "id": "real_nda_32_p1_nda_kvkk",
-              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
-              "is_impossible": false,
-              "answers": [
-                {
-                  "text": "KVKK",
-                  "answer_start": 633
-                }
-              ]
-            },
             {
               "id": "real_nda_32_p1_unans_1",
               "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",

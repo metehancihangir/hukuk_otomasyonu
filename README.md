@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-BERTurk-EE4C2C?logo=pytorch&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend%20%2B%20Web%20UI-009688?logo=fastapi&logoColor=white)
-![Tests](https://img.shields.io/badge/Pytest-84%20Passed-16a34a?logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/Pytest-86%20Passed-16a34a?logo=pytest&logoColor=white)
 ![KVKK](https://img.shields.io/badge/KVKK-0%20PII%20Leakage-2563eb)
 
 Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`, `.docx`, `.txt`) otomatik olarak maddelere ayıran; ince ayarlı **BERTurk NER** ve **BERTurk Extractive QA** modellerini sembolik **kural, semantik benzerlik ve mantıksal çelişki motoruyla** birleştirerek açıklanabilir risk raporu (0–100), yan yana çelişki görünümü, serbest soru-cevap sohbeti ve HTML/PDF dışa aktarma sunan **hibrit yapay zeka** sistemidir.
@@ -20,7 +20,7 @@ Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`, `.docx`, `.txt
 | **Belge İşleme & OCR** | PDF (PyMuPDF + taranmış belge OCR fallback), DOCX ve TXT dosyalarından başlık + madde segmentasyonu | `src/parser/` |
 | **KVKK Anonimleştirme** | TCKN, VKN, IBAN, telefon, e-posta ve taraf bilgilerinin otomatik maskelenmesi (`0` sızıntı) | `src/data_prep/` |
 | **Türkçe Hukuk NER (8 Sınıf)** | `TARAF`, `TUTAR`, `TARIH`, `SURE`, `CEZAI_SART`, `YUKUMLULUK`, `YETKILI_MAHKEME`, `RISKLI_IFADE` | `src/models/ner/` |
-| **Uzun Belge Extractive QA** | BM25 Madde Bulucu + 512-token Sliding Window (`stride=128`) + kalibre edilmiş cevapsız soru eşiği (`8.9259`) | `src/models/qa/` |
+| **Uzun Belge Extractive QA** | Hibrit BM25 + Multilingual E5 RRF Retriever + Toplu Dinamik-Padding Sliding Window (`batch=16`, CPU INT8) + kalibre null eşik | `src/models/qa/` |
 | **Hibrit Risk & Çelişki Motoru** | Zorunlu eksik madde tespiti, TBK + NER hibrit risk skorlama (0–100) ve 5 kategoride mantıksal çelişki tespiti | `src/hybrid_engine/` |
 | **Web Arayüzü & Raporlama** | Risk renklendirmeli iki panelli arayüz, inline NER etiketleri, QA sohbeti ve çok sayfalı Türkçe PDF/HTML dışa aktarma | `src/api/`, `frontend/` |
 
@@ -35,8 +35,8 @@ flowchart TD
 
     API --> PARSER["Faz 2: Belge İşleme & Madde Segmentasyonu"]
     PARSER --> NER["Faz 3: BERTurk Hukuk NER\n(8 Varlık Sınıfı)"]
-    PARSER --> RET["Faz 4: BM25 Retriever\n(Recall@5: %90.91)"]
-    RET --> QA["Faz 4: BERTurk Extractive QA\n(Sliding Window + Null Eşik)"]
+    PARSER --> RET["Faz 4: Hibrit RRF Retriever\n(BM25 + E5, Recall@5: %92.59)"]
+    RET --> QA["Faz 4: BERTurk Extractive QA\n(Batched INT8 + Null Eşik)"]
 
     PARSER --> HYBRID["Faz 5: Hibrit Analiz Motoru"]
     NER --> HYBRID
@@ -66,9 +66,9 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 | Bileşen | Model / Yöntem | Test Seti | Precision | Recall | F1 / EM | Öne Çıkan Bulgu |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
 | **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU, sınıf ağırlıklı) | `81` kayıt (`20` görülmemiş gerçek belge) | %81.52 | %85.23 | **F1 %83.33** | `YUKUMLULUK` %82.54, `RISKLI_IFADE` %76.92, `SURE` %91.89, 8/8 sınıf |
-| **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `103` soru (`19` gerçek belge) | — | — | EM %33.01 / F1 %53.47 | İnce ayar öncesi referans |
-| **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`) | `103` soru (`80` cevaplı, `23` cevapsız) | — | — | **EM %74.76 / F1 %83.26** | **+41.75 EM** (`p = 1.85×10⁻⁹`), No-Answer **`%100.00`** |
-| **Faz 4 — BM25 Retriever** | `ClauseRetriever` | `110` gerçek çok-maddeli sorgu (`31` belge) | — | **R@5 %90.91** | MRR **0.6808** | `R@1 = %52.73`, `R@3 = %82.73` |
+| **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `129` soru (`20` görülmemiş gerçek belge) | — | — | EM %41.09 / F1 %53.91 | İnce ayar öncesi referans |
+| **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`, CPU INT8) | `129` soru (`103` cevaplı, `26` cevapsız) | — | — | **EM %84.50 / F1 %88.12** | **+43.41 EM**, `Has-Answer EM %80.58`, No-Answer **`%100.00`** |
+| **Faz 4 — Hibrit Retriever** | BM25 + `intfloat/multilingual-e5-small` (RRF) | `108` gerçek çok-maddeli sorgu (`31` belge) | — | **R@5 %92.59** | MRR **0.6872** | `R@1 = %53.70`, `R@3 = %80.56` |
 | **Faz 5 — Çelişki Tespiti** | Sembolik + NER + QA Hibrit | `40` sözleşme (`20` standart + `20` stres) | **%96.00** | **%92.31** | **F1 %94.12** | Belge doğruluğu `%92.50` (Standart: `%100`, Stres: `%88.0`) |
 
 <p align="center">
@@ -79,9 +79,9 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 
 | Mimari Yaklaşım | Çelişki F1 (Hata) | Riskli İfade F1 (Hata) | Eksik Madde F1 (Hata) | **Genel Makro F1** | **Stres Seti (`n=20`) F1** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Sadece Derin Öğrenme (NER + QA)** | %61.54 (`%12.50`) | %78.05 (`%4.27`) | %72.06 (`%22.29`) | %70.55 | %67.26 |
+| **Sadece Derin Öğrenme (NER + QA)** | %61.54 (`%12.50`) | %73.17 (`%5.21`) | %75.69 (`%20.53`) | %70.13 | %69.22 |
 | **Sadece Kural Tabanlı (Sembolik)** | %93.88 (`%1.50`) | %91.30 (`%1.90`) | %98.22 (`%1.47`) | %94.47 | %87.76 |
-| **Hibrit Sistem (Kural + Semantik + DL)** | **%94.12 (`%1.50`)** | **%95.83 (`%0.95`)** | **%98.56 (`%1.17`)** | **%96.17** | **%92.17 (+4.41)** |
+| **Hibrit Sistem (Kural + Semantik + DL)** | **%94.12 (`%1.50`)** | **%96.00 (`%0.95`)** | **%98.92 (`%0.88`)** | **%96.35** | **%92.72 (+4.96)** |
 
 <p align="center">
   <img src="reports/faz7_evaluation/ablation_comparison.png" alt="Ablation Karşılaştırması" width="82%" />
@@ -89,7 +89,7 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 
 ### 3. Süre Azaltma Deneyi (Proje Hedefi: ≥ %70)
 
-8 örnek ve gerçek baro sözleşmesi üzerinde ölçülen gerçek CPU çalışma süresi ortalaması **`17.92 sn`** (`top_k = 5`) olup, analitik manuel inceleme modeli (`92.26 dk`) ile sistem destekli avukat doğrulama modeli (`17.56 dk`) karşılaştırıldığında **`%80.97` genel süre azalması** (uzun gerçek baro sözleşmelerinde **`%87.2 – %95.5`**) elde edilmiştir.
+8 örnek ve gerçek baro sözleşmesi üzerinde ölçülen gerçek CPU çalışma süresi ortalaması (toplu dinamik-padding + CPU INT8 kuantizasyon ile) **`2.02 sn`**'ye (`demo_sunum_sozlesmesi.txt: 0.93 sn`) inmiş; analitik manuel inceleme modeli (`92.26 dk`) ile sistem destekli avukat doğrulama modeli (`15.01 dk`) karşılaştırıldığında **`%83.73` genel süre azalması** (uzun gerçek baro sözleşmelerinde **`%93.3 – %96.6`**) elde edilmiştir.
 
 <p align="center">
   <img src="reports/faz7_evaluation/time_reduction_chart.png" alt="Süre Azaltma Deneyi" width="88%" />
@@ -106,7 +106,7 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 | **Derin Öğrenme & NLP** | PyTorch, Hugging Face `transformers`, `datasets`, `accelerate`, `seqeval`, `evaluate` (BERTurk) |
 | **Belge İşleme & Raporlama** | PyMuPDF (`pymupdf`), `python-docx`, PyYAML |
 | **Backend & Web Arayüzü** | FastAPI, Uvicorn, Pydantic v2, Vanilla HTML/CSS/JS (XSS-güvenli, sıfır build bağımlılığı) |
-| **Test & Değerlendirme** | `pytest` (**84/84** birim & entegrasyon testi), `httpx`, `matplotlib` |
+| **Test & Değerlendirme** | `pytest` (**86/86** birim & entegrasyon testi), `httpx`, `matplotlib` |
 
 ---
 

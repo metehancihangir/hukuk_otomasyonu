@@ -627,3 +627,63 @@ def test_real_legal_qa_dataset_and_retriever_benchmark_meet_audit_criteria() -> 
     assert bench["evaluated_docs"] >= 20
     assert bench["total_queries"] >= 50
     assert bench["recall@3"] >= 0.70
+
+
+def test_batched_qa_and_standard_audit_call_predict_batch() -> None:
+    """Aşama 4.1: run_standard_audit 12 soruyu tek predict_batch çağrısıyla yürütmeli."""
+
+    class _SpyBatchReader:
+        def __init__(self) -> None:
+            self.batch_calls = 0
+            self.total_pairs = 0
+            self.single_calls = 0
+
+        def predict(self, question: str, context: str) -> dict:
+            self.single_calls += 1
+            return {"text": "", "score": 0.0, "char_start": None, "char_end": None}
+
+        def predict_batch(self, pairs: list[tuple[str, str]]) -> list[dict]:
+            self.batch_calls += 1
+            self.total_pairs += len(pairs)
+            out = []
+            for _q, ctx in pairs:
+                if "25.000 TL" in ctx:
+                    idx = ctx.index("25.000 TL")
+                    out.append({"text": "25.000 TL", "score": 0.91, "char_start": idx, "char_end": idx + 9})
+                else:
+                    out.append({"text": "", "score": 0.0, "char_start": None, "char_end": None})
+            return out
+
+    spy = _SpyBatchReader()
+    svc = LegalQAService(reader=spy, retriever=ClauseRetriever())
+    parsed = parse_document(ROOT_DIR / "data" / "raw" / "kira_ornek_01_temiz.txt")
+    summary = run_standard_audit(parsed, svc, top_k_clauses=3)
+    assert spy.batch_calls == 1
+    assert spy.single_calls == 0
+    assert spy.total_pairs == summary.total_questions * 3
+    assert summary.answered_count >= 1
+
+
+def test_hybrid_rrf_retriever_fuses_bm25_and_dense_ranks() -> None:
+    """Aşama 4.3: Dense kodlayıcı verildiğinde ClauseRetriever RRF ile iki sıralamayı birleştirmeli."""
+
+    class _DummyDenseEncoder:
+        def rank_clauses(self, question: str, clauses: list[Clause]) -> list[tuple[float, int]]:
+            # Madde 2'yi semantik olarak 1. sıraya koy
+            return [(0.95, 1), (0.20, 0), (0.10, 2)]
+
+    clauses = [
+        Clause(madde_no="1", baslik="KONU", metin="Kiralanan taşınmaz teslim edilmiştir."),
+        Clause(madde_no="2", baslik="GİDERLER", metin="Elektrik, su ve apartman aidatı kullanıcıya aittir."),
+        Clause(madde_no="3", baslik="SÜRE", metin="Sözleşme süresi 1 yıldır."),
+    ]
+    hybrid = ClauseRetriever(
+        dense_encoder=_DummyDenseEncoder(),  # type: ignore[arg-type]
+        rrf_k=10,
+        bm25_weight=0.4,
+        dense_weight=0.6,
+    )
+    results = hybrid.retrieve("Yan masrafları kim üstlenir?", clauses, top_k=3)
+    assert len(results) == 3
+    assert results[0].clause.madde_no == "2"
+    assert results[0].score > results[1].score
