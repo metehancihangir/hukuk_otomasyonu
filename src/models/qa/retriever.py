@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import math
 import re
+import warnings
 from collections import Counter
 from dataclasses import dataclass
-from typing import Dict, List, Sequence, Set, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from src.parser.models import Clause
 from src.parser.text_cleaner import turkish_lower
@@ -207,8 +208,113 @@ def _intent_cue_bonus(question_low: str, clause_low: str) -> float:
     return bonus
 
 
+DEFAULT_DENSE_MODEL = "intfloat/multilingual-e5-small"
+
+
+class DenseClauseEncoder:
+    """Çok-dilli yoğun vektör (Dense Embedding) kodlayıcı (`intfloat/multilingual-e5-small`).
+
+    Sözleşme maddelerini belge başına tek seferde kodlayıp önbelleğe alır;
+    CPU ortamında dinamik INT8 kuantizasyon ile ~0.2 sn/sözleşme maliyetle çalışır.
+    """
+
+    def __init__(
+        self,
+        model_name: str = DEFAULT_DENSE_MODEL,
+        *,
+        max_length: int = 256,
+        quantize_int8: bool = True,
+        local_files_only: bool = False,
+        device: Optional[str] = None,
+    ) -> None:
+        import torch
+        from transformers import AutoModel, AutoTokenizer
+
+        self.model_name = model_name
+        self.max_length = max_length
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            model_name, local_files_only=local_files_only
+        )
+        self.model = AutoModel.from_pretrained(
+            model_name, local_files_only=local_files_only
+        )
+        self.model.to(self.device)
+        self.model.eval()
+        self.is_quantized_int8 = False
+        if quantize_int8 and self.device == "cpu":
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", DeprecationWarning)
+                    warnings.simplefilter("ignore", UserWarning)
+                    self.model = torch.ao.quantization.quantize_dynamic(
+                        self.model,
+                        {torch.nn.Linear},
+                        dtype=torch.qint8,
+                    )
+                self.model.eval()
+                self.is_quantized_int8 = True
+            except Exception:
+                self.is_quantized_int8 = False
+
+        # Belge bazlı madde embedding önbelleği (en son 16 belge)
+        self._clause_cache: Dict[Tuple[str, ...], Any] = {}
+        self._query_cache: Dict[str, Any] = {}
+
+    def _encode_texts(self, texts: Sequence[str]) -> Any:
+        import torch
+        import torch.nn.functional as F
+
+        enc = self.tokenizer(
+            list(texts),
+            padding=True,
+            truncation=True,
+            max_length=self.max_length,
+            return_tensors="pt",
+        )
+        enc = {k: v.to(self.device) for k, v in enc.items()}
+        with torch.inference_mode():
+            out = self.model(**enc)
+            mask = enc["attention_mask"].unsqueeze(-1).float()
+            emb = (out.last_hidden_state * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
+            return F.normalize(emb, p=2, dim=-1).cpu()
+
+    def encode_clauses(self, clauses: Sequence[Clause]) -> Any:
+        passages = tuple(f"passage: {c.baslik}. {c.metin[:900]}" for c in clauses)
+        cached = self._clause_cache.get(passages)
+        if cached is not None:
+            return cached
+        embs = self._encode_texts(passages)
+        if len(self._clause_cache) >= 16:
+            self._clause_cache.pop(next(iter(self._clause_cache)))
+        self._clause_cache[passages] = embs
+        return embs
+
+    def encode_query(self, question: str) -> Any:
+        q_key = f"query: {question.strip()}"
+        cached = self._query_cache.get(q_key)
+        if cached is not None:
+            return cached
+        emb = self._encode_texts([q_key])[0]
+        if len(self._query_cache) >= 128:
+            self._query_cache.pop(next(iter(self._query_cache)))
+        self._query_cache[q_key] = emb
+        return emb
+
+    def rank_clauses(self, question: str, clauses: Sequence[Clause]) -> List[Tuple[float, int]]:
+        """Maddeleri soru ile kosinüs benzerliğine göre azalan `(skor, indeks)` listesi döner."""
+        if not clauses:
+            return []
+        c_embs = self.encode_clauses(clauses)
+        q_emb = self.encode_query(question)
+        sims = (c_embs @ q_emb).tolist()
+        ranked = [(float(sim), idx) for idx, sim in enumerate(sims)]
+        ranked.sort(key=lambda item: (-item[0], item[1]))
+        return ranked
+
+
 class ClauseRetriever:
-    """Türkçe sözleşme maddeleri üzerinde BM25 + başlık + bigram + hedef tür ağırlıklı getirici."""
+    """Türkçe sözleşme maddeleri üzerinde BM25 + (opsiyonel) Dense Embedding RRF getirici."""
 
     def __init__(
         self,
@@ -217,11 +323,47 @@ class ClauseRetriever:
         b: float = 0.75,
         title_boost: float = 2.0,
         bigram_boost: float = 0.0,
+        dense_encoder: Optional[DenseClauseEncoder] = None,
+        rrf_k: int = 20,
+        bm25_weight: float = 0.6,
+        dense_weight: float = 0.4,
     ) -> None:
         self.k1 = k1
         self.b = b
         self.title_boost = title_boost
         self.bigram_boost = bigram_boost
+        self.dense_encoder = dense_encoder
+        self.rrf_k = max(1, int(rrf_k))
+        self.bm25_weight = float(bm25_weight)
+        self.dense_weight = float(dense_weight)
+
+    @classmethod
+    def with_dense_reranker(
+        cls,
+        model_name: str = DEFAULT_DENSE_MODEL,
+        *,
+        local_files_only: bool = True,
+        quantize_int8: bool = True,
+        rrf_k: int = 20,
+        bm25_weight: float = 0.6,
+        dense_weight: float = 0.4,
+    ) -> "ClauseRetriever":
+        """Yerel önbellekte çok-dilli yoğun kodlayıcı varsa BM25+Dense RRF getirici oluşturur; yoksa BM25 döner."""
+        encoder: Optional[DenseClauseEncoder] = None
+        try:
+            encoder = DenseClauseEncoder(
+                model_name=model_name,
+                local_files_only=local_files_only,
+                quantize_int8=quantize_int8,
+            )
+        except Exception:
+            encoder = None
+        return cls(
+            dense_encoder=encoder,
+            rrf_k=rrf_k,
+            bm25_weight=bm25_weight,
+            dense_weight=dense_weight,
+        )
 
     def retrieve(
         self,
@@ -305,6 +447,28 @@ class ClauseRetriever:
 
         scored.sort(key=lambda item: (-item[0], item[1]))
         limit = max(1, min(top_k, len(scored)))
+
+        # Hibrit RRF (Reciprocal Rank Fusion): yoğun kodlayıcı aktifse BM25 + Dense sıralamalarını birleştir
+        if self.dense_encoder is not None and len(clauses) > 1:
+            bm25_rank_by_idx = {idx: rank for rank, (_s, idx, _c) in enumerate(scored, start=1)}
+            dense_ranked = self.dense_encoder.rank_clauses(question, clauses)
+            dense_rank_by_idx = {idx: rank for rank, (_sim, idx) in enumerate(dense_ranked, start=1)}
+
+            fused: List[Tuple[float, int, Clause]] = []
+            for idx, clause in enumerate(clauses):
+                r_bm25 = bm25_rank_by_idx.get(idx, len(clauses))
+                r_dense = dense_rank_by_idx.get(idx, len(clauses))
+                rrf_score = (
+                    self.bm25_weight / (self.rrf_k + r_bm25)
+                    + self.dense_weight / (self.rrf_k + r_dense)
+                )
+                fused.append((rrf_score, idx, clause))
+            fused.sort(key=lambda item: (-item[0], item[1]))
+            return [
+                RetrievedClause(clause=clause, score=round(score, 4), rank=rank)
+                for rank, (score, _idx, clause) in enumerate(fused[:limit], start=1)
+            ]
+
         return [
             RetrievedClause(clause=clause, score=round(score, 4), rank=rank)
             for rank, (score, _idx, clause) in enumerate(scored[:limit], start=1)

@@ -175,12 +175,11 @@ _QA_EXTRACTION_RULES: Tuple[Tuple[str, Set[str], str, re.Pattern[str], int], ...
         {"kira"},
         "Kiralanan taşınmazın kullanım amacı nedir?",
         re.compile(
-            r"\b(konut\s+olarak|işyeri\s+olarak|mesken\s+olarak|ofis\s+olarak|"
-            r"depolama[^.,;]{0,25}|personel\s+lojmanı|yazlık\s+konut|"
-            r"yalnızca\s+konut\s+amacıyla)\b",
+            r"\b(konut|işyeri|mesken|ofis)\s+(?:olarak|amacıyla)\b"
+            r"|\b(personel\s+lojmanı|yazlık\s+konut)\b",
             re.IGNORECASE,
         ),
-        1,
+        0,
     ),
     (
         "kira_duration",
@@ -364,7 +363,7 @@ _QA_EXTRACTION_RULES: Tuple[Tuple[str, Set[str], str, re.Pattern[str], int], ...
         {"nda"},
         "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
         re.compile(
-            r"\b(6698\s+[Ss]ayılı\s+Kişisel\s+Verilerin\s+Korunması\s+Kanunu|KVKK)\b"
+            r"\b(6698\s+[Ss]ayılı\s+Kişisel\s+Verilerin\s+Korunması\s+Kanunu)\b"
         ),
         1,
     ),
@@ -686,15 +685,111 @@ def build_real_combined_ner(real_docs: Sequence[Dict[str, Any]]) -> Dict[str, An
     }
 
 
+def _build_kvkk_party_train_articles() -> List[Dict[str, Any]]:
+    """Yalnızca eğitim (`train`) kümesine eklenen 30 adet KVKK anonimleştirilmiş taraf QA örneği.
+
+    Validation ve test kümeleri %100 gerçek görülmemiş sözleşmelerden oluşmaya devam eder.
+    """
+    templates = [
+        (
+            "kira",
+            "MADDE 1 - TARAFLAR\nİşbu kira sözleşmesi, Kiraya Veren [TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1] arasında {city} ilinde bulunan taşınmaz için akdedilmiştir.",
+            "[TARAF_KIRAYA_VEREN_1] ile Kiracı [TARAF_KIRACI_1]",
+            "[TARAF_KIRAYA_VEREN_1]",
+            "[TARAF_KIRACI_1]",
+        ),
+        (
+            "kira",
+            "1. TARAFLAR: Bir tarafta malik sıfatıyla Kiraya Veren [TARAF_KIRAYA_VEREN_1] (TCKN: [TC_KIMLIK_1]) ile diğer tarafta Kiracı [TARAF_KIRACI_1] aşağıda yazılı şartlarda anlaşmışlardır.",
+            "[TARAF_KIRAYA_VEREN_1]",
+            "[TARAF_KIRAYA_VEREN_1]",
+            "[TARAF_KIRACI_1]",
+        ),
+        (
+            "kira",
+            "MADDE 1 - SÖZLEŞMENİN TARAFLARI\nKiraya Veren: [TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]\nKira Bedeli: Aylık {rent} TL olup [IBAN_1] hesabına ödenir.",
+            "[TARAF_KIRAYA_VEREN_1]\nKiracı: [TARAF_KIRACI_1]",
+            "[TARAF_KIRAYA_VEREN_1]",
+            "[TARAF_KIRACI_1]",
+        ),
+        (
+            "nda",
+            "MADDE 1 - TARAFLAR\nİşbu gizlilik sözleşmesi, Bilgi Veren [TARAF_1] ile Bilgi Alan [TARAF_2] arasında {city} merkezli proje kapsamında imzalanmıştır.",
+            "[TARAF_1] ile Bilgi Alan [TARAF_2]",
+            "[TARAF_1]",
+            "[TARAF_2]",
+        ),
+        (
+            "nda",
+            "1. TARAFLAR: Bir tarafta Bilgi Veren {org1} ile diğer tarafta Bilgi Alan {org2} arasında ticari sırların korunması amacıyla işbu NDA düzenlenmiştir.",
+            "{org1} ile diğer tarafta Bilgi Alan {org2}",
+            "{org1}",
+            "{org2}",
+        ),
+    ]
+    variants = [
+        ("İstanbul", "25.000", "Anadolu Teknoloji A.Ş.", "Kuzey Yazılım Ltd. Şti."),
+        ("Ankara", "30.000", "Başkent Bilişim A.Ş.", "Ege Veri Sistemleri Ltd. Şti."),
+        ("İzmir", "18.500", "Marmara Ar-Ge A.Ş.", "Boğaziçi Danışmanlık Ltd. Şti."),
+    ]
+    articles: List[Dict[str, Any]] = []
+    idx = 0
+    for city, rent, org1, org2 in variants:
+        for t_idx, (ctype, ctx_tpl, both_tpl, p1_tpl, p2_tpl) in enumerate(templates, start=1):
+            idx += 1
+            ctx = ctx_tpl.format(city=city, rent=rent, org1=org1, org2=org2)
+            both_ans = both_tpl.format(org1=org1, org2=org2)
+            p1_ans = p1_tpl.format(org1=org1, org2=org2)
+            p2_ans = p2_tpl.format(org1=org1, org2=org2)
+            doc_id = f"synth_kvkk_party_{idx:02d}"
+            qas: List[Dict[str, Any]] = []
+            if ctype == "kira":
+                pairs = [
+                    ("Sözleşmedeki kiraya veren ve kiracı taraflar kimlerdir?", both_ans),
+                    ("Kiraya veren taraf kimdir?", p1_ans),
+                    ("Kiracı taraf kimdir?", p2_ans),
+                ]
+            else:
+                pairs = [
+                    ("Gizlilik sözleşmesinin tarafları kimlerdir?", both_ans),
+                    ("Bilgi veren taraf kimdir?", p1_ans),
+                    ("Bilgi alan taraf kimdir?", p2_ans),
+                ]
+            for q_i, (q_text, a_text) in enumerate(pairs, start=1):
+                pos = ctx.find(a_text)
+                if pos == -1:
+                    continue
+                qas.append(
+                    {
+                        "id": f"{doc_id}_q{q_i}",
+                        "question": q_text,
+                        "is_impossible": False,
+                        "answers": [{"text": a_text, "answer_start": pos}],
+                    }
+                )
+            if qas:
+                articles.append(
+                    {
+                        "id": doc_id,
+                        "title": f"KVKK Taraf Örneği {idx}",
+                        "split": "train",
+                        "source": "synthetic",
+                        "paragraphs": [{"context": ctx, "qas": qas}],
+                    }
+                )
+    return articles
+
+
 def build_real_combined_qa(real_docs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """Train = sentetik + gerçek(%60), Val = gerçek(%20), Test = gerçek(%20, >=100 soru) SQuAD v2.0 üretir."""
+    """Train = sentetik + KVKK taraf + gerçek(%50), Val = gerçek(%20), Test = gerçek(%30, >=100 soru) SQuAD v2.0 üretir."""
     synth_qa_path = ROOT_DIR / "data" / "annotated" / "legal_qa_squad.json"
     synth_payload = json.loads(synth_qa_path.read_text(encoding="utf-8"))
 
     data: List[Dict[str, Any]] = []
-    # 1. Tüm sentetik QA belgeleri YALNIZCA train kümesine
+    # 1. Tüm sentetik QA belgeleri + KVKK taraf eğitim örnekleri YALNIZCA train kümesine
     for article in synth_payload["data"]:
         data.append({**article, "split": "train", "source": "synthetic"})
+    data.extend(_build_kvkk_party_train_articles())
 
     # 2. Gerçek sözleşmelerden çok maddeli + cevaplanabilir + cevaplanamaz QA örnekleri
     qa_counts = Counter()
@@ -857,56 +952,69 @@ def build_real_combined_qa(real_docs: Sequence[Dict[str, Any]]) -> Dict[str, Any
 
 
 def run_retriever_benchmark(real_docs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """Çok maddeli gerçek sözleşmeler üzerinde ClauseRetriever Recall@1/3/5 ve MRR ölçer."""
-    retriever = ClauseRetriever()
-    per_doc_reports: List[Dict[str, Any]] = []
-    agg_r1 = agg_r3 = agg_r5 = agg_mrr = 0.0
-    total_queries = 0
+    """Çok maddeli gerçek sözleşmeler üzerinde BM25 ve Hibrit RRF Recall@1/3/5 + MRR ölçer."""
+    bm25_retriever = ClauseRetriever()
+    hybrid_retriever = ClauseRetriever.with_dense_reranker(local_files_only=True, quantize_int8=True)
+    active_retriever = hybrid_retriever if hybrid_retriever.dense_encoder is not None else bm25_retriever
 
-    for doc in real_docs:
-        clauses: List[Clause] = doc["clauses"]
-        if len(clauses) < 5:
-            continue
-        ctype = doc["contract_type"]
-        pairs: List[Tuple[str, str]] = []
-        seen_q: Set[str] = set()
-        for rule_id, allowed_types, question, pattern, grp in _QA_EXTRACTION_RULES:
-            if ctype not in allowed_types or question in seen_q:
+    def _eval_one(ret: ClauseRetriever) -> Dict[str, Any]:
+        per_doc_reports: List[Dict[str, Any]] = []
+        agg_r1 = agg_r3 = agg_r5 = agg_mrr = 0.0
+        total_queries = 0
+
+        for doc in real_docs:
+            clauses: List[Clause] = doc["clauses"]
+            if len(clauses) < 5:
                 continue
-            for clause in clauses:
-                if _extract_qa_match(pattern, clause.metin, grp) is not None:
-                    pairs.append((question, clause.madde_no))
-                    seen_q.add(question)
-                    break
+            ctype = doc["contract_type"]
+            pairs: List[Tuple[str, str]] = []
+            seen_q: Set[str] = set()
+            for rule_id, allowed_types, question, pattern, grp in _QA_EXTRACTION_RULES:
+                if ctype not in allowed_types or question in seen_q:
+                    continue
+                for clause in clauses:
+                    if _extract_qa_match(pattern, clause.metin, grp) is not None:
+                        pairs.append((question, clause.madde_no))
+                        seen_q.add(question)
+                        break
 
-        if len(pairs) < 2:
-            continue
+            if len(pairs) < 2:
+                continue
 
-        rep = evaluate_retriever_recall(retriever, pairs, clauses, ks=(1, 3, 5))
-        n = int(rep["total"])
-        agg_r1 += rep["recall@1"] * n
-        agg_r3 += rep["recall@3"] * n
-        agg_r5 += rep["recall@5"] * n
-        agg_mrr += rep["mrr"] * n
-        total_queries += n
-        per_doc_reports.append(
-            {
-                "doc_id": doc["doc_id"],
-                "contract_type": ctype,
-                "clause_count": len(clauses),
-                **rep,
-            }
-        )
+            rep = evaluate_retriever_recall(ret, pairs, clauses, ks=(1, 3, 5))
+            n = int(rep["total"])
+            agg_r1 += rep["recall@1"] * n
+            agg_r3 += rep["recall@3"] * n
+            agg_r5 += rep["recall@5"] * n
+            agg_mrr += rep["mrr"] * n
+            total_queries += n
+            per_doc_reports.append(
+                {
+                    "doc_id": doc["doc_id"],
+                    "contract_type": ctype,
+                    "clause_count": len(clauses),
+                    **rep,
+                }
+            )
 
-    overall = {
-        "evaluated_docs": len(per_doc_reports),
-        "total_queries": total_queries,
-        "recall@1": round(agg_r1 / total_queries, 4) if total_queries else 0.0,
-        "recall@3": round(agg_r3 / total_queries, 4) if total_queries else 0.0,
-        "recall@5": round(agg_r5 / total_queries, 4) if total_queries else 0.0,
-        "mrr": round(agg_mrr / total_queries, 4) if total_queries else 0.0,
-        "per_doc": per_doc_reports,
-    }
+        return {
+            "evaluated_docs": len(per_doc_reports),
+            "total_queries": total_queries,
+            "recall@1": round(agg_r1 / total_queries, 4) if total_queries else 0.0,
+            "recall@3": round(agg_r3 / total_queries, 4) if total_queries else 0.0,
+            "recall@5": round(agg_r5 / total_queries, 4) if total_queries else 0.0,
+            "mrr": round(agg_mrr / total_queries, 4) if total_queries else 0.0,
+            "per_doc": per_doc_reports,
+        }
+
+    overall = _eval_one(active_retriever)
+    overall["mode"] = "hybrid_bm25_dense_rrf" if active_retriever.dense_encoder is not None else "bm25_only"
+    if active_retriever.dense_encoder is not None:
+        bm25_summary = _eval_one(bm25_retriever)
+        overall["bm25_baseline"] = {
+            k: bm25_summary[k] for k in ("evaluated_docs", "total_queries", "recall@1", "recall@3", "recall@5", "mrr")
+        }
+
     RETRIEVER_BENCHMARK_PATH.parent.mkdir(parents=True, exist_ok=True)
     RETRIEVER_BENCHMARK_PATH.write_text(
         json.dumps(overall, ensure_ascii=False, indent=2) + "\n",

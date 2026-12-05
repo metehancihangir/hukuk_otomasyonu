@@ -116,32 +116,30 @@ def run_standard_audit(
         )
 
     questions = bank[resolved_type]
-    items: List[AuditItem] = []
-
-    for q in questions:
-        ans = service.answer_question(
-            q.question,
-            contract,
-            top_k_clauses=top_k_clauses,
-            min_score=min_score,
+    answers = service.answer_questions_batch(
+        [q.question for q in questions],
+        contract,
+        top_k_clauses=top_k_clauses,
+        min_score=min_score,
+    )
+    items: List[AuditItem] = [
+        AuditItem(
+            question_id=q.id,
+            question=q.question,
+            target_entity=q.target_entity,
+            answer=ans.answer,
+            score=ans.score,
+            madde_no=ans.madde_no,
+            madde_baslik=ans.madde_baslik,
+            char_start=ans.char_start,
+            char_end=ans.char_end,
+            doc_char_start=ans.doc_char_start,
+            doc_char_end=ans.doc_char_end,
+            context_snippet=ans.context_snippet,
+            is_found=ans.is_found,
         )
-        items.append(
-            AuditItem(
-                question_id=q.id,
-                question=q.question,
-                target_entity=q.target_entity,
-                answer=ans.answer,
-                score=ans.score,
-                madde_no=ans.madde_no,
-                madde_baslik=ans.madde_baslik,
-                char_start=ans.char_start,
-                char_end=ans.char_end,
-                doc_char_start=ans.doc_char_start,
-                doc_char_end=ans.doc_char_end,
-                context_snippet=ans.context_snippet,
-                is_found=ans.is_found,
-            )
-        )
+        for q, ans in zip(questions, answers)
+    ]
 
     answered_count = sum(1 for item in items if item.is_found)
     return AuditSummary(
