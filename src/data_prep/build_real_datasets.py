@@ -69,7 +69,7 @@ _NER_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     (
         "TARAF",
         re.compile(
-            r"\b(?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ&]+(?:\s+[A-ZÇĞİÖŞÜa-zçğıöşü&]+){0,5}\s+"
+            r"\b(?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ&]+(?:\s+(?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ&]+|ve|&)){0,4}\s+"
             r"(?:Üniversitesi|Barosu|Ticaret\s+Borsası|Teknokent|"
             r"Anonim\s+Şirketi|Limited\s+Şirketi|A\.Ş\.|Ltd\.\s*Şti\.))\b"
             r"|\b(?:Kiraya\s+Veren|Bilgi\s+Veren|Bilgi\s+Alan|Müteselsil\s+Kefil)\b"
@@ -82,20 +82,19 @@ _NER_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     (
         "TUTAR",
         re.compile(
-            r"\b\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
-            r"|\b\d+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
-            r"|\b(?:bir|iki|üç)\s+aylık\s+kira\s+bedeli\b"
+            r"(?<![\d.,])\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
+            r"|(?<![\d.,])\d+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
             r"|\b(?:TÜFE|tüketici\s+fiyat\s+endeksindeki)\s+on\s+iki\s+aylık\s+ortalamalara\s+göre\s+değişim\s+oran[ıi]\b"
-            r"|\b%\s*\d+(?:[.,]\d+)?\b",
+            r"|(?<!\w)%\s*\d+(?:[.,]\d+)?\b",
             re.IGNORECASE,
         ),
     ),
     (
         "CEZAI_SART",
         re.compile(
-            r"\b(?:aylık|günlük|yıllık)?\s*%?\s*\d+(?:[.,]\d+)?\s*(?:oranında\s+)?(?:gecikme\s+faizi|temerrüt\s+faizi|gecikme\s+cezası|gecikme\s+zammı)\b"
-            r"|\b(?:yasal\s+temerrüt\s+faizi|yasal\s+gecikme\s+faizi|gecikme\s+faizi|temerrüt\s+faizi|gecikme\s+zammı(?:\s+ve\s+cezaları)?)\b"
-            r"|\b(?:cezai\s+şart(?:\s+(?:ödemeyi|tutarı|bedeli|uygulanır))?|maddi\s+ve\s+manevi\s+tazminat|ceza\s+ve\s+tazminat\s+sorumluluğu|tazminat\s+ödemeyi)\b",
+            r"\b(?:(?:aylık|günlük|yıllık)\s+)?%\s*\d+(?:[.,]\d+)?\s*(?:oranında\s+)?(?:gecikme\s+faizi|temerrüt\s+faizi|gecikme\s+cezası|gecikme\s+zammı)\b"
+            r"|\b(?:yasal\s+)?(?:temerrüt|gecikme)\s+(?:faizi|zammı|cezası)\b"
+            r"|\b(?:cezai\s+şart|maddi\s+ve\s+manevi\s+tazminat)\b",
             re.IGNORECASE,
         ),
     ),
@@ -132,7 +131,7 @@ _NER_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
             r"\büçüncü\s+(?:kişilere|kişiye|şahıslara)\s+(?:devredemez|devretmeyecektir|açıklamamayı|açıklayamaz|ifşa\s+etmeyecektir|ifşa\s+etmemeyi|ifşa\s+edemez|aktarmayacağını|aktaramaz|veremez|paylaşmamayı|paylaşamaz)\b"
             r"|\balt\s+kiraya\s+(?:veremez|vermeyecektir)\b"
             r"|\bbaşkasına\s+(?:kiralayamaz|devredemez)\b"
-            r"|\b(?:kiraya\s+verenin\s+|karşı\s+tarafın\s+)?yazılı\s+(?:izni|onayı|rızası)\s+(?:olmaksızın|olmadan)\b"
+            r"|\byazılı\s+(?:izni|onayı|rızası)\s+(?:olmaksızın|olmadan)\b"
             r"|\bhasarsız\s+(?:olarak\s+)?teslim\s+(?:edecektir|edilir|etmekle\s+yükümlüdür|etmeyi)\b"
             r"|\bgizli\s+(?:tutmayı|tutacağını|tutmakla\s+yükümlüdür|saklamakla\s+yükümlüdür|saklayacaktır)\b"
             r"|\biade\s+(?:veya|ya\s+da)\s+imha\s+(?:edecektir|edilir|etmekle\s+yükümlüdür|etmeyi)\b"

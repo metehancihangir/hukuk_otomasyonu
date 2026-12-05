@@ -425,7 +425,7 @@
     "char_count": 10329,
     "clause_count": 10,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_05",
@@ -449,7 +449,7 @@
     "pii_masked": {
       "TELEFON": 1
     },
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_07",
@@ -471,7 +471,7 @@
     "char_count": 11345,
     "clause_count": 13,
     "pii_masked": {},
-    "split": "test"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_09",
@@ -482,7 +482,7 @@
     "char_count": 3838,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "validation"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_10",
@@ -537,7 +537,7 @@
     "char_count": 7590,
     "clause_count": 14,
     "pii_masked": {},
-    "split": "test"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_15",
@@ -581,7 +581,7 @@
     "char_count": 8094,
     "clause_count": 14,
     "pii_masked": {},
-    "split": "validation"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_19",
@@ -617,7 +617,7 @@
     "char_count": 11840,
     "clause_count": 12,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_22",
@@ -630,7 +630,7 @@
     "pii_masked": {
       "EPOSTA": 1
     },
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_23",
@@ -641,7 +641,7 @@
     "char_count": 13607,
     "clause_count": 11,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_24",
@@ -718,7 +718,7 @@
     "char_count": 10107,
     "clause_count": 15,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_31",
@@ -740,7 +740,7 @@
     "char_count": 4007,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_33",
@@ -751,7 +751,7 @@
     "char_count": 9087,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "test"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_34",
@@ -762,6 +762,6 @@
     "char_count": 9294,
     "clause_count": 12,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   }
 ]

@@ -7441,7 +7441,7 @@
     {
       "id": "real_nda_04",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -7765,7 +7765,7 @@
     {
       "id": "real_nda_06",
       "title": "real_nda_06",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -7873,7 +7873,7 @@
     {
       "id": "real_nda_08",
       "title": "GİZLİLİK, FİKRİ MÜLKİYET VE",
-      "split": "test",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -7956,7 +7956,7 @@
     {
       "id": "real_nda_09",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "validation",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -8369,7 +8369,7 @@
     {
       "id": "real_nda_14",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "test",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -8684,7 +8684,7 @@
     {
       "id": "real_nda_18",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "validation",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -8925,7 +8925,7 @@
     {
       "id": "real_nda_21",
       "title": ": SZL.02",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -9069,7 +9069,7 @@
     {
       "id": "real_nda_22",
       "title": "Gizlilik Sözleşmesi ve Kişisel Verilerin",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -9120,7 +9120,7 @@
     {
       "id": "real_nda_23",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -9491,7 +9491,7 @@
     {
       "id": "real_nda_30",
       "title": "Firma Paraf:",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -9642,7 +9642,7 @@
     {
       "id": "real_nda_32",
       "title": "real_nda_32",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -9672,7 +9672,7 @@
     {
       "id": "real_nda_33",
       "title": "real_nda_33",
-      "split": "test",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -9707,7 +9707,7 @@
     {
       "id": "real_nda_34",
       "title": "TARAFLAR",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {

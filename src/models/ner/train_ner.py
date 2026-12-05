@@ -64,7 +64,7 @@ def compute_class_weights(
     num_labels: int,
     *,
     o_label_id: int = 0,
-    max_weight: float = 4.0,
+    max_weight: float = 1.8,
 ) -> torch.Tensor:
     """Azınlık NER sınıfları için ters karekök frekans tabanlı sınıf ağırlıkları hesaplar.
 
@@ -195,7 +195,7 @@ def train_ner_model(
     seed: int = 42,
     max_steps: int = -1,
     use_class_weights: bool = True,
-    max_class_weight: float = 4.0,
+    max_class_weight: float = 1.8,
 ) -> Dict[str, Any]:
     """Türkçe hukuk NER modelini eğitir, test setini değerlendirir ve kaydeder.
 
@@ -349,8 +349,8 @@ def main() -> None:
     parser.add_argument(
         "--max-class-weight",
         type=float,
-        default=4.0,
-        help="Sınıf ağırlığı üst sınırı (varsayılan: 4.0).",
+        default=1.8,
+        help="Sınıf ağırlığı üst sınırı (varsayılan: 1.8).",
     )
     args = parser.parse_args()
 
