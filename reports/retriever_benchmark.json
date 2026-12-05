@@ -1,10 +1,10 @@
 {
-  "evaluated_docs": 27,
-  "total_queries": 99,
-  "recall@1": 0.5253,
-  "recall@3": 0.8182,
+  "evaluated_docs": 31,
+  "total_queries": 110,
+  "recall@1": 0.5273,
+  "recall@3": 0.8273,
   "recall@5": 0.9091,
-  "mrr": 0.6773,
+  "mrr": 0.6808,
   "per_doc": [
     {
       "doc_id": "real_kira_01",
@@ -125,6 +125,16 @@
       "recall@5": 0.4,
       "mrr": 0.3,
       "total": 5.0
+    },
+    {
+      "doc_id": "real_kira_31",
+      "contract_type": "kira",
+      "clause_count": 13,
+      "recall@1": 0.3333,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.6667,
+      "total": 3.0
     },
     {
       "doc_id": "real_nda_01",
@@ -275,6 +285,36 @@
       "recall@5": 1.0,
       "mrr": 0.8333,
       "total": 3.0
+    },
+    {
+      "doc_id": "real_nda_28",
+      "contract_type": "nda",
+      "clause_count": 7,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "total": 3.0
+    },
+    {
+      "doc_id": "real_nda_30",
+      "contract_type": "nda",
+      "clause_count": 15,
+      "recall@1": 0.3333,
+      "recall@3": 0.6667,
+      "recall@5": 0.6667,
+      "mrr": 0.5,
+      "total": 3.0
+    },
+    {
+      "doc_id": "real_nda_34",
+      "contract_type": "nda",
+      "clause_count": 12,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.6667,
+      "total": 2.0
     }
   ]
 }
