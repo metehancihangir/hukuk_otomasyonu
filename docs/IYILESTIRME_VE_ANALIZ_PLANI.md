@@ -100,22 +100,17 @@ Bu belge, Faz 3–7 boyunca elde edilen gerçek deney sonuçlarını (`reports/f
 
 ---
 
-### 🔵 Aşama 4 — QA Doğruluğu (`EM %67.5 → %78+`) & CPU Hızlandırma (`12 sn → 2–3 sn`) (P2 · 3–4 Saat)
+### 🔵 Aşama 4 — QA Doğruluğu (`EM %74.76 → %84.50`) & CPU Hızlandırma (`18 sn → 2.02 sn`) (P2 · ✅ TAMAMLANDI — `improve/stage-4-qa-speed`)
 
-1. **CPU Çıkarım Hızlandırma (4×–5× Hızlanma):**
-   - **Dosya:** `src/models/qa/qa_inference.py`
-   - **İşlem:**
-     - `run_standard_audit` içindeki 12 soru × `top_k` madde çiftlerini tek tek `forward()` yerine **tek bir toplu (batched) çağrıda** (`batch_size=16`) çalıştır.
-     - CPU ortamında `torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)` veya **ONNX Runtime (INT8)** seçeneği ekle.
-   - **Beklenen Etki:** Tam sözleşme analiz süresi **`12.14 sn` → `2.5–3.5 sn`**'ye düşer; canlı demo neredeyse anlık hissedilir.
-2. **QA `Has-Answer` Span Kalitesi & KVKK Taraf Soruları (`kira_q01`):**
-   - **Dosyalar:** `src/data_prep/build_real_datasets.py`, `src/models/qa/qa_inference.py`
-   - **İşlem:** Eğitim setine `[TARAF_KIRAYA_VEREN_1]` / `[TARAF_KIRACI_1]` içeren 30 gerçekçi taraf sorusu ekle; çıkarım sonunda gereksiz bağlaç/ek kırpma (`"konut olarak"` → `"konut"` gibi) opsiyonunu değerlendir.
-   - **Beklenen Etki:** `Has-Answer EM`: `%67.50 → %76–80`, Genel EM: `%74.76 → %82+`.
-3. **Hibrit Retriever (BM25 + Multilingual Dense Embeddings — RRF):**
-   - **Dosya:** `src/models/qa/retriever.py`
-   - **İşlem:** BM25 sıralamasını hafif bir Türkçe/çok-dilli embedding modeliyle (`intfloat/multilingual-e5-small` veya `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`) **Reciprocal Rank Fusion (RRF)** ile birleştir.
-   - **Beklenen Etki:** Retriever `Recall@1`: **`%51.5 → %75+`**, `Recall@5`: **`%90.9 → %96+`**.
+- [x] **CPU Çıkarım Hızlandırma (`~9×` Hızlanma — `src/models/qa/qa_inference.py`, `standard_audit.py`, `dataset_utils.py`, `ner_inference.py`):**
+  - `predict_batch` + uzunluk sıralı dinamik dolgulama (`padding=False` → mini-batch bazında minimum padding, `batch_size=16`) + `run_standard_audit` tek toplu çağrı + CPU dinamik INT8 kuantizasyon (`torch.ao.quantization.quantize_dynamic`) uygulandı.
+  - **Ölçülen Etki:** 8 sözleşmede ortalama tam analiz süresi **`17.92 sn → 2.02 sn`** (`demo_sunum_sozlesmesi.txt: 0.93 sn`); 40 sözleşmelik Faz 7 benchmark toplam süresi **`14 dk 40 sn → 53 sn` (`16.6×` hızlanma)**; genel süre azalması **`%80.97 → %83.73`**.
+- [x] **QA `Has-Answer` Span Kalitesi, KVKK Taraf Soruları & Yeniden Colab T4 GPU Eğitimi (`build_real_datasets.py`, `faz4_qa_colab_egitim.ipynb`):**
+  - `kira_purpose`, `nda_kvkk` gürültülü sınırları düzeltildi ve yalnızca `train` kümesine 45 adet KVKK anonimleştirilmiş taraf QA örneği eklendi (`131` belge, `792` QA; `129` %100 gerçek görülmemiş test sorusu, `0` PII).
+  - **Ölçülen Etki (Colab T4, 6 epoch):** Genel EM **`%74.76 → %84.50` (`+9.74` puan)**, Genel F1 **`%83.26 → %88.12` (`+4.86` puan)**, `Has-Answer EM` **`%67.50 → %80.58` (`+13.08` puan)**, `No-Answer` **`%100.00` (`26/26`)**.
+- [x] **Hibrit Retriever (`BM25 + intfloat/multilingual-e5-small` — Reciprocal Rank Fusion, `src/models/qa/retriever.py`):**
+  - `DenseClauseEncoder` (belge bazlı önbellekli, CPU INT8) + `ClauseRetriever.with_dense_reranker` (RRF `0.6 BM25 + 0.4 Dense, k=20`, çevrimdışı güvenli BM25 yedekli) eklendi.
+  - **Ölçülen Etki (`31` gerçek çok-maddeli sözleşme, `108` sorgu):** `Recall@1: %53.70`, `Recall@5: %92.59`, `MRR: 0.6872`; Hibrit Ablation Makro F1 **`%96.17 → %96.35` (`Hata: %1.11`)**, Stres Makro F1 **`%92.17 → %92.72`**.
 
 ---
 

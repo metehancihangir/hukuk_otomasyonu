@@ -7,7 +7,7 @@
     "pretrain_hf_dataset": null,
     "pretrain_hf_config": null,
     "pretrain_epochs": 2.0,
-    "num_train_epochs": 5.0,
+    "num_train_epochs": 6.0,
     "learning_rate": 3e-05,
     "per_device_train_batch_size": 16,
     "per_device_eval_batch_size": 16,
@@ -20,142 +20,142 @@
     "eval_baseline": true,
     "fp16": null
   },
-  "train_runtime_sec": 141.67,
-  "train_loss": 0.2668,
+  "train_runtime_sec": 227.87,
+  "train_loss": 0.1936,
   "splits": {
-    "train_count": 547,
-    "train_docs": 76,
-    "train_unanswerable": 128,
-    "val_count": 66,
-    "val_docs": 9,
-    "val_unanswerable": 13,
-    "test_count": 103,
-    "test_docs": 19,
-    "test_unanswerable": 23
+    "train_count": 602,
+    "train_docs": 97,
+    "train_unanswerable": 133,
+    "val_count": 61,
+    "val_docs": 14,
+    "val_unanswerable": 17,
+    "test_count": 129,
+    "test_docs": 20,
+    "test_unanswerable": 26
   },
   "stages": {},
   "baseline": {
-    "null_score_diff_threshold": 11.589,
+    "null_score_diff_threshold": -2.2958,
     "val_metrics": {
-      "exact_match": 0.4091,
-      "f1": 0.5943,
-      "em_percent": 40.91,
-      "f1_percent": 59.43,
-      "total": 66.0
+      "exact_match": 0.4918,
+      "f1": 0.6691,
+      "em_percent": 49.18,
+      "f1_percent": 66.91,
+      "total": 61.0
     },
     "val_breakdown": {
       "overall": {
-        "exact_match": 0.4091,
-        "f1": 0.5943,
-        "em_percent": 40.91,
-        "f1_percent": 59.43,
-        "total": 66.0
+        "exact_match": 0.4918,
+        "f1": 0.6691,
+        "em_percent": 49.18,
+        "f1_percent": 66.91,
+        "total": 61.0
       },
       "has_answer": {
-        "exact_match": 0.3019,
-        "f1": 0.5326,
-        "em_percent": 30.19,
-        "f1_percent": 53.26,
-        "total": 53.0
+        "exact_match": 0.3182,
+        "f1": 0.5639,
+        "em_percent": 31.82,
+        "f1_percent": 56.39,
+        "total": 44.0
       },
       "no_answer": {
-        "exact_match": 0.8462,
-        "f1": 0.8462,
-        "em_percent": 84.62,
-        "f1_percent": 84.62,
-        "total": 13.0
+        "exact_match": 0.9412,
+        "f1": 0.9412,
+        "em_percent": 94.12,
+        "f1_percent": 94.12,
+        "total": 17.0
       }
     },
     "test_metrics": {
-      "exact_match": 0.3301,
-      "f1": 0.5347,
-      "em_percent": 33.01,
-      "f1_percent": 53.47,
-      "total": 103.0
+      "exact_match": 0.4109,
+      "f1": 0.5391,
+      "em_percent": 41.09,
+      "f1_percent": 53.91,
+      "total": 129.0
     },
     "test_breakdown": {
       "overall": {
-        "exact_match": 0.3301,
-        "f1": 0.5347,
-        "em_percent": 33.01,
-        "f1_percent": 53.47,
-        "total": 103.0
+        "exact_match": 0.4109,
+        "f1": 0.5391,
+        "em_percent": 41.09,
+        "f1_percent": 53.91,
+        "total": 129.0
       },
       "has_answer": {
-        "exact_match": 0.2125,
-        "f1": 0.4759,
-        "em_percent": 21.25,
-        "f1_percent": 47.59,
-        "total": 80.0
+        "exact_match": 0.2816,
+        "f1": 0.4421,
+        "em_percent": 28.16,
+        "f1_percent": 44.21,
+        "total": 103.0
       },
       "no_answer": {
-        "exact_match": 0.7391,
-        "f1": 0.7391,
-        "em_percent": 73.91,
-        "f1_percent": 73.91,
-        "total": 23.0
+        "exact_match": 0.9231,
+        "f1": 0.9231,
+        "em_percent": 92.31,
+        "f1_percent": 92.31,
+        "total": 26.0
       }
     }
   },
-  "calibrated_null_threshold": 8.9259,
+  "calibrated_null_threshold": 2.8036,
   "val_metrics": {
-    "exact_match": 0.8333,
-    "f1": 0.9052,
-    "em_percent": 83.33,
-    "f1_percent": 90.52,
-    "total": 66.0
+    "exact_match": 0.7377,
+    "f1": 0.8779,
+    "em_percent": 73.77,
+    "f1_percent": 87.79,
+    "total": 61.0
   },
   "val_breakdown": {
     "overall": {
-      "exact_match": 0.8333,
-      "f1": 0.9052,
-      "em_percent": 83.33,
-      "f1_percent": 90.52,
-      "total": 66.0
+      "exact_match": 0.7377,
+      "f1": 0.8779,
+      "em_percent": 73.77,
+      "f1_percent": 87.79,
+      "total": 61.0
     },
     "has_answer": {
-      "exact_match": 0.7925,
-      "f1": 0.8819,
-      "em_percent": 79.25,
-      "f1_percent": 88.19,
-      "total": 53.0
+      "exact_match": 0.6364,
+      "f1": 0.8307,
+      "em_percent": 63.64,
+      "f1_percent": 83.07,
+      "total": 44.0
     },
     "no_answer": {
       "exact_match": 1.0,
       "f1": 1.0,
       "em_percent": 100.0,
       "f1_percent": 100.0,
-      "total": 13.0
+      "total": 17.0
     }
   },
   "test_metrics": {
-    "exact_match": 0.7476,
-    "f1": 0.8326,
-    "em_percent": 74.76,
-    "f1_percent": 83.26,
-    "total": 103.0
+    "exact_match": 0.845,
+    "f1": 0.8812,
+    "em_percent": 84.5,
+    "f1_percent": 88.12,
+    "total": 129.0
   },
   "test_breakdown": {
     "overall": {
-      "exact_match": 0.7476,
-      "f1": 0.8326,
-      "em_percent": 74.76,
-      "f1_percent": 83.26,
-      "total": 103.0
+      "exact_match": 0.845,
+      "f1": 0.8812,
+      "em_percent": 84.5,
+      "f1_percent": 88.12,
+      "total": 129.0
     },
     "has_answer": {
-      "exact_match": 0.675,
-      "f1": 0.7845,
-      "em_percent": 67.5,
-      "f1_percent": 78.45,
-      "total": 80.0
+      "exact_match": 0.8058,
+      "f1": 0.8512,
+      "em_percent": 80.58,
+      "f1_percent": 85.12,
+      "total": 103.0
     },
     "no_answer": {
       "exact_match": 1.0,
       "f1": 1.0,
       "em_percent": 100.0,
       "f1_percent": 100.0,
-      "total": 23.0
+      "total": 26.0
     }
   },
   "model_dir": "checkpoints/qa_legal"
