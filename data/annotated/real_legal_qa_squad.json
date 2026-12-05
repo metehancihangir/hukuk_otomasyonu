@@ -4839,7 +4839,7 @@
     {
       "id": "real_kira_02",
       "title": "EŞYALI KONUT KİRA SÖZLEŞMESİ (DEMİRBAŞ LİSTELİ)",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -4972,7 +4972,7 @@
     {
       "id": "real_kira_03",
       "title": "KEFİLLİ KONUT KİRA SÖZLEŞMESİ (MÜTESELSİL KEFALET ŞERHLİ)",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -5183,7 +5183,7 @@
     {
       "id": "real_kira_05",
       "title": "ALT KİRA SÖZLEŞMESİ (ASIL KİRAYA VERENİN YAZILI RIZASIYLA)",
-      "split": "test",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -5515,7 +5515,7 @@
     {
       "id": "real_kira_10",
       "title": "real_kira_10",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -5577,7 +5577,7 @@
     {
       "id": "real_kira_11",
       "title": "KİRA SÖZLEŞMESİ EK PROTOKOLÜ (SÜRE UZATMA, BEDEL",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -5623,7 +5623,7 @@
     {
       "id": "real_kira_12",
       "title": "real_kira_12",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -5658,7 +5658,7 @@
     {
       "id": "real_kira_13",
       "title": "KİRA SÖZLEŞMESİ",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -5769,7 +5769,7 @@
     {
       "id": "real_kira_16",
       "title": "real_kira_16",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -5804,7 +5804,7 @@
     {
       "id": "real_kira_17",
       "title": "real_kira_17",
-      "split": "validation",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -5839,7 +5839,7 @@
     {
       "id": "real_kira_18",
       "title": "real_kira_18",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -6134,7 +6134,7 @@
     {
       "id": "real_kira_21",
       "title": "real_kira_21",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -6343,7 +6343,7 @@
     {
       "id": "real_kira_24",
       "title": "KONUT KİRA SÖZLEŞMESİ",
-      "split": "test",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -6444,7 +6444,7 @@
     {
       "id": "real_kira_25",
       "title": "KONUT KİRA SÖZLEŞMESİ",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -6518,7 +6518,7 @@
     {
       "id": "real_kira_26",
       "title": "real_kira_26",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -6570,7 +6570,7 @@
     {
       "id": "real_kira_27",
       "title": "KİRA SÖZLEŞMESİ ÖRNEĞİ",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -6686,7 +6686,7 @@
     {
       "id": "real_kira_28",
       "title": "ANKARA BAROSU",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -6883,9 +6883,320 @@
       ]
     },
     {
+      "id": "real_kira_30",
+      "title": "Kiraya Veren Ad Soyad Tc:",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "Kiraya Veren Ad Soyad Tc:\n(İşyeri Sahibinin ad soyad bilgileri ve TC kimlik numarası yazılacak)\nAdresi:\nİşyeri sahibinin adresi yazılacak\nKiracı Ad Soyad Tc:\nKiracının adı soyadı ve TC kimlik numarası yazılacak\nAdresi:\nKiracının adresi yazılacak\nKiralanan Adresi\nKiraya verilen taşınmazın Adresi Yazılacak\nKiralananın Özellikleri ve demirbaşlar\nBoyalı, 7 masa, 8 Kapı, sağlam ve eksiksiz\nKira Bedeli Net Rakam\nAylık\nÖdeme Günü\nYıllık 12 Aylık Kira Bedeli\nTarih\n\nMadde 1 - Taraflar: Bu sözleşme, bir tarafta [Kiraya Verenin Adı, Soyadı, TC Kimlik No ve\nAdresi yazılmalıdır] ile diğer tarafta [Kiracının Adı, Soyadı, TC Kimlik No ve Adresi yazılmalıdır.] arasında yapılmıştır.\nMadde 2 - Kira Konusu İşyerinin adresi: İşyerinin Adresi ve Özellikleri yazılmalıdır.\nMadde 3 - Kira Bedeli ve Ödeme Şekli: Kira bedeli aylık vergiler hariç net [Kira Bedeli] TL olup, her ayın [Ödeme Günü] günü kiraya verenin [Banka Hesap Numarası]’na gönderilecektir.\nMadde 4 - Depozito: Kiracı, kiraya verene 50.000 TL depozito ödemeyi kabul eder. Depo, kiracının işyerini boşaltması ve tüm borçlarını ödemesi halinde geri alınacaktır. (Depozito dolar cinsinden de kararlaştırılabilir.)\nMadde 5 - Sözleşme Süresi: İşbu sözleşme süresi sözleşme tarihinden itibaren 1 yıldır.\nKira sözleşmesi taraflarca sözleşme süresinden 15 gün önce bildirimde bulunularak sona erdirilmediği müddetçe aynı şartlarda yenilenir.\nMadde 6 - Kira Artış Oranı: Kira bedeli, her yıl bir önceki kira yılına denk gelen tüketici fiyat endeksindeki oniki aylık ortalamaya göre artırılacaktır.\nMadde 7 - Tarafların Hakları ve Yükümlülükleri:\nKiracı, kiralanan taşınmazı özenle kullanmalıdır.\nKiracı, kiralananın bulunduğu yerdeki komşularına saygılı davranmalı, örf ve adet hukukuna uygun olarak kiralananı kullanmalıdır.\nKiracı, kiraya verenden ıslak imzalı yazılı onay almadığı müddetçe kiralananı üçüncü kişilere alt kiraya veremez ve devredemez. Hukuka aykırı olarak alt kiraya verilmesi durumunda kiraya veren uğrayacağı bütün zararlardan kiracı sorumludur.\nKiracı, kiraya verenden yazılı onay almadıkça kiralanan taşınmazda değişiklik yapamaz.\nKiraya verenin onayı olmaksızın yapılan değişiklik olması halinde kiraya verenin talebi beklenmeksizin kiralanan eski haline getirilecektir.\nKiralananın mülkiyet hakkından kaynaklanan vergileri kiraya verene, kullanımından kaynaklanan vergileri kiracıya aittir.\nKiracı, tahliye halinde kiralananı teslim aldığı şekilde teslim etmekle yükümlüdür. Kiralanan\nkiracıya boş ve hatasız olarak teslim edilmiştir. Kiralanandaki demirbaşlar şöyledir:\n1- 7 Adet kapı\n2- Kombi\n3- Koltuk\n4- Masa\n\n5. Kiralanandaki demirbaşlar eksiksiz yazılmalıdır.\n18- Kiracının, kendisi veya birlikte olanların sağlığını ciddi şekilde tehdit eden kusurlardan dolayı, kiralananı almaktan kaçınması, sözleşmeyi feshetmesi veya kira",
+          "qas": [
+            {
+              "id": "real_kira_30_p1_kira_deposit",
+              "question": "Güvence bedeli (depozito) tutarı veya ölçütü nedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "50.000 TL",
+                  "answer_start": 986
+                }
+              ]
+            },
+            {
+              "id": "real_kira_30_p1_unans_1",
+              "question": "Gecikme halinde uygulanacak aylık faiz oranı yüzde kaçtır?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "m aldığı şekilde teslim etmekle yükümlüdür. Kiralanan\nkiracıya boş ve hatasız olarak teslim edilmiştir. Kiralanandaki demirbaşlar şöyledir:\n1- 7 Adet kapı\n2- Kombi\n3- Koltuk\n4- Masa\n\n5. Kiralanandaki demirbaşlar eksiksiz yazılmalıdır.\n18- Kiracının, kendisi veya birlikte olanların sağlığını ciddi şekilde tehdit eden kusurlardan dolayı, kiralananı almaktan kaçınması, sözleşmeyi feshetmesi veya kira indirimi talep etmesi mümkün değildir.\n19- Kiracı, kiralanana göre faydalı ve lüks eklentilerin bedelini kiralayandan talep edemez ve sözleşme sona erdiğinde bu eklentileri kiralayana teslim etmesi gerekir.\nMadde 8 - Diğer Hükümler: Bu sözleşmede yer almayan hususlarda Türk Borçlar\nKanunu’nun ilgili hükümleri uygulanır.\nMadde 9 - İmza: Dokuz maddeden oluşan bu sözleşme taraflarca okunup imzalandı.\nKiraya Veren: [Adı Soyadı, İmza]Kiracı: [Adı Soyadı, İmza] Kefil",
+          "qas": [
+            {
+              "id": "real_kira_30_p2_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Borçlar\nKanunu",
+                  "answer_start": 671
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Bu sözleşmede yer almayan hususlarda Türk Borçlar\nKanunu’nun ilgili hükümleri uygulanır.",
+          "qas": [
+            {
+              "id": "real_kira_30_m8_gov_law",
+              "question": "Madde 8 kapsamında: Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Borçlar\nKanunu",
+                  "answer_start": 37
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_kira_31",
+      "title": "İŞYERİ KİRA SÖZLEŞMESİ",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "İŞYERİ KİRA SÖZLEŞMESİ\nMADDE 1 – TARAFLAR\nKİRAYA VEREN\nKİRACI\nAdı Soyadı / Unvanı: [AD SOYAD / ŞİRKET\nUNVANI]\nAdı Soyadı / Unvanı: [AD SOYAD / ŞİRKET\nUNVANI]\nT.C. Kimlik No / Vergi No: [NUMARA]\nVergi Dairesi ve No: [VERGİ DAİRESİ / NUMARA]\nAdresi: [AÇIK ADRES]\nAdresi: [AÇIK ADRES]\nTelefon / E-posta: [TELEFON / E-POSTA]\nTelefon / E-posta / KEP: [TELEFON / E-POSTA /\nKEP]\nMADDE 2 – KİRALANAN\nAdresi\n[İL / İLÇE / MAHALLE / CADDE / NO / KAT /\nBAĞIMSIZ BÖLÜM]\nTapu bilgileri\n[ADA / PARSEL / BAĞIMSIZ BÖLÜM NO]\nNiteliği ve alanı\n[DÜKKÂN / OFİS / DEPO / MAĞAZA] – [BRÜT M²] m²\nKullanım amacı\n[FAALİYET KONUSU, örn. perakende satış mağazası] olarak kullanılacaktır.\nDemirbaş ve tesisat\n[Ek-1 listede gösterilmiştir / Yoktur]\nMADDE 3 – KİRA SÜRESİ\nKira süresi [SÜRE, örn. 3 yıl] olup [BAŞLANGIÇ TARİHİ] tarihinde başlar. Kiracı sürenin bitiminden en az on beş gün önce yazılı bildirimde bulunmadıkça sözleşme aynı koşullarla birer yıl uzar (TBK m.\n347).\nMADDE 4 – KİRA BEDELİ, VERGİLER VE ÖDEME\nAylık kira bedeli [BRÜT / NET] [TUTAR] TL ([TUTAR YAZIYLA] Türk Lirası)'dır. [Kiraya Veren\ngerçek kişi ise: Kiracı, Gelir Vergisi Kanunu m. 94 uyarınca kira bedeli üzerinden gelir vergisi stopajı yaparak vergi dairesine yatırır; Kiraya Veren'e net tutar ödenir.] [Kiraya Veren şirket veya ticari işletme\nise: Kira bedeline yasal oranda KDV eklenir ve Kiraya Veren her ay fatura düzenler.]\nKira bedeli her ayın en geç [GÜN]. günü Kiraya Veren'in [BANKA / IBAN] hesabına ödenir. Yenilenen dönemlerde kira bedeli, bir önceki kira yılının TÜFE on iki aylık ortalamalara göre değişim oranını geçmemek üzere [ORAN] oranında artırılır (TBK m. 344). Bu sözleşmeden doğan damga vergisi\n[KİRACI / TARAFLARCA EŞİT OLARAK] ödenir.\nMADDE 5 – GÜVENCE\nKiracı, [TUTAR] TL ([AY SAYISI] aylık kira bedeli; üç aylık kira bedelini aşamaz) güvence bedelini\n[VADELİ HESABA YATIRIR / BANKA TEMİNAT MEKTUBU OLARAK VERİR]. Güvence, kiralananın sözleşmeye uygun teslimi hâlinde, varsa borçlar düşülerek teslimden itibaren [30] gün içinde iade edilir (TBK m. 342).\nMADDE 6 – GİDERLER\nElektrik, su, doğalgaz, internet, telefon gibi kullanım giderleri; aidatın işletme payı; çevre temizlik vergisi ve işyeri açma-çalıştırma ruhsatına ilişkin harçlar Kiracı'ya; emlak vergisi, DASK ve bina ortak alan\n\nyenileme payları Kiraya Veren'e aittir. Kiracı abonelikleri teslimden itibaren [15] gün içinde adına devralır.\nMADDE 7 – TESLİM, TADİLAT VE TABELA\nKiralanan [TESLİM TARİHİ] tarihinde Ek-1 tutanakla teslim edilmiştir. Kiracı, faaliyeti için gerekli dekorasyon ve tadilatı Kiraya Veren'in yazılı onayıyla, bina ana taşıyıcı sistemine zarar vermeden ve imar mevzuatına uygun olarak kendi masrafıyla yapabilir. Tahliyede, aksine yazılı anlaşma yoksa, Kiracı tadilat bedeli isteyemez; Kiraya Veren dilerse kiralananın eski hâline getirilmesini t",
+          "qas": [
+            {
+              "id": "real_kira_31_p1_kira_notice",
+              "question": "Sözleşmeyi sona erdirme veya fesih bildirim süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "on beş gün",
+                  "answer_start": 846
+                }
+              ]
+            },
+            {
+              "id": "real_kira_31_p1_unans_1",
+              "question": "Sözleşmede tahkim merkezi olarak hangi kurum belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "TABELA\nKiralanan [TESLİM TARİHİ] tarihinde Ek-1 tutanakla teslim edilmiştir. Kiracı, faaliyeti için gerekli dekorasyon ve tadilatı Kiraya Veren'in yazılı onayıyla, bina ana taşıyıcı sistemine zarar vermeden ve imar mevzuatına uygun olarak kendi masrafıyla yapabilir. Tahliyede, aksine yazılı anlaşma yoksa, Kiracı tadilat bedeli isteyemez; Kiraya Veren dilerse kiralananın eski hâline getirilmesini talep edebilir. Tabela, bina yönetim planına ve belediye düzenlemelerine uygun biçimde ve Kiraya Veren'in onayıyla asılır.\nMADDE 8 – RUHSAT VE İZİNLER\nİşyeri açma ve çalışma ruhsatı ile faaliyete ilişkin tüm izin ve belgeleri almak Kiracı'nın sorumluluğundadır. Kiraya Veren, ruhsat başvurusu için gereken tapu, iskân ve yönetim planı gibi belgeleri sağlar. Kiralananın kullanım amacına ruhsat verilmemesi hâlinde [SÖZLEŞME FESHEDİLİR\nVE GÜVENCE İADE EDİLİR / TARAFLARIN HAKLARI SAKLIDIR].\nMADDE 9 – ALT KİRA VE DEVİR\nKiracı, Kiraya Veren'in yazılı rızası olmadan kiralananı kısmen veya tamamen alt kiraya veremez, kullanım hakkını ve kira ilişkisini devredemez (TBK m. 322–323). Kiracı şirketin ortaklık yapısının veya ticaret unvanının değişmesi devir sayılmaz; ancak Kiracı bu değişiklikleri [30] gün içinde bildirir.\nMADDE 10 – SİGORTA VE SORUMLULUK\nKiracı, kiralanandaki faaliyeti, demirbaşları ve üçüncü kişilere karşı sorumluluğunu kapsayan işyeri sigortasını yaptırır; iş sağlığı ve güvenliği, yangın ve çevre mevzuatından doğan yükümlülükler Kiracı'ya aittir. Kiracı'nın veya personelinin kusurundan doğan zararlar Kiracı tarafından karşılanır.\nMADDE 11 – SÖZLEŞMENİN SONA ERMESİ VE TAHLİYE\nKiracı kira bedelini ödemezse Kiraya Veren yazılı olarak en az otuz günlük süre verir; sürede ödeme yapılmazsa sözleşmeyi feshedebilir (TBK m. 315). Bir kira yılında iki haklı ihtara sebep olunması tahliye sebebidir (TBK m. 352/2). Kiracı tahliyede kiralananı tutanakla, teslim aldığı durumda ve boş olarak teslim eder; sayaç endeksleri tutanağa yazılır.\nMADDE 12 – TEBLİGAT VE UYUŞMAZLIKLAR\nTarafların 1. maddedeki adresleri tebligat adresidir; tacir olan taraf için KEP adresi de tebligata elverişlidir. Uyuşmazlıklarda kiralananın bulunduğu yer mahkemeleri ve icra daireleri yetkilidir.\nSözleşmede hüküm bulunmayan hâllerde Türk Borçlar Kanunu'nun kira hükümleri uygulanır.\nMADDE 13 – ÖZEL KOŞULLAR\n[Çalışma saatleri, otopark, depo, ortak alan kullanımı, rekabet koşulu, reklam alanı gibi taraflarca kararlaştırılan ek hükümler buraya yazılır.]\nBu sözleşme [SAYFA SAYISI] sayfa ve iki nüsha olarak düzenlenmiş, her sayfası paraflanarak aşağıdaki tarihte imzalanmıştır.\nEKLER\nEk-1: Teslim tutanağı ve demirbaş listesi\nEk-2: Tapu kaydı\nEk-3: Kiracı şirketin imza sirküleri ve ticaret sicil kaydı\nEk-4: Kiraya veren şirket ise imza sirküleri\n\nDüzenleme Yeri ve Tarihi: [YER], [GÜN/AY/YIL]\nKİRAYA VEREN",
+          "qas": [
+            {
+              "id": "real_kira_31_p2_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Borçlar Kanunu",
+                  "answer_start": 2226
+                }
+              ]
+            },
+            {
+              "id": "real_kira_31_p2_kira_expenses",
+              "question": "Aidat, elektrik ve su gibi yan giderleri hangi taraf karşılar?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kiracı tarafından karşılanır",
+                  "answer_start": 1523
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Kira süresi [SÜRE, örn. 3 yıl] olup [BAŞLANGIÇ TARİHİ] tarihinde başlar. Kiracı sürenin bitiminden en az on beş gün önce yazılı bildirimde bulunmadıkça sözleşme aynı koşullarla birer yıl uzar (TBK m.\n347).",
+          "qas": [
+            {
+              "id": "real_kira_31_m3_kira_notice",
+              "question": "Madde 3 kapsamında: Sözleşmeyi sona erdirme veya fesih bildirim süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "on beş gün",
+                  "answer_start": 105
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Kiracı, kiralanandaki faaliyeti, demirbaşları ve üçüncü kişilere karşı sorumluluğunu kapsayan işyeri sigortasını yaptırır; iş sağlığı ve güvenliği, yangın ve çevre mevzuatından doğan yükümlülükler Kiracı'ya aittir. Kiracı'nın veya personelinin kusurundan doğan zararlar Kiracı tarafından karşılanır.",
+          "qas": [
+            {
+              "id": "real_kira_31_m10_kira_expenses",
+              "question": "Madde 10 kapsamında: Aidat, elektrik ve su gibi yan giderleri hangi taraf karşılar?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Kiracı tarafından karşılanır",
+                  "answer_start": 270
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Tarafların 1. maddedeki adresleri tebligat adresidir; tacir olan taraf için KEP adresi de tebligata elverişlidir. Uyuşmazlıklarda kiralananın bulunduğu yer mahkemeleri ve icra daireleri yetkilidir.\nSözleşmede hüküm bulunmayan hâllerde Türk Borçlar Kanunu'nun kira hükümleri uygulanır.",
+          "qas": [
+            {
+              "id": "real_kira_31_m12_gov_law",
+              "question": "Madde 12 kapsamında: Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Borçlar Kanunu",
+                  "answer_start": 235
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_kira_32",
+      "title": "real_kira_32",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "KİRA KONTRATI\n\nDairesi . Hususi Şartlar 1. Madde de belirtilmiştir.\n\nMahallesi . Hususi Şartlar 1. Madde de belirtilmiştir.\n\nSokağı . Hususi Şartlar 1. Madde de belirtilmiştir.\n\nNumarası . Hususi Şartlar 1. Madde de belirtilmiştir.\n\nKiralanan şeyin cinsi . Kampüs binası içinde yer alan Yemekhane (-1.Kat)\nKiraya verenin adı, soyadı . DOĞUŞ ÜNİVERSİTESİ\nVe ikametgahı . Dudullu OSB Mah.Nato yolu Cad .No:265/1 Dudullu\nOrganize San. Sitesi Ümraniye /İSTANBUL\n\nKiralayanın adı, soyadı\n\nBir aylık kira karşılığı\nBir senelik kira karşılığı\nKira karşılığı ne şekilde ödeneceği Her ayın 5. günü peşin olarak\nKira müddeti. 3+2 yıl (opsiyonlu)\nKiranın başlangıcı …..10.2025\nKiralanan şeyin şimdiki durumu Yemekhane alanı, mutfak alanı, Benmari alanı ,oturma alanı\n\nKiralanan şeyin ne için Kullanılacağı : Kiralanan yer ekte yer alan Yemekhane Teknik\nŞartnamesine / Sözleşme İşletme Koşullarına uygun kullanılacaktır.\nKiralanan şey ile beraber teslim olunan demirbaş eşyanın beyanı\nKİRACIYA TESLİM EDİLEN DEMİRBAŞLARVE KULLANIM ÜRÜNLERİ\nEKTE YER ALMAKTADIR.\n\n1)\n24.12.1980 gün ve 2361 sayılı Kanunla değiştirilen 193 Gelir Vergisi Kanununun 70, 94, 106. maddeleri gereğince:\nTüccar, serbest meslek erbabı ve Çiftçiler, Ticari, Mesleki ve zirai işleri ile ilgili olarak yaptıkları kira ödemelerinden % 25 oranında gelir vergisi tevkifatı yaparak vergi dairesine yatıracaklardır.\n2)\n488 sayılı Damga Vergisi Kanunun değiştiren 21.11.1980 gün ve 2344 ve 2367 sayılı kanun gereğince:\nMal sahibi ve kiracı % 01,5, kefil için % 07,5 olmak üzere mukavele müddetine göre bütün kira bedelinin binde 9 nispetinde damga pulu yapıştırılacaktır.\n\nHUSUSİ ŞARTLAR\n\nI- KİRALANAN YER:\nİşbu kira sözleşmesi ile kiralanan yerler aşağıda sıralanmıştır.\na)Dudullu Yerleşkesi Adres: Dudullu OSB Mah.Nato yolu Cad .No:265/1 Dudullu Organize San. Sitesi\nÜmraniye /İSTANBUL\n\nYerleşkeler içinde kalan Dudullu Yerleşkesi için toplam 315 m2 aktif üretim mutfak alanı 60 m2\nBenmari alanı ile 625 m2 Yemekhane oturma alanı\nYemekhane oturma alanı kiralanan yerler kiraya veren tarafından revize edilebilir.\n\nKiracı kira müddeti boyunca yukarıda yazılı tüm taşınmazları birlikte kiraladığını, kira müddeti boyunca\n(yenilenmesi halinde yenilenen yıllar için de geçerli olmak üzere) taşınmazlardan birinin ayrılmasını istemeyeceğini, tek taşınmazı tahliye etmeyeceğini bu nedenle kira bedelinin düşürülmesini istemeyeceğini aksine hareket tarzının akde aykırılık teşkil edeceğini buna karşılık kiraya verenin müspet/menfi tüm zararını karşılayacağını peşinen ve gayrikabilirücu beyan, kabul ve taahhüt eder.\nBunun yanı sıra kiralamış olduğu yerlerin hiçbirisinin işletmesinden sarfınazar edilemez birbirinden ayrılmasını isteyemez.\n\nII-KİRA BEDELİ VE ÖDEME ŞEKLİ\n\nAylık kira bedeli ilk yıl için KDV HARİÇ aylık ……………………………………….\n…TL ( olup, Her",
+          "qas": [
+            {
+              "id": "real_kira_32_p1_kira_payment_day",
+              "question": "Aylık kira bedeli ne zaman ödenmelidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Her ayın 5. günü",
+                  "answer_start": 572
+                }
+              ]
+            },
+            {
+              "id": "real_kira_32_p1_unans_1",
+              "question": "Yabancı hukuk uygulanacağına dair bir hüküm var mıdır?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "ının akde aykırılık teşkil edeceğini buna karşılık kiraya verenin müspet/menfi tüm zararını karşılayacağını peşinen ve gayrikabilirücu beyan, kabul ve taahhüt eder.\nBunun yanı sıra kiralamış olduğu yerlerin hiçbirisinin işletmesinden sarfınazar edilemez birbirinden ayrılmasını isteyemez.\n\nII-KİRA BEDELİ VE ÖDEME ŞEKLİ\n\nAylık kira bedeli ilk yıl için KDV HARİÇ aylık ……………………………………….\n…TL ( olup, Her ayın 1 ila 5’i arası peşin olarak banka hesabına ödenecektir. İşbu bedel, takip eden yıllar kira bedelleri bir önceki kira yılı Tüketici Fiyat Endeksindeki (TÜFE) 12 aylık ortalamaları değişim oranına göre artırılacaktır.\n\nIII-KİRA SÖZLEŞMESİNİN BAŞLANGICI\nKira sözleşmesi………….2025 tarihinden itibaren başlar.\n\nIV-KİRA SÖZLEŞMESİNİN SÜRESİ\nKira ,sözleşmesi 3 yıl için yapılmıştır. 3 yıllık süre sonunda kira sözleşmesi ayrıca bir ihbar ve ihtara gerek kalmaksızın kendiliğinden sona erecektir.\n\nV-KİRALANANIN KULLANIMINA İLİŞKİN DİĞER ŞARTLAR\n\n1 – Kiralanan yer, ahara devir, ciro ve temlik edilemez, kısmen dahi olsa başkasının istifadesine terk edilemez, işyeri amacı dışında kullanılamaz. Yemekhane Teknik Şartnamesi / Sözleşme İşletme Koşulları işbu sözleşmenin ayrılmaz parçası olup, içeriği kira sözleşmesinin özel şartlarına dâhildir. Kiralanan yer ekte yer alan Yemekhane Teknik Şartnamesine / Sözleşme İşletme Koşulları uygun kullanılacaktır.\nYemekhane Teknik Şartnamesi / Sözleşme İşletme Koşulları ’nın herhangi bir maddesine aykırılığın işbu kira sözleşmesine de aykırılık teşkil edeceği ve tahliye sebebi olarak kabul edileceği hususunda taraflar mutabık kalmışlardır. Kiralanan yerlere dair demirbaş ekipman ve kullanım ürünleri ihale dokümanların da ayrıca belirtilmiş olup kiracı eksiksiz olarak teslim alınmıştır.\n\n2-Sözleşmede belirlen Kiracılık sıfatı yalnız………………………………’ne ait olup sözleşmenin tarafı değiştirilemez, alt kiralama yapılamaz.\n\n3- Kiralanan yerin emlak vergisinden gayri her türlü giderler kiracı tarafından sürelerinde ödenecektir.\nGiderlerin süresinde ödenmemesi halinde, kiraya veren tarafından yazılı olarak 15 gün süre verilecek, giderlerin yazılı bildirme rağmen ödenmemesi halinde kiracı temerrüde düşmüş olur ve kira bedeli gibi tahliye sebebi gibi kabul edilmiştir.\n\n4- Kiracı kiraladığı yeri, kendi malı gibi kullanmaya, bozulması ve vasıflarını ve itibarını kaybetmemesi için her türlü özeni gösterip önlemi almaya mecburdur. Kiralanan yerde yanıcı –patlayıcı –suç teşkil eden ürünler bulunduramaz, kanuna aykırı amaçlar için kullanamaz.\n\n5- Zamanında ödenmeyen kira bedelleri için kiracı aylık %5 oranında gecikme faizi ödemeyi kabul ve taahhüt eder, ayrıca bir kira bedelinin zamanında ödenmemesi halinde bulunduğu döneme ait tüm kiralar muacceliyet kesbedecektir. Kira müddeti sona ermeden tahliye talep eden kiracı peşin ödediği kiraların iadesini ta",
+          "qas": [
+            {
+              "id": "real_kira_32_p2_kira_duration",
+              "question": "Kira sözleşmesinin süresi ne kadardır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "3 yıl",
+                  "answer_start": 758
+                }
+              ]
+            },
+            {
+              "id": "real_kira_32_p2_kira_late_interest",
+              "question": "Kira bedelinin geç ödenmesi halinde hangi yaptırım veya faiz uygulanır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "gecikme faizi",
+                  "answer_start": 2553
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_kira_33",
+      "title": "real_kira_33",
+      "split": "validation",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "Kiracı kiraladığı şeyi kendi malı gibi iyi kullanmaya ve bozulmamasına ve içinde oturanlar varsa onlara karşı iyi davranmaya mecburdur.\nKiralanan şey kiracı tarafından üçüncü şahsa kısmen veya tamamen kiralayamaz,aksine durum aktin kendiliğinden ihbarsız feshi nedenidir.Ayrıca kiralanan herhangi bir şekilde tahrip ve tadil edilirse kiraya veren kira sözleşmesinin bozabileceği gibi bu yüzden meydana gelecek zarar ve ziyanı protesto çekmeye ve hüküm altına almaya hacet olmaksızın kiracı tarafından tazmine mecburdur.\nKiralanan şeyin tamiri lazım gelir ve üçüncü bir şahıs onun üzerinde bir hak iddia ederse kiracı hemen kiraya verene haber vermeye mecburdur. Yazılı haber vermezse zarardan sorumludur. Kiracı zaruri tamiratın icrasına müsaade etmeye mecburdur. Kiralanan şeyin alelade kullanılması için cam taktırmak, kilit taktırmak ve badana ve boya gibi ufak tefek kusurlar kiraya verene haber vermeden ve münasip müddet beklemeden kiracı tarafından yaptırırsa masrafı kiraya verenden istenemez.\nKİRA SÖZLEŞMESİ\nKİRALANAN YERİN ADRESİ : ...........................................................................................\n.............................................................................................\nKİRALANAN ŞEYİN CİNSİ :\nKİRAYA VERENİN :\n(AD-SOYAD-ADRES) :\nKİRACININ :\n(AD-SOYAD - T.C. NO. ADRES) :\n1AYLIK KİRA BEDELİ/1 YILLIK\nKİRA BEDELİ KARŞILIĞI :\nKİRA BEDELİ ÖDEME ŞEKLİ :\nNakden ve peşin, her ayın en geç .…......... günüdür.\nTR …………………………………………………………….……. IBAN nosuna yatırılacaktır.\nKİRA SÜRESİ :\nKİRA BAŞLANGICI :\nKİRALANAN ŞEYİN\nNE İÇİN KULLANILACAĞI :\nKİRALANAN İLE BERABER KİRACIYA TESLİM OLUNAN DEMİRBAŞ EŞYALAR:\n“ Türk Borçlar Kanunu çerçevesinde matbu olarak basılan bu sözleşmede\n\nKiralanan şeyin vergisi kiraya verene, kullanılması için lazım gelen tamir,temizleme ve ıslah masrafları kiracıya aittir.\nKiracı kiraladığı şeyi ne halde buldu ise kiraya verene o halde teslim etmeye mecburdur.Bu hal sözleşmede aksine hüküm yoksa mecurun kusursuz ve eksiksiz ve hemen kullanıma hazır vaziyette olarak teslim edildiğinde taraflar kabul etmiştir.\nKiralanan gayrimenkul içinde bulunan demirbaş eşya ve edevatı dahi kontrat müddetinin hitamında tamamen hasarsız ve kullanıma hazır şekilde iade ile mükelleftir. Gerek bu eşya ve gerek kiralanan şeyin teferruatı ve mütemmim cüzleri zayi edilir veya mutat üzere kullanılmaktan mütevellit noksandan ziyade kıymetlerine noksan arız olursa kiracı bunları kıymetleriyle tazmine ve kiraya veren istediği takdirde eski haline getirmeye mecburdur.\nKiracı kiraladığı şeyi kontrata göre kullanmış olması hesabıyla ondan ve eşyasından husule gelen eksiklik ve değişiklikten(tamiri veya yenilenmeyi gerektirmeyen hallerle sınırlı olarak) mesul olmayacaktır. Kiracının kiraladığı şeyi iyi halde almış olması asıl ve iyi hal",
+          "qas": [
+            {
+              "id": "real_kira_33_p1_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Borçlar Kanunu",
+                  "answer_start": 1659
+                }
+              ]
+            },
+            {
+              "id": "real_kira_33_p1_unans_1",
+              "question": "Kripto para ile kira ödemesi kabul edilmekte midir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_kira_34",
+      "title": "real_kira_34",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "- KİRA SÖZLEŞMESİ -\n\nMecurun Adresi\nGöktürk Mahallesi 163 Ada 23 ve 26 Parseller üzerinde,\nMehmet Akif Ersoy Caddesi No:14/1 adresinde bulunan\n256 m2 işyeri Kafe ve Restoran\nKiraya Verenin Unvanı\nYAZIHÜYÜK BELEDİYE BAŞKANLIĞI\n[TELEFON_1]\nAdresi\nYazıhüyük Kasabası Göktürk Mah. Mehmet Akif Ersoy\nCad. NO:16 DERİNKUYU/NEVŞEHİR\nKiraya Verenin – Vergi NO:\nDERİNKUYU V.D: 9460028847\nKiraya Veren’in e-posta [EPOSTA_1]\nKiracının\nUnvanı-\nVergi\nDairesi - Vergi No'su\n\nAdresi\n\nŞirket Yetkilisinin Tebligat\nAdresi\n\nBir Senelik Kira Karşılığı\n\nBir Aylık Kira Karşılığı\n….,00TL\nKira Başlangıcı\nSözleşme İmzalanmasına müteakip 5 iş günü içinde\nKira Karşılığının Ne\nŞekilde Ödeneceği\nHer Ayın 10’una kadar (Banka Hesabına)\nKira Müddeti\n3 (Üç) Yıl\nKiralan Yerin Tapu Bilgileri ve Cinsi\nPafta No: L33a18b2a Ada No:163 Parsel No:23-26\nBoş İşyeri Yüzölçümü: 256,00 m2\nKiralanan Şeyin Ne için\nKullanılacağı\nİş Yeri – Kafe ve Restoan\n\n01/07/1964 tarih ve 488 sayılı Damga Vergisi Kanununda değişiklik yapan 30/12/2004 tarih ve\n5281 sayılı Vergi Kanunlarının Türk Lirasına uyumu ile bazı kanunlarda değişiklik yapılması hakkında\nkanun gereğince: toplam mukavele müddetine göre bütün kira bedelinin binde yüz altmış beş (%0,189) nispetinde Damga Vergisi makbuz karşılığında Damga Vergisi beyannamesi ile ilgi Vergi Dairesine ödenir. Kiranın stopajı kira süresince yine yürürlükteki oran uygulanmak sureti ile Vergi Dairesine yatırılır.\n\n- GENEL ŞARTLAR-\n\n1- Kiracı kiraladığı şeyi kendi malı gibi kullanmaya ve bozulmamasına, evsaf ve meziyetlerini şöhret ve İtibarını kaybetmesine meydan vermemeye ve içinde oturanlara (varsa) karşı İyi davranmaya mecburdur.\n\n2- Kiralanan yerin su, elektrik, havagazı ve kullandığı takdirde yakıt masrafları kiracıya aittir.\n\n3- Kiralanan şeyin tamiri lazım gelir veya üçüncü bir şahıs onun üzerine bir hak iddia ederse kiracı hemen mal sahibine haber vermeye mecburdur. Haber vermezse zarardan mesul olacaktır. Kiracı zaruri tamiratın icrasına müsaade etmeye mecburdur. Kiralanan şeyin alelade kullanılması için\n\nmenteşelemek, cam taktırmak, reze koymak, kilit ve sürgü yerleştirmek, badana gibi ufak tefek kusurlar mal sahibine haber verilmeden ve münasip müddet beklemeden kiracı tarafından yaptırılırsa masraflar mal sahibinden istenmez.\n\n4- Kiralanan şeyin Emlak vergisi ve tamiri mal sahibine, kullanılması için lazım gelen ıslah masrafları kiracıya aittir. Bu hususta âdete bakılır.\n\n5- Kiracı kiraladığı şeyi mukaveleye göre kullanmış olması hesabıyla orada ve eşyasında husule gelen eksiklik ve değişiklikten ve olağan kullanmadan doğan yıpranmadan mesul olmayacaktır.\n\n6- Bu sözleşmede yazılı bulunmayan hükümlere ihtiyaç duyulduğunda, Medeni Kanun, Türk Borçlar\nKanunu ve diğer yürürlükteki alakalı kanun ve Yargıtay kararları uygulanır.\n______________________________________",
+          "qas": [
+            {
+              "id": "real_kira_34_p1_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk Borçlar\nKanunu",
+                  "answer_start": 2673
+                }
+              ]
+            },
+            {
+              "id": "real_kira_34_p1_kira_expenses",
+              "question": "Aidat, elektrik ve su gibi yan giderleri hangi taraf karşılar?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kiracıya aittir",
+                  "answer_start": 1721
+                }
+              ]
+            },
+            {
+              "id": "real_kira_34_p1_unans_1",
+              "question": "Müteselsil kefilin azami kefalet tutarı kaç TL'dir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "ı ortaya çıkacak zararlar ile ilgili sorumluluğunu ortadan kaldırmayacaktır.\n\n14. Tarafların tebligat adresleri kira sözleşmesinin ön yüzünde yazılmıştır. Adres veya e-posta değişikliği karşı tarafa yazılı olarak bildirilmedikçe, mevcut adreslere gönderilecek tebligatlar bila tebliğ olsa dahi muhatabın sözleşmede yazılı adresine götürüldüğü gün tebliğ olunmuş sayılacak ve geçerli bir tebligatın tüm sonuçlarını doğuracak, ayrıca başka bir usul ile tebligat yapılmasına gerek olmayacaktır.\n\n15. Kiralanan gayrimenkul Belediyenin ihtiyacı olması durumunda taşınmazı satarsa, kiralayan aynı şartlarda sözleşmeye uymak zorundadır.\n\n16. Kiracı, kiralanan Kafe ve Restoran tesisini her gün açık bulunduracak, Kafe ve Restoranı devamlı faal ve temiz tutacaktır.\n\n17. Kiralanan Kafe ve Restoran tesisin işletmesinde uygulanacak tavan ücret tarifesini Belediye\nEncümeni belirleyecektir. Kiracı, Kafe ve Restoran da satışını yaptığı tüm ürünlerin yemek, pasta, çay, su vb. gibi tüm satılan mal/mamul, hizmet ve işgal ücretinin belirlenmesi için; Belediye\nBaşkanlığına müracaat edecek ve Belediye Encümenince uygun görülen zaman aralığında belirlenen tavan ücret tarifesine göre tesisi işletecektir.\n\n18. Herhangi bir anlaşmazlık vukuunda taraflar DERİNKUYU Mahkemeleri’nin ve İcra\nDaireleri’nin yetkili olacağını kabul etmişlerdir.\n\n19. Hususi şartlar hüküm altına alınan hallerde genel şartlar değil hususi şartlar uygulanır.\n\n20. Bu anlaşma taraflar arasında …./…./2026 tarihinde İki (2) nüsha (4 Sayfa 20 Madde) olarak tanzim edilmiş ve içeriği taraflarca okunup imza altına alınmıştır.\n\nKİRACI\n\nKİRAYA VEREN\n\nYAZIHÜYÜK BELEDİYE BAŞKANLIĞI ADINA\n\nBirol DEMİRDELEN\nBelediye Başkanı",
+          "qas": [
+            {
+              "id": "real_kira_34_p4_court",
+              "question": "Uyuşmazlıklarda yetkili mahkeme neresidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "DERİNKUYU Mahkemeleri",
+                  "answer_start": 1240
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "real_nda_01",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -6963,7 +7274,7 @@
     {
       "id": "real_nda_02",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "validation",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -7036,7 +7347,7 @@
     {
       "id": "real_nda_03",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -7130,7 +7441,7 @@
     {
       "id": "real_nda_04",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -7454,7 +7765,7 @@
     {
       "id": "real_nda_06",
       "title": "real_nda_06",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -7511,7 +7822,7 @@
     {
       "id": "real_nda_07",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -7562,7 +7873,7 @@
     {
       "id": "real_nda_08",
       "title": "GİZLİLİK, FİKRİ MÜLKİYET VE",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -7645,7 +7956,7 @@
     {
       "id": "real_nda_09",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -7707,7 +8018,7 @@
     {
       "id": "real_nda_10",
       "title": "BŞEÜ-BİDB Belge No",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -8058,7 +8369,7 @@
     {
       "id": "real_nda_14",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "test",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -8202,7 +8513,7 @@
     {
       "id": "real_nda_15",
       "title": "KİŞİSEL VERİLERİN İŞLENMESİ, KORUNMASI ve AKTARILMASI HAKKINDA",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -8281,7 +8592,7 @@
     {
       "id": "real_nda_16",
       "title": "real_nda_16",
-      "split": "train",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -8327,7 +8638,7 @@
     {
       "id": "real_nda_17",
       "title": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ TEKNOLOJİ TRANSFER OFİSİ ANONİM ŞİRKETİ",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -8489,7 +8800,7 @@
     {
       "id": "real_nda_19",
       "title": "real_nda_19",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -8614,7 +8925,7 @@
     {
       "id": "real_nda_21",
       "title": ": SZL.02",
-      "split": "validation",
+      "split": "test",
       "source": "real",
       "paragraphs": [
         {
@@ -8828,7 +9139,7 @@
     {
       "id": "real_nda_24",
       "title": "real_nda_24",
-      "split": "train",
+      "split": "validation",
       "source": "real",
       "paragraphs": [
         {
@@ -8996,7 +9307,7 @@
     {
       "id": "real_nda_26",
       "title": "GİZLİLİK SÖZLEŞMESİ",
-      "split": "test",
+      "split": "train",
       "source": "real",
       "paragraphs": [
         {
@@ -9072,6 +9383,403 @@
                 {
                   "text": "İstanbul Tahkim Merkezi",
                   "answer_start": 80
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_28",
+      "title": "Rev: 00",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "Rev: 00\n\n1 / 4\n\nT.C. Ek-9\nBİRUNİ ÜNİVERSİTESİ\nİÇ AĞ UZAKTAN ERİŞİM GİZLİLİK SÖZLEŞMESİ\nTARAFLAR\n1. Biruni Üniversitesi (kısaca “Üniversite” olarak anılacaktır)\n\n10. Yıl Caddesi Protokol Yolu No: 45 Topkapı / İstanbul\n2. ……………………......................................................................................… (kısaca “Kuruluş” olarak anılacaktır)\nGİZLİLİĞE İLİŞKİN HÜKÜMLER\n1. Amaç ve Konu\nKuruluş ile Üniversite arasında imzalanan İşbu Sözleşme, hizmet alım sözleşmesi kapsamında hizmete ve amaca özel olarak yürütülen çalışmalar ile ilgili olarak Kuruluşa, Üniversite tarafından İç Ağ Uzaktan Erişim hakkı sağlanmasını ve bu erişim hakkı çerçevesinde veya hizmet sunumu sırasında edinilen bilgilerin/verilerin bulunduğu ortamdan bağımsız olarak gizliliğini ve muhafazasını sağlamak konusunda Üniversite ve Kuruluşun karşılıklı sorumluluk ve haklarını tanımlar.\n2. İç Ağ Uzaktan Erişim Tanımı\nÜniversite bünyesinde çalışan kişilere hizmet/mal sağlayan kuruluşların destek süreçlerinde kullanmaları üzere sağlanan çevirmeli ağ, internet üzerinden ve/veya benzeri teknolojiler kullanılarak amaca yönelik ve hizmete özel uygulamaların tümü “ İç Ağ Uzaktan Erişim” olarak tanımlanmıştır.\nİç Ağ Uzaktan Erişim, Üniversite bünyesinde destek veren kuruluşlara (hizmet sağlayıcı şirketler, mal tedarikçilere vs.)\nBilişim Teknolojileri Direktörlüğünün onayı dahilinde hizmete ve amaca özel olarak sağlanır. Bu kullanım hakkı 3. kişi ya da kişilere Üniversitenin yazılı onayı olmadan hiçbir şekilde devredilemez, kullandırılamaz. Bu hak kapsamında sağlanan bilgilerin gizliliği hak sağlanan kişilerin ve/veya kurumların sorumluluğundadır.\nUzaktan erişim sağlanan sunucular üzerinde yapılan işlemlerin (klasör açma, dosya silme, dosya kopyalama, sunucu üzerinden herhangi bir dosyayı e-posta ile gönderme, vd.) ekran görüntüleri kayıt altına alınacaktır.\n3. Gizli Bilginin Tanımı\nGizli bilgi, çalışma ile ilgili olanlarla sınırlı olmamak üzere Kuruluş tarafından edinilen her türlü bilgiyi ifade eder.\nAşağıdaki bilgiler taraflarca kesinlikle “GİZLİ BİLGİ” olarak kabul edilmiştir:\n- 6698 sayılı Kişisel Verilerin Korunması Kanunu ile tanımlanan kişisel veriler.\n- Açıklanması halinde kişi ve kurumlara maddi veya manevi zarar verme ya da herhangi bir kişi veya kuruma haksız yarar sağlama ihtimali bulunan her türlü bilgi ve belge.\n- Yürürlükteki mevzuat ve iç düzenlemeler uyarınca Üniversite ve personeli tarafından gizli tutulması gereken elektronik ortamdaki veya kağıt ortamdaki resmi ya da özel her tür bilgi, belge, veri ve kayıtları, uygulama yazılım kodları, veri tabanı şemaları ve bunlarla ilgili dokümantasyon.\n- İşbu Sözleşme kapsamında doğrudan ya da dolaylı, sözlü veya yazılı şekilde elde edilen veya elektronik ortamda bulunan resmi ya da özel, teknik, mali, hukuki, idari her türlü bi",
+          "qas": [
+            {
+              "id": "real_nda_28_p1_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 2081
+                }
+              ]
+            },
+            {
+              "id": "real_nda_28_p1_nda_party",
+              "question": "Gizlilik sözleşmesinin taraflarından biri hangi kurum veya şirkettir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Biruni Üniversitesi",
+                  "answer_start": 99
+                }
+              ]
+            },
+            {
+              "id": "real_nda_28_p1_nda_kvkk",
+              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 2081
+                }
+              ]
+            },
+            {
+              "id": "real_nda_28_p1_unans_2",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_29",
+      "title": "GİZLİLİK SÖZLEŞMESİ",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "GİZLİLİK SÖZLEŞMESİ\n(Karşılıklı – Non-Disclosure Agreement)\nMADDE 1 – TARAFLAR\nAÇIKLAYAN / ALAN TARAF A | AÇIKLAYAN / ALAN TARAF B\nUnvanı / Adı Soyadı: [ŞİRKET UNVANI / AD SOYAD] | Unvanı / Adı Soyadı: [ŞİRKET UNVANI / AD SOYAD]\nVergi dairesi ve no / T.C. Kimlik No: [NUMARA] | Vergi dairesi ve no / T.C. Kimlik No: [NUMARA]\nAdresi: [AÇIK ADRES] | Adresi: [AÇIK ADRES]\nYetkili temsilci / e-posta / KEP: [AD SOYAD / E-POSTA / KEP] | Yetkili temsilci / e-posta / KEP: [AD SOYAD / E-POSTA / KEP]\nMADDE 2 – AMAÇ\nTaraflar, [AMAÇ – örn. [PROJE ADI] projesi için iş birliği olanaklarının değerlendirilmesi / tedarik ilişkisi kurulması / yatırım görüşmeleri] (“Amaç”) kapsamında birbirlerine gizli bilgi açıklayacaklardır. Bu sözleşme, açıklanan bilgilerin korunmasına ilişkin koşulları düzenler; taraflara Amaç'a ilişkin bir sözleşme yapma yükümlülüğü getirmez.\nMADDE 3 – GİZLİ BİLGİ\nGizli Bilgi; bir tarafın diğerine yazılı, sözlü, elektronik veya görsel olarak açıkladığı, gizli olduğu belirtilen veya niteliği gereği gizli olduğu anlaşılan her türlü bilgiyi kapsar. Özellikle: ticari sırlar, müşteri ve tedarikçi listeleri, fiyat, maliyet ve kâr bilgileri, iş planları, finansal tablolar, yazılım kaynak kodları, algoritmalar, tasarımlar, teknik çizimler, formüller, know-how, personel bilgileri ve bu sözleşmenin varlığı ile içeriği Gizli Bilgi'dir.\nAşağıdaki bilgiler Gizli Bilgi sayılmaz: (a) alan tarafın kusuru olmaksızın kamuya mal olmuş bilgiler; (b) alan tarafın açıklamadan önce hukuka uygun biçimde sahip olduğunu belgelediği bilgiler; (c) gizlilik yükümlülüğü altında olmayan üçüncü kişiden hukuka uygun biçimde edinilen bilgiler; (d) alan tarafın Gizli Bilgi'den yararlanmaksızın bağımsız olarak geliştirdiğini belgelediği bilgiler.\nMADDE 4 – YÜKÜMLÜLÜKLER\nAlan taraf, Gizli Bilgi'yi yalnız Amaç için kullanır; başka bir amaçla kullanamaz, tersine mühendislik yapamaz.\nGizli Bilgi'yi, kendi gizli bilgilerine gösterdiği özenden az olmamak üzere ve en az makul düzeyde özenle korur; yetkisiz erişimi önleyecek teknik ve idari tedbirleri alır.\nGizli Bilgi'yi yalnız Amaç için bilmesi gereken çalışanlarına, yöneticilerine ve danışmanlarına, bu sözleşmedekine eşdeğer yazılı gizlilik yükümlülüğü altında açıklayabilir; bunların ihlallerinden sorumludur.\nMahkeme kararı, idari emir veya kanun gereği açıklama zorunluluğu doğarsa, hukuken mümkün olduğu ölçüde açıklayan tarafa önceden bildirir ve açıklamayı zorunlu kısımla sınırlar.\nGizli Bilgi'de kişisel veri bulunması hâlinde taraflar 6698 sayılı Kanun'a uygun hareket eder; alan taraf verileri yalnız Amaç ile sınırlı işler.\nMADDE 5 – FİKRİ HAKLAR\nGizli Bilgi'nin açıklanması, alan tarafa patent, marka, telif, tasarım veya başka bir fikri mülkiyet hakkı ya da lisans vermez. Gizli Bilgi ve kopyaları açıklayan tarafın mülkiyetinde kalır.\nMAD",
+          "qas": [
+            {
+              "id": "real_nda_29_p1_nda_exception",
+              "question": "Hangi bilgiler gizlilik yükümlülüğünün istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kamuya mal olmuş bilgiler",
+                  "answer_start": 1423
+                }
+              ]
+            },
+            {
+              "id": "real_nda_29_p1_unans_1",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "Gizli Bilgi; bir tarafın diğerine yazılı, sözlü, elektronik veya görsel olarak açıkladığı, gizli olduğu belirtilen veya niteliği gereği gizli olduğu anlaşılan her türlü bilgiyi kapsar. Özellikle: ticari sırlar, müşteri ve tedarikçi listeleri, fiyat, maliyet ve kâr bilgileri, iş planları, finansal tablolar, yazılım kaynak kodları, algoritmalar, tasarımlar, teknik çizimler, formüller, know-how, personel bilgileri ve bu sözleşmenin varlığı ile içeriği Gizli Bilgi'dir.\nAşağıdaki bilgiler Gizli Bilgi sayılmaz: (a) alan tarafın kusuru olmaksızın kamuya mal olmuş bilgiler; (b) alan tarafın açıklamadan önce hukuka uygun biçimde sahip olduğunu belgelediği bilgiler; (c) gizlilik yükümlülüğü altında olmayan üçüncü kişiden hukuka uygun biçimde edinilen bilgiler; (d) alan tarafın Gizli Bilgi'den yararlanmaksızın bağımsız olarak geliştirdiğini belgelediği bilgiler.",
+          "qas": [
+            {
+              "id": "real_nda_29_m3_nda_exception",
+              "question": "Madde 3 kapsamında: Hangi bilgiler gizlilik yükümlülüğünün istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kamuya mal olmuş bilgiler",
+                  "answer_start": 546
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_30",
+      "title": "Firma Paraf:",
+      "split": "test",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "Firma Paraf:\n\nTARAFLAR\n\nKurum :\n\nİstanbul Teknik Üniversitesi\nBilgi İşlem Daire Başkanlığı\n\nYetkili :\n\nAdres :\nİTÜ Ayazağa Yerleşkesi\nBilgi İşlem Daire Başkanlığı\nSarıyer / İSTANBUL\n\nTedarikçi / İlgili Firma:\n\nYetkili personel :\n\nAdres :\n\nİşbu Gizlilik Sözleşmesi (“Sözleşme”), yukarıda bilgileri verilen Kurum ve Tedarikçi/İlgili\nFirma (“Firma”) arasında ……/ .…./ ……… tarihinde yürürlüğe girmek kaydıyla akdedilmiştir.\n\nKurum, Kişisel Verilerin Korunması Kanunu gözetilerek yapacağı çalışmaları için alacağı danışmanlık hizmetleri kapsamında, Firma ile kuruma özel bilgilerini yazılı ve sözlü olarak paylaşacaktır.\n\nİşbu Sözleşme, Kurum’un Firma ile arasındaki bilgi alışverişi esnasında gizli tutulması gereken bilgileri tanımlamak ve bu bilgilerin korunmasına yönelik olarak Kurum’un hak ve\nFirma’nın yükümlülüklerini tesis etmek amacıyla akdedilmektedir.\n\n1. Gizli Bilgi’nin Tanımı:\n\nSözleşme’ye konu olan ve taraflar arasında tesis edilen gizlilik ilkesi kapsamında; Firma doğrudan veya dolaylı, yazılı veya sözlü, görsel, manyetik veya herhangi başka bir ortamda bulunan ve Kurumun kendisi, işçileri, acentaları ya da çalışanlarınca Firmanın işçileri, acentaları ya da çalışanlarına açıklanan “Gizli Bilgi” olarak tanımlanacak bilgiler;\n\na) her türlü Kurum’a özel bilgi, fikir, buluş, iş, metod,\nb) patent, know-how, telif hakkı, marka, ticari sır\nc) yasal korumaya konu olan ya da olmayan her türlü yenilik\nd) Firma ile Kurum arasındaki kurmaya niyetlendikleri ve/veya kurulan danışmanlık hizmetleri kapsamında Firma’nın öğreneceği yazılı veya sözlü tüm ticari, mali, teknik bilgiler, hukuki\n\nFirma Paraf:\n\nyazılı veya sözlü bilgiler, abonelik ve konuşma bilgileri, maliyet ve gider bilgileri; vergi planları ve tavsiyeleri; mevzuata ilişkin bilgiler; fiyatlandırma bilgileri\ne) ilerlemeye yönelik sair projeler,\nf) kendisinin yazdığı, bulduğu, geliştirdiği, yapmayı veya uygulamaya döktüğü veri tabanı, bilgisayar programları ve bunların dokümanları, şifreleme teknikleri, prosesler, reklam, ambalajlama ve pazarlama planları, ürün planları, teknik planlar, mühendislik verileri, personel bilgileri, şartnameler, teklifler, veriler, grafikler, formüller, süreçler, dizaynlar, planlar, örnekler, raporlar, finansal bilgiler, müşteri bilgileri, tanımlar, bilgisayar programları, tasarımlar, analizler, şifreler, teknikler, kavramlar, sistemler, deneysel çalışmalar gizli bilgi olarak kabul edilir.\n\nh) Bunlarla sınırlı olmama koşulu ile Kurum’un personeli, temsilcisi veya mali ve hukuk danışmanı tarafından hazırlanan ve sözkonusu bilgileri içeren, yansıtan veya onlardan sağlanan tüm belgeler ve diğer bilgiler de dahildir.\n\nYukarıda Gizli Bilgi olarak tanımlanan konuların koruma mükellefiyeti ifşa eden tarafın kendisi, işçileri, acentaları ya da çalışanlarınca diğer tarafın işçileri, acen",
+          "qas": [
+            {
+              "id": "real_nda_30_p1_nda_party",
+              "question": "Gizlilik sözleşmesinin taraflarından biri hangi kurum veya şirkettir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "İstanbul Teknik Üniversitesi",
+                  "answer_start": 33
+                }
+              ]
+            },
+            {
+              "id": "real_nda_30_p1_unans_1",
+              "question": "Bilgi Veren'in yerinde denetim hakkı yılda kaç kez kullanılabilir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "ir.\n\nh) Bunlarla sınırlı olmama koşulu ile Kurum’un personeli, temsilcisi veya mali ve hukuk danışmanı tarafından hazırlanan ve sözkonusu bilgileri içeren, yansıtan veya onlardan sağlanan tüm belgeler ve diğer bilgiler de dahildir.\n\nYukarıda Gizli Bilgi olarak tanımlanan konuların koruma mükellefiyeti ifşa eden tarafın kendisi, işçileri, acentaları ya da çalışanlarınca diğer tarafın işçileri, acentaları ya da çalışanlarına açıklanan bilgileri de kapsar.\n\n2. Gizli Bilgi’nin Korunması\n\nFirma işbu Sözleşme çerçevesinde Kurumdan herhangi bir şekilde temin edecekleri Gizli\nBilgi’leri;\n\n• devamlı olarak gizli tutacağını, saklayacağını, koruyacağını,\n• doğrudan ya da dolaylı olarak aralarındaki ilişkinin amaçları dışında kullanmayacaklarını,\n• Kurumun yazılı rızası olmaksızın üçüncü şahıslara açıklamayacaklarını ve vermeyeceklerini,\n\ngayrikabili rücu olarak peşinen beyan ve taahhüt etmektedir.\n\nKurum Gizli Bilgi’yi elektronik ortamda paylaşmama, gerektiğinde gösterme fakat bir kopyasını vermeme hakkına sahiptir.\n\nFirma -Kişiye özel olarak verilen gizli bilgiler hariç- ancak zorunlu hallerde ve işi gereği bu bilgiyi öğrenmesi gereken işçilerine ve alt çalışanlarına bu bilgiyi verebilecekleri gibi, bilginin gizliliği hususunda da işçilerini ve alt çalışanlarını uyarırlar. Firma işçilerinin ve alt çalışanlarının işbu Sözleşme yükümlülüklerine aykırı davranmaları halinde doğrudan sorumlu olacağını peşinen kabul ve taahhüt eder.\n\n3. Gizli Bilgi Tanımına Girmeyen Bilgiler\n\na) Kurumdan birinin kusuru söz konusu olmaksızın kamuya malolmuş bilgiler,\nb) Yürürlükte olan kanun ya da düzenlemeler ya da verilmiş olan bir mahkeme kararı, idari emir gereğince açıklanması gereken bilgiler.\n\nFirma, Kurum’un Gizli Bilgi’lerinin ve bu bilgilerdeki haklarının yine Kurum mülkiyetinde olduğunu ve bu bilgilerin ifşa edilmesinin ifşa eden tarafa herhangi bir hak vermeyeceğini kabul eder. Kurum, Gizli Bilgisi’nin tamlığı, doğruluğu, kesinliği hakkında bir garanti veremez.\n\nFirma Paraf:\n\n4. Önlemler\n\nKurum, Firma’nın Kurum Gizli Bilgi’si hakkında yetkisiz bir ifşanın varlığına yol açtığından haberdar olursa Firmayı derhal ve yazılı olarak bu yetkisiz ifşa hakkında bilgilendirir ve bu sebeple maruz kalacağı zararları azaltmak için elinden gelen tüm gayreti gösterir. Kurum, gerek kendiliğinden, gerekse Firmanın bildirimi üzerine bu ifşanın varlığını öğrenmesinden itibaren ve masrafları Firma’ya ait olmak kaydıyla kanunlarda belirtilen tüm yollara başvurabileceği gibi, maruz kaldığı her türlü zarar ve ziyanın tazminini de talep edebilir.\nFirma Kurumun maruz kaldığı dolaylı zarar ve ziyanlar dışında doğrudan zarar ve ziyanı karşılamayı peşinen kabul ve taahhüt eder.\n\nFirma her durumda bu sözleşmeye aykırı davranışlar için en az\n………………………………………………………………… para cezası ödemeyi ve Kurum taraf",
+          "qas": [
+            {
+              "id": "real_nda_30_p2_nda_exception",
+              "question": "Hangi bilgiler gizlilik yükümlülüğünün istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kamuya malolmuş bilgiler",
+                  "answer_start": 1534
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "ce ve bu ilişkinin herhangi bir nedenle sona ermesini takiben 100 (yüz) yıl süre ile yürürlükte kalmaya devam edecektir. Bu Sözleşme ya da buradaki herhangi bir hak tamamen ya da kısmen devir konusu olamaz.\n\n11. Uygulanacak Hukuk ve Yetkili Mahkeme\n\nBu Sözleşme’nin yorumunda ve işbu Sözleşme sebebiyle ortaya çıkacak olan tüm uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkili olup, Türk hukuku uygulanır.\nDavalarda, Kurum defter ve kayıtlarının yegâne delil teşkil edeceği, muhatabın Kurum aleyhine yemin teklif edemeyeceği esası geçerlidir. İşbu Sözleşmenin herhangi bir hükmünün mevcut ya da gelecekteki kanunlar muvacehesinde kanuna aykırı, geçersiz ya da uygulanamaz olması halinde, bu hüküm ya da hükümler tamamen tefrik edilebilecek ve İşbu\nSözleşme söz konusu kanuna aykırı, geçersiz ya da uygulanamaz hüküm ya da hükümler\nİşbu Anlaşmaya hiç dahil edilmemişçesine tefsir ve icra edilecek ve Sözleşmenin geri kalan hükümleri tamamen geçerli ve yürürlükte kalacak ve bu kanuna aykırı, geçersiz ya da uygulanamaz hüküm ya da hükümler veya onların tefrik edilmesinden etkilenmeyecektir.\n\n12. Kopyalar\n\nİşbu Sözleşme bir ya da daha fazla sayıda nüsha halinde akdedilebilir ve bu nüshalardan her biri asıl olarak kabul edilir, ancak hepsi birlikte aynı sözleşmeyi teşkil eder. İşbu Sözleşmeyi imzalatan her kişi ve taraf İşbu Sözleşmeyi kendisi ve eğer varsa, aşağıda imza kısmında atıfta bulunulan diğer kuruluş namına imzalamak için tam yetki ve salahiyeti haiz olduğunu beyan ve taahhüt eder. Taraflar İşbu Sözleşmede yazılı olan yükümlülüklerin burada yazılı olan ölçüde tarafların bağlayıcı taahhütleri olduğunu kabul ederler. Ancak, bu taahhütler tarafları herhangi bir işbirliği faaliyetini sürdürmeye icbar etmez.\n\n13. Geçerlilik\n\nİşbu Sözleşme maddelerinden herhangi biri geçersiz sayılır ya da iptal edilir veya uygulanmazsa, bu hal Sözleşme’nin diğer maddelerinin geçerliğine etki etmez.\n\n14. İhtarlar\n\nTaraflar, aralarında Sözleşme gereğince yapılacak olan tüm bildirimlerin yazılı olması gerektiğini, ayrıca, aksi yazılı olarak bildirilmedikçe yukarıda yazılı adreslerinin kanuni tebligat adresleri olduğunu beyan ile bu adreslere yapılacak yazılı bildirimlerin kanunen geçerli tebligatın bütün hukuki sonuçlarını doğuracağını kabul etmişlerdir.\n\n15. İşbu Gizlilik Sözleşmesi’nin akdedilmiş olması, Tarafları, yapılması düşünülen İş dâhil herhangi bir sözleşmenin akdedilmesi için kabul ve taahhüt altına sokmaz.\n\nFirma Paraf:\n\n16. Damga Vergisi\n\nİş bu sözleşmeden doğan her türlü vergi, resim, harç ve sair mali yükümlülükler\nTedarikçi/İlgili Firma tarafından ödenecek olup ödeme makbuzlarının bir nüshası Kurum’a yasal süresi içerisinde ibraz edilecektir.\n\nİşbu Sözleşme […../…../ ……..] tarihinde, İstanbul’da …… orijinal nüsha halinde hazırlanmış olup, taraflar ve hale",
+          "qas": [
+            {
+              "id": "real_nda_30_p4_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk hukuku",
+                  "answer_start": 396
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "a) Kurumdan birinin kusuru söz konusu olmaksızın kamuya malolmuş bilgiler,\nb) Yürürlükte olan kanun ya da düzenlemeler ya da verilmiş olan bir mahkeme kararı, idari emir gereğince açıklanması gereken bilgiler.\n\nFirma, Kurum’un Gizli Bilgi’lerinin ve bu bilgilerdeki haklarının yine Kurum mülkiyetinde olduğunu ve bu bilgilerin ifşa edilmesinin ifşa eden tarafa herhangi bir hak vermeyeceğini kabul eder. Kurum, Gizli Bilgisi’nin tamlığı, doğruluğu, kesinliği hakkında bir garanti veremez.\n\nFirma Paraf:",
+          "qas": [
+            {
+              "id": "real_nda_30_m3_nda_exception",
+              "question": "Madde 3 kapsamında: Hangi bilgiler gizlilik yükümlülüğünün istisnasıdır?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "kamuya malolmuş bilgiler",
+                  "answer_start": 49
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Bu Sözleşme’nin yorumunda ve işbu Sözleşme sebebiyle ortaya çıkacak olan tüm uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkili olup, Türk hukuku uygulanır.\nDavalarda, Kurum defter ve kayıtlarının yegâne delil teşkil edeceği, muhatabın Kurum aleyhine yemin teklif edemeyeceği esası geçerlidir. İşbu Sözleşmenin herhangi bir hükmünün mevcut ya da gelecekteki kanunlar muvacehesinde kanuna aykırı, geçersiz ya da uygulanamaz olması halinde, bu hüküm ya da hükümler tamamen tefrik edilebilecek ve İşbu\nSözleşme söz konusu kanuna aykırı, geçersiz ya da uygulanamaz hüküm ya da hükümler\nİşbu Anlaşmaya hiç dahil edilmemişçesine tefsir ve icra edilecek ve Sözleşmenin geri kalan hükümleri tamamen geçerli ve yürürlükte kalacak ve bu kanuna aykırı, geçersiz ya da uygulanamaz hüküm ya da hükümler veya onların tefrik edilmesinden etkilenmeyecektir.",
+          "qas": [
+            {
+              "id": "real_nda_30_m11_gov_law",
+              "question": "Madde 11 kapsamında: Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk hukuku",
+                  "answer_start": 146
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_31",
+      "title": "real_nda_31",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "GİZLİLİK SÖZLEŞMESİ\n\nİşbu Gizlilik Sözleşmesi,\n\nOrta Mahalle Üniversite Cad. No: 27 34956 Tuzla İstanbul adresinde mukim Sabancı\nÜniversitesi (işbu sözleşmede bundan böyle kısaca “Gizli Bilgiyi Veren” olarak anılacaktır) ile\n_____________________________________________________________ adresinde mukim ___________________ Vergi Dairesine kayıtlı _________________ Vergi Numaralı\n______________ irtibat numaralı __________________________________ (işbu sözleşmede bundan böyle kısaca “Gizli Bilgiyi Alan” olarak anılacaktır) arasında imza altına alınmıştır.\nGizli Bilgiyi Veren ve Gizli Bilgiyi Alan işbu sözleşmede ayrı ayrı “Taraf”, birlikte “Taraflar” olarak anılacaktır.\n\nGİRİŞ:\n\n➢ Gizli Bilgiyi Veren, Gizli Bilgiyi Alan tarafından yerine getirilecek hizmetler ve/veya tedarik edilecek ürünler (işbu sözleşmede bundan böyle kısaca “İş” olarak anılacaktır) ile ilgili tamamı gizli nitelikte olan (sayılanlarla sınırlı olmamak üzere) kişisel, ticari, mali, hukuki ve teknik bilgiler, patent, lisans ve telif hakları gibi bütün fikri ve sınai mülkiyet hakları ve mali hakları, ticari marka, ticari sır, reklam ve pazarlama planları, ürün planları, üretim bilgileri, teknik planlar, ve bunları içeren her türlü yazılı bilgi, belge, yazılım, sözlü, görsel, örnekler veya modeller ile açıklanan yazılı olan ve olmayan bilgiler ve/veya Gizli\nBilgiyi\nVeren tarafından, Gizli Bilgiyi\nAlan’a verilebilecek cihazların veya komponentlerinin incelenmesi, test edilmesi ve benzeri yöntemlerin kullanılması, tesis ziyareti sırasında görsel olarak edinilen yahut üretim veya ürün incelemesi sureti ile edinilebilecek bilgiler ile tarafların faaliyet gösterdikleri mevcut iştigal sahalarında genellikle gizli olarak kabul edilen bilgiler, tüm ticari, finansal, teknik, operasyonel ve benzer bilgi, veri ve belgeler çizimler, parça çizimleri, skeçler, parça örnekleri, kalıplar, numuneler, taslak resimler, parça listesi, mühendislik bilgisi, üretim bilgisi, performans bilgisi, CAD Data, plan, dizayn, tasarım, spesifikasyon, ölçü, formül, araştırma ve test sonuçları ve benzeri diğer bilgileri (bundan sonra kısaca “Bilgiler” olarak anılacaktır) basılı, sözlü, görsel ve/veya elektronik ortamlarda Gizli Bilgiyi Alan’a vermiş ya da verecektir.\nbasılı, sözlü, görsel ve/veya elektronik ortamlarda Gizli Bilgiyi Alan’a vermiş ya da verecektir.\n\nBu çerçevede Taraflar, Gizli Bilgiyi Veren tarafından Gizli Bilgiyi Alan’a verilmiş /verilecek\nBilgiler ile ilgili olarak aşağıdaki şekilde anlaşmışlardır.\n\n1. Bu sözleşme çerçevesinde, Gizli Bilgiyi Veren tarafından Gizli Bilgiyi Alan’a\n(sayılanlarla sınırlı olmamak kaydıyla) yazılı, sözlü, basılı, görsel ya da elektronik ortamda ifşa edilen Bilgiler’in tamamı ve İş, ticari nitelikte olup gizli bilgi mahiyetindedir.\n\n2. Gizli Bilgiyi Alan, İş’in ve Bilgiler’in gi",
+          "qas": [
+            {
+              "id": "real_nda_31_p1_nda_party",
+              "question": "Gizlilik sözleşmesinin taraflarından biri hangi kurum veya şirkettir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Tuzla İstanbul adresinde mukim Sabancı\nÜniversitesi",
+                  "answer_start": 90
+                }
+              ]
+            },
+            {
+              "id": "real_nda_31_p1_unans_2",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "bu amaç dışında herhangi bir amaç için kullanmayacak ya da ifşa etmeyecektir.\n\n8. Aksi açık bir şekilde yazılı olarak belgelenmedikçe, bu sözleşmedeki hiçbir hüküm,\nBilgiler ya da Bilgiler’in kullanımı ile ilgili olarak Gizli Bilgiyi Alan’a bir hak, lisans, izin ya da yetki verildiği şeklinde yorumlanamaz.\n\n9. Gizli Bilgiyi Alan, ifşa edilen Bilgiler’den yazılı olanların orijinallerini, kopyaları ve özetlerini, sözlü olarak ifşa edilen Bilgiler’in bütün yazılı dökümleri ve notlarını, elektronik ortamda saklanan Bilgiler’in ise tüm kopyalarını ve bu çerçevede kayıtları içeren tüm belgelerini, Gizli Bilgiyi Veren’in yazılı talebi üzerine derhal (ve her halükarda en geç 3 gün içerisinde) Gizli Bilgiyi Veren’e iade edecek ya da Gizli Bilgiyi Veren’in yazılı talimatı üzerine imha edecek / kayıtlarından silecektir.\n\n10. Gizli Bilgiyi Alan, işbu sözleşmede düzenlenmiş olan gizlilik yükümlülüğünü ihlal edilmesi nedeniyle Gizli Bilgiyi Veren’in doğrudan ya da dolaylı olarak ya da gelecekte maruz kalabileceği her türlü zararları tazmin edecektir. Gizli Bilgiyi Alan, ayrıca, işbu sözleşme çerçevesinde tanımlanan gizliliğin ihlali durumunda sözleşme bedelinin %10 (\nYüzde On ) tutarı kadar cezai şart olarak ödemeyi kabul ve taahhüt eder.\n\n11. Gizli Bilgiyi Alan, Bilgiler’in işbu sözleşmeye aykırı biçimde açıklandığından haberdar olduğunda, derhal ve yazılı olarak Gizli Bilgiyi Veren’e durumu bildirmekle yükümlüdür.\n\n12. Gizli Bilgiyi Alan; 6698 sayılı Kişisel Verilerin Korunması Kanunu (“6698 sayılı Kanun”) ve Kişisel Verileri Koruma Kurulu kararları başta olmak üzere, kişisel verilerin korunması ile ilgili yürürlükte bulunan tüm düzenlemelere, usul ve esaslara uygun davranmak,\n\nfaaliyetlerini 6698 sayılı Kanun ve ilgili mevzuatla uygun şekilde yürütmek yükümlülüğü altındadır. İşbu başlık altında yer alan tanımlar bakımından 6698 sayılı Kanun ve ilgili ikincil düzenlemeleri esas alınacaktır. Uygun olduğu ölçüde, kişisel veri kavramı özel nitelikli kişisel verileri de kapsamaktadır.\n\n13. Gizli Bilgiyi Alan işbu Sözleşme kapsamındaki faaliyetleri doğrultusunda elde ettiği/edeceği, hiçbir kişisel veriyi sözleşme amacının dışında (“Kişisel Veri”) kullanmayacak, toplamayacak, işlemeyecek, arşivlemeyecek ve gerek yurt içi gerekse de yurtdışındaki hiçbir kişi veya kuruma aktarmayacaktır.\n\n14. Gizli Bilgiyi Alan; Sözleşme’nin sona ermesi ile birlikte Kişisel Veriler’in silinmesi, yok edilmesi veya anonim hale getirilmesine ilişkin olarak 6698 sayılı Kanun başta olmak üzere, kişisel verilerin korunması ile ilgili yürürlükte bulunan tüm düzenlemelere, usul ve esaslara uygun bir biçimde sileceğini, yok edeceğini veya anonim hale getireceğini kabul eder.\n\n15. Gizli Bilgiyi Alan, Kişisel Veriler’e gerek kendi personeli gerekse üçüncü taraflarca yetkisiz bir şekilde erişilmesi",
+          "qas": [
+            {
+              "id": "real_nda_31_p3_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 1451
+                }
+              ]
+            },
+            {
+              "id": "real_nda_31_p3_nda_kvkk",
+              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+                  "answer_start": 1451
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_32",
+      "title": "real_nda_32",
+      "split": "train",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "KİŞİSEL VERİLERİN KORUNMASINA DAİR GİZLİLİK SÖZLEŞMESİ\nİş bu sözleşme Turhan Çelik Endüstriyel Mutfak Ekipmanları San. ve Tic. A.Ş. ile …………..…………….………………………………… arasında ….../……/…….. tarihinde yürürlüğe girmek üzere yapılmıştır.\nTaraflar, kurmuş oldukları iş ilişkisi (ticari ve/veya hizmet ilişkisi) gereğince yazılı, sözlü ya da elektronik ortamda bilgi alışverişinde bulunacaklarından, iş bu “Kişisel Verilerin Korunmasına Dair Gizlilik Sözleşmesi”nin imzalanması hususunda mutabakata varmışlardır.\nBuna göre;\na) Taraflar birbirleri arasında aktarılan kişisel verileri, 6698 Sayılı Kişisel Verilerin Korunması Hakkında Kanun’da (KVKK) öngörülen veri işlemeye ilişkin ilkelere ve işlenme şartlarına uygun olarak işleyeceklerdir. Taraflar, birbirlerine aktardıkları kişisel verilere ilişkin olarak; KVKK md. 10 uyarınca veri sahibini bilgilendirmek, md. 11 uyarınca kişisel verileri üzerindeki haklarını kullanmalarını temin etmek ve KVKK md. 5 uyarınca gerekli olan durumlarda açık rızalarını almakla yükümlüdürler. Taraflar bu yükümlülüklerini yerine getirmemelerinden kaynaklanacak her türlü zarardan sorumlu olacaklardır. Özellikle KVKK gereği aydınlatma ödevinin yerine getirilmemesi dolayısıyla söz konusu olacak idari para cezasından bu ödevini yerine getirmeyen taraf sorumlu olacaktır. Mevzu bahis yükümlülüklerin yerine getirilmemesi nedeniyle ilgili kişinin zararını tazmin eden taraf, diğer tarafa rücu edecektir.\nb) Taraflar birbirleri arasında aktarılan kişisel verileri, KVKK md. 7 uyarınca yasal olarak öngörülen süreler ve işleme amacının gerekli kıldığı süreler boyunca muhafaza edeceklerdir. Kişisel veriler içeren her türlü materyal, taraflar arasındaki ticari ilişkinin ya da iş bu gizlilik sözleşmesinin sona ermesi halinde ve karşı tarafın yazılı ihtarı üzerine derhal bu bilgilerin ait olduğu tarafa iade edilir.\nc) Taraflar birbirlerine aktardıkları kişisel verileri, sadece işleme amacı doğrultusunda kullanmakla yükümlü olup, iş ilişkisinin gerektirdiği amaçlar haricinde herhangi bir amaçla kullanmayacaklarını ve bu cihetle bu verileri üçüncü kişi ve/veya kişiler ile paylaşmayacaklarını kabul, beyan ve taahhüt ederler. Söz konusu kişisel verilerin, bu verileri talep etmeye yetkili olan kamu kurum ve kuruluşları ile paylaşılması hali istisnadır.\nd) Taraflar birbirlerine aktardıkları kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, kişisel verilere hukuka aykırı olarak erişilmesini önlemek ve kişisel verilerin muhafazasını sağlamak amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü fiziki, teknik ve idari tedbirleri alacaklardır. Taraflar birbirlerine aktardıkları kişisel verilerin güvenliğini KVKK md.12 anlamında sağlayamamaları durumunda doğacak zarardan birbirlerine karşı sorumlu olacaktır.\ne) Taraflar, birbirlerine aktard",
+          "qas": [
+            {
+              "id": "real_nda_32_p1_nda_kvkk",
+              "question": "Kişisel verilerin korunması hangi kanun kapsamında düzenlenmektedir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "KVKK",
+                  "answer_start": 633
+                }
+              ]
+            },
+            {
+              "id": "real_nda_32_p1_unans_1",
+              "question": "Sözleşmede müteselsil kefil belirlenmiş midir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_33",
+      "title": "real_nda_33",
+      "split": "validation",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "Ek-3\nGizlilik Sözleşmesi\nTARAFLAR\nİşbu Türkiye Ürün İhtisas Borsası A.Ş. Uluslararası Ürün Piyasası Piyasa Katılımcı Sözleşmesi’nin (“Sözleşme”) (3) numaralı eki ve ayrılmaz bir parçası olan Gizlilik Sözleşmesi;\nMustafa Kemal Mah. Dumlupınar Bul. No:252 TOBB Kuleleri C Blok K:19 Çankaya/ANKARA adresinde yasal mukim, Ankara Ticaret Sicil Müdürlüğü nezdinde 422656 sicil numarasıyla kayıtlı, Maltepe Vergi Dairesine 8790997211 sicil numarası ile kayıtlı, Türkiye Ürün İhtisas Borsası A.Ş. (bundan böyle “BORSA” veya “TÜRİB” olarak anılacaktır.) ile,\n[●] adresinde yasal mukim, [●] Ticaret Sicil Müdürlüğü nezdinde [●] sicil numarasıyla kayıtlı, [●] Vergi Dairesine [●] sicil numarası ile kayıtlı, [●] (bundan böyle “Piyasa Katılımcısı” veya “Katılımcı” olarak anılacaktır.)\narasında, aşağıdaki hüküm ve koşullarda imzalanmıştır.\nİşbu Gizlilik Sözleşmesi’nde TÜRİB ve Piyasa Katılımcısı ayrı ayrı “Taraf” ve birlikte “Taraflar” olarak anılacaktır.\nİşbu Gizlilik Sözleşmesi’nde yer alan terimler, Sözleşme’de tanımlandığı anlamda kullanılır.\nSÖZLEŞME’NIN KONUSU VE AMACI\nTaraflar arasında Piyasa’da gerçekleştirilecek işlemlerin sorunsuz yürümesi amacıyla (“Amaç”) işbu Sözleşme’nin 3.1 inci maddesinde sayılan Gizli Bilgiler, Taraflar arasında (e-posta dâhil) yazılı ve/veya sözlü olarak paylaşılacaktır. Gizli Bilgilerin paylaşılması, gizli bilgilerin mülkiyet hakkının devredildiği veya Amaç dışı konularda kullanım hakkı tanındığı anlamına gelecek şekilde yorumlanamaz.\nİşbu Gizlilik Sözleşmesi, Tarafların hassasiyet gösterdiği gizliliğe ilişkin konuların saptanması ve gizlilik yükümlülüklerinin sınırlarının belirlenmesini amaçlamakta olup; Gizlilik Sözleşmesi, Tarafları, herhangi bir doküman ve/veya bilgiyi birbirlerine açma/verme yükümlüğüne sokmaz.\nGİZLİLİK\nA. Gizli Bilgi’nin Kapsamı\nİşbu Gizlilik Sözleşmesi kapsamında Gizli Bilgi; ticari sır mahiyetinde ve/veya mülkiyeti altındaki bilgilerinin tamamı anlamına gelir; bunlara herhangi bir sınırlama olmaksızın, Piyasa’da verilerin tamamı, işlem sistemine ilişkin tüm bilgiler, tasarım bilgileri, teknik bilgiler, ticari sırlar, fikir ve buluşlar, projeler, çizimler, modeller, yazılım programları, algoritmalar, yazılım modülleri, program kaynak kodları, teknik özellikler, ürün plan ve teknolojileri, yazılım kullanıcı kitapçıkları, pazarlama bilgileri, müşteri listeleri, tahmin ve değerlendirmeler, finansal raporlar, kontrat hükümleri, kayıtlar ve Tarafların işiyle ilgili tüm bilgi ve malzemeler, Tarafların kendisine, hissedarlarına, yatırımcılarına, müşterilerine ve danışmanlarına ilişkin her türlü ürün, mal ve hizmet, bunları elde etmede kullanılan yöntem, ticari sır, her türlü formül, know-how, patent, buluş, dizayn, müşteri/yatırımcı listeleri, bütçe, iş geliştirme, pazarlama ve fiyatlama plan ve stratejileri ve benzeri h",
+          "qas": [
+            {
+              "id": "real_nda_33_p1_unans_1",
+              "question": "Sözleşmede aylık kira bedeli kaç TL olarak belirlenmiştir?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "ilde yok edeceğini ve kendisinde başkaca bilgi, belge veya araç kalmadığını (e-posta dâhil) yazılı olarak tasdik edeceğini taahhüt etmektedir.\nGizli Bilgileri içeren materyallerin iade edilmesi ve/veya yok edilmesi, Piyasa Katılımcısı’nın işbu Sözleşme’den kaynaklanan sorumluluklarını sona erdirmez. Gizli Bilgileri içeren materyallerin iadesinden sonra da Piyasa Katılımcısı, işbu Gizlilik Sözleşmesi’nde yer alan tüm yükümlülükleri ile bağlı olmaya devam edeceğini ve Gizlilik Sözleşmesi’nin süresiz olarak yürürlükte kalacağını kabul ve beyan eder.\nSÖZLEŞME’NİN İHLALİ VE İHTİLAFLARIN HALLİ\nPiyasa Katılımcısı, Gizlilik Sözleşmesi’nin ihlali nedeniyle TÜRİB nezdinde ortaya çıkan veya çıkacak olan doğrudan ve dolaylı her türlü masraf, gider, zarar, tazminat ile yargılama giderlerini ivedilikle karşılamayı kabul, beyan ve taahhüt etmektedir.\nİşbu Sözleşme Türk hukukuna tabi olup, anlaşmanın yorumlanmasından ya da uygulamasından doğacak ihtilaflar, tarafların azami çabalarıyla, karşılıklı iyi niyet içerisinde halledilir. Ancak söz konusu olabilecek ihtilafların, tarafların çabalarıyla halledilmesi imkânsız olan durumlarda anlaşmazlık Sözleşme’de belirlendiği şekilde çözümlenir.\nSON HÜKÜMLER\nİşbu Gizlilik Sözleşmesi’nin hükümlerinden biri veya birkaçının, herhangi bir kanun veya düzenleme altında geçersiz, yasa dışı ve uygulanamaz ilan edilmesi halinde, geride kalan hükümlerin geçerliliği, yasallığı ve uygulanabilirliği bundan hiçbir şekilde etkilenmeyecek veya zarar görmeyecektir.\nTaraflar Sözleşme’de yer alan yasal mukim adresleri ile KEP adreslerini tebligat adresi olarak kabul eder. Gizlilik Sözleşmesi kapsamında yapılacak bildirimlerde Sözleşme’de belirlenen usule uyulur.\nİşbu Gizlilik Sözleşmesi, Sözleşme tarihinde Taraflarca imzalanmış olup Sözleşme yürürlük tarihinde yürürlüğe girmiştir.\nTÜRKİYE ÜRÜN İHTİSAS BORSASI A.Ş. | PİYASA KATILIMCISI\nAdına | Adına",
+          "qas": [
+            {
+              "id": "real_nda_33_p4_nda_duration",
+              "question": "Gizlilik yükümlülüğü ne kadar süre devam eder?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "süresiz olarak",
+                  "answer_start": 495
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real_nda_34",
+      "title": "TARAFLAR",
+      "split": "test",
+      "source": "real",
+      "paragraphs": [
+        {
+          "context": "TARAFLAR\nKurum : |\nYetkili: |\nAdres : |\nTedarikçi / İlgili Firma: |\nYetkili personel : |\nAdres : |\nİşbu Gizlilik Sözleşmesi (“Sözleşme”), yukarıda bilgileri verilen Kurum ve Tedarikçi/İlgili Firma (“Firma”) arasında / / tarihinde yürürlüğe girmek kaydıyla akdedilmiştir.\nTaraflar aralarında kurmaya niyetlendikleri ve/veya kurulan ticari ilişki ve iş girişimleri kapsamında yer alan amaçları doğrultusunda, yazılı ve sözlü olarak bilgi alışverişinde bulunacaklardır.\nİşbu Sözleşme, taraflar arasındaki bilgi alışverişi esnasında gizli tutulması gereken bilgileri tanımlamak ve bu bilgilerin korunmasına yönelik olarak tarafların karşılıklı hak ve yükümlülüklerini tesis etmek amacıyla imzalanmıştır.\n1. Gizli Bilgi’nin Tanımı:\nSözleşmeye konu olan ve taraflar arasında tesis edilen gizlilik ilkesi kapsamında; birbirlerinden doğrudan veya dolaylı, yazılı veya sözlü, görsel, manyetik veya herhangi başka bir ortamda bulunan ve taraflardan birinin kendisi, işçileri, acentaları ya da çalışanlarınca diğer tarafın işçileri, acentaları ya da çalışanlarına açıklanan “Gizli Bilgi” olarak tanımlanacak bilgiler;\na) Her türlü fikir, buluş, iş, metod,\nb) Patent, üretim yöntemleri, telif hakkı, marka, ticari sır\nc) Yasal korumaya konu olan ya da olmayan her türlü yenilik\nd) Tarafların arasındaki kurmaya niyetlendikleri ve/veya kurulan ticari ilişki ve iş girişimleri kapsamında öğrenecekleri yazılı veya sözlü tüm ticari, mali, teknik bilgiler, hukuki yazılı veya sözlü bilgiler, abonelik ve konuşma bilgileri, maliyet ve gider bilgileri; vergi planları ve tavsiyeleri, mevzuata ilişkin bilgiler; fiyatlandırma bilgileri\ne) Tüm kişisel veriler,\nf) Her bir tarafın gizli bilgi olarak nitelendirdiği yazılı ve sözlü tüm ticari bilgiler,\ng) Kendisinin yazdığı, bulduğu, geliştirdiği, yapmayı veya uygulamaya döktüğü veri tabanı, bilgisayar programları ve bunların dokümanları, şifreleme teknikleri, prosesler, reklam, ambalajlama ve pazarlama planları, ürün planları, teknik planlar, iş stratejileri, stratejik ittifaklar ve ortaklara ilişkin bilgiler, mühendislik verileri, personel bilgileri, ürün tasarımları, şartnameler, teklifler, veriler, grafikler, formüller, süreçler, dizaynlar, planlar, örnekler, raporlar, finansal bilgiler, müşteri bilgileri, satış bilgileri, pazarlama bilgileri, ticari bilgiler, tanımlar, analizler, kavramlar, sistemler, deneysel çalışmalar gizli bilgi olarak kabul edilir.\nh) Bunlarla sınırlı olmama koşulu ile birbirlerinin müdürleri, personeli, temsilcisi veya mali ve hukuk danışmanı tarafından hazırlanan ve söz konusu bilgileri içeren, yansıtan veya onlardan sağlanan tüm belgeler ve diğer bilgiler dâhildir.\nYukarıda Gizli Bilgi olarak tanımlanan konuların koruma mükellefiyeti ifşa eden tarafın kendisi, işçileri, acenteleri ya da çalışanlarınca diğer tarafın işçile",
+          "qas": [
+            {
+              "id": "real_nda_34_p1_unans_1",
+              "question": "Rekabet yasağı süresi sözleşme bitiminden sonra kaç yıl sürer?",
+              "is_impossible": true,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "context": "ekse karşı tarafın bildirimi üzerine bu ifşanın varlığını öğrenmesinden itibaren ve masrafları ifşa edene ait olmak kaydıyla kanunlarda belirtilen tüm yollara başvurabileceği gibi, maruz kaldığı her türlü zarar ve ziyanın tazminini de talep edebilir.\nİlgili Firma / Tedarikçi her durumda bu sözleşmeye aykırı davranışlar için şirket tarafından hesaplanacak olan diğer zararın tazminini ödemeyi taahhüt eder.\nKişisel Verilerin Korunması Kanunu Kapsamında\nTedarikçi, hizmet süresi boyunca öğreneceği kişisel verilerle ilgili her türlü kanuni yükümlülükleri konusunda bilgilendirildiğini, uyarıldığını kabul etmektedir. Gerek çalışma gerekse tedarikçi ilişkisi bittikten sonra Kişisel Verilerin Korunması Kanunu’nda sayılan ihlallerde bulunmamayı, gerekli teknik ve idari tedbirleri almayı kabul ve taahhüt eder.\nTedarikçi, çalışma süresi boyunca ya da çalışması vesilesi ile öğrendiği personeller, yöneticiler ya da Yıldız Teknik Üniversitesi ile temasa geçmiş bulunan diğer kişilerin (öğrenci, ziyaretçi, personel adayları vb.) kişisel verilerini gerek hizmet ilişkisinin devamında gerekse hizmet ilişkisinin bitimi sonrasında saklamakla yükümlüdür. Kişisel verilere ilişkin öğrendiği bilgilerin amaçları dışında kullanılmasının suç olduğunun bilincindedir ve bu eylemleri yapmayacağını taahhüt etmektedir.\nTedarikçi, kişisel verilerin korunması için şirket tarafından öngörülen bütün tedbirlere eksiksiz uymayı kabul ve taahhüt eder.\n4. Gizli Bilgi’nin İadesi\nTüm Gizli Bilgiler taraflar arasındaki ticari ilişkinin ya da sözleşmenin sona ermesi halinde ve karşı tarafın yazılı ihtarı üzerine derhal bu bilgilerin ait olduğu tarafa iade edilir. Taraflar arasında bu hususta ileride doğacak iş ilişkileri müzakere edilip uygulanacak ayrı bir sözleşmenin konusunu oluşturur.\nİade edilen her türlü bilginin, kopyalandığı, çoğaltıldığının tespiti durumunda 3. maddede belirtilen cezai müeyyide uygulanır.\n5. Lisans Verilmemesi\nİşbu Sözleşme ya da Gizli Bilgilerin İfşa edilmesi sonucu halen mevcut ya da gelecekte elde edilecek herhangi bir patent, telif hakkı ya da diğer fikri mülkiyet hakkı çerçevesinde bir lisans verilmiş ya da verilmesi kabul edilmiş sayılmaz ve bu şekilde bir tefsirde bulunulamaz.\n6. İfşaya İzin Verilmesi\nTaraflardan hiçbiri, kanunda açıkça belirtilen haller dışında Gizli Bilgi’yi herhangi bir şekilde ya da herhangi bir yolla dağıtamaz, basın yayın organları ve medya kuruluşları vasıtasıyla açıklayamaz, reklâm amacıyla kullanamaz ve ifşa edemez. Ayrıca görsel ya da yazılı medya aracılığıyla referans olarak gösteremez ya da reklâm aracı olarak kullanamaz.\n7.Değişiklik\nİşbu Sözleşme taraflar arasındaki mutabakatın tamamını temsil eder ve sadece her iki tarafça imzalanmış yazılı bir sözleşme ile değiştirilebilir veya tadil edilebilir.\n8. Devir ve Süre\nTarafların gizlilik",
+          "qas": [
+            {
+              "id": "real_nda_34_p3_nda_party",
+              "question": "Gizlilik sözleşmesinin taraflarından biri hangi kurum veya şirkettir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Yıldız Teknik Üniversitesi",
+                  "answer_start": 914
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "arı vasıtasıyla açıklayamaz, reklâm amacıyla kullanamaz ve ifşa edemez. Ayrıca görsel ya da yazılı medya aracılığıyla referans olarak gösteremez ya da reklâm aracı olarak kullanamaz.\n7.Değişiklik\nİşbu Sözleşme taraflar arasındaki mutabakatın tamamını temsil eder ve sadece her iki tarafça imzalanmış yazılı bir sözleşme ile değiştirilebilir veya tadil edilebilir.\n8. Devir ve Süre\nTarafların gizlilik yükümlülükleri, aralarındaki iş ilişkisinin devamı müddetince ve bu ilişkinin herhangi bir nedenle sona ermesini takiben 10 (on) yıl süre ile yürürlükte kalmaya devam edecektir. Bu Sözleşme ya da buradaki herhangi bir hak tamamen ya da kısmen devir konusu olamaz.\n9. Uygulanacak Hukuk ve Yetkili Mahkeme\nBu Sözleşme’nin yorumunda ve işbu Sözleşme sebebiyle ortaya çıkacak olan tüm uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkili olup, Türk hukuku uygulanır.\n10. Kopyalar\nİşbu Sözleşme bir ya da daha fazla sayıda nüsha halinde akdedilebilir ve bu nüshalardan her biri asıl olarak kabul edilir, ancak hepsi birlikte aynı sözleşmeyi teşkil eder. İşbu Sözleşmeyi imzalatan her kişi ve taraf İşbu Sözleşmeyi kendisi ve eğer varsa, aşağıda imza kısmında atıfta bulunulan diğer kuruluş namına imzalamak için tam yetki ve salahiyeti haiz olduğunu beyan ve taahhüt eder. Taraflar İşbu Sözleşmede yazılı olan yükümlülüklerin burada yazılı olan ölçüde tarafların bağlayıcı taahhütleri olduğunu kabul ederler. Ancak, bu taahhütler tarafları herhangi bir işbirliği faaliyetini sürdürmeye icbar etmez.\n11. Geçerlilik\nİşbu Sözleşme maddelerinden herhangi biri geçersiz sayılır ya da iptal edilir veya uygulanmazsa, bu hal Sözleşme’nin diğer maddelerinin geçerliğine etki etmez.\n12. İhtarlar\nTaraflar, aralarında Sözleşme gereğince yapılacak olan tüm bildirimlerin yazılı olması gerektiğini, aksi yazılı olarak bildirilmedikçe yukarıda yazılı adreslerinin kanuni tebligat adresleri olduğunu beyan ile bu adreslere yapılacak yazılı bildirimlerin kanunen geçerli tebligatın bütün hukuki sonuçlarını doğuracağını kabul etmişlerdir.\nYILDIZ TEKNİK ÜNİVERSİTESİ TEDARİKÇİ\nBİLGİ İŞLE DAİRE BAŞKANLIĞI",
+          "qas": [
+            {
+              "id": "real_nda_34_p4_gov_law",
+              "question": "Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk hukuku",
+                  "answer_start": 851
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Eğer taraflardan biri diğerinin Gizli Bilgisi hakkında yetkisiz bir ifşanın varlığına yol açtığından haberdar olursa karşı tarafı derhal ve yazılı olarak bu yetkisiz ifşa hakkında bilgilendirir ve karşı tarafın bu sebeple maruz kalacağı zararları azaltmak için elinden gelen tüm gayreti gösterir.\nMağdur olan taraf gerek kendiliğinden, gerekse karşı tarafın bildirimi üzerine bu ifşanın varlığını öğrenmesinden itibaren ve masrafları ifşa edene ait olmak kaydıyla kanunlarda belirtilen tüm yollara başvurabileceği gibi, maruz kaldığı her türlü zarar ve ziyanın tazminini de talep edebilir.\nİlgili Firma / Tedarikçi her durumda bu sözleşmeye aykırı davranışlar için şirket tarafından hesaplanacak olan diğer zararın tazminini ödemeyi taahhüt eder.\nKişisel Verilerin Korunması Kanunu Kapsamında\nTedarikçi, hizmet süresi boyunca öğreneceği kişisel verilerle ilgili her türlü kanuni yükümlülükleri konusunda bilgilendirildiğini, uyarıldığını kabul etmektedir. Gerek çalışma gerekse tedarikçi ilişkisi bittikten sonra Kişisel Verilerin Korunması Kanunu’nda sayılan ihlallerde bulunmamayı, gerekli teknik ve idari tedbirleri almayı kabul ve taahhüt eder.\nTedarikçi, çalışma süresi boyunca ya da çalışması vesilesi ile öğrendiği personeller, yöneticiler ya da Yıldız Teknik Üniversitesi ile temasa geçmiş bulunan diğer kişilerin (öğrenci, ziyaretçi, personel adayları vb.) kişisel verilerini gerek hizmet ilişkisinin devamında gerekse hizmet ilişkisinin bitimi sonrasında saklamakla yükümlüdür. Kişisel verilere ilişkin öğrendiği bilgilerin amaçları dışında kullanılmasının suç olduğunun bilincindedir ve bu eylemleri yapmayacağını taahhüt etmektedir.\nTedarikçi, kişisel verilerin korunması için şirket tarafından öngörülen bütün tedbirlere eksiksiz uymayı kabul ve taahhüt eder.",
+          "qas": [
+            {
+              "id": "real_nda_34_m3_nda_party",
+              "question": "Madde 3 kapsamında: Gizlilik sözleşmesinin taraflarından biri hangi kurum veya şirkettir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Yıldız Teknik Üniversitesi",
+                  "answer_start": 1253
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "context": "Bu Sözleşme’nin yorumunda ve işbu Sözleşme sebebiyle ortaya çıkacak olan tüm uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkili olup, Türk hukuku uygulanır.",
+          "qas": [
+            {
+              "id": "real_nda_34_m9_gov_law",
+              "question": "Madde 9 kapsamında: Sözleşmede uygulanacak kanun veya hukuk hangisidir?",
+              "is_impossible": false,
+              "answers": [
+                {
+                  "text": "Türk hukuku",
+                  "answer_start": 146
                 }
               ]
             }

@@ -1,0 +1,34 @@
+GİZLİLİK SÖZLEŞMESİ
+(Karşılıklı – Non-Disclosure Agreement)
+MADDE 1 – TARAFLAR
+AÇIKLAYAN / ALAN TARAF A | AÇIKLAYAN / ALAN TARAF B
+Unvanı / Adı Soyadı: [ŞİRKET UNVANI / AD SOYAD] | Unvanı / Adı Soyadı: [ŞİRKET UNVANI / AD SOYAD]
+Vergi dairesi ve no / T.C. Kimlik No: [NUMARA] | Vergi dairesi ve no / T.C. Kimlik No: [NUMARA]
+Adresi: [AÇIK ADRES] | Adresi: [AÇIK ADRES]
+Yetkili temsilci / e-posta / KEP: [AD SOYAD / E-POSTA / KEP] | Yetkili temsilci / e-posta / KEP: [AD SOYAD / E-POSTA / KEP]
+MADDE 2 – AMAÇ
+Taraflar, [AMAÇ – örn. [PROJE ADI] projesi için iş birliği olanaklarının değerlendirilmesi / tedarik ilişkisi kurulması / yatırım görüşmeleri] (“Amaç”) kapsamında birbirlerine gizli bilgi açıklayacaklardır. Bu sözleşme, açıklanan bilgilerin korunmasına ilişkin koşulları düzenler; taraflara Amaç'a ilişkin bir sözleşme yapma yükümlülüğü getirmez.
+MADDE 3 – GİZLİ BİLGİ
+Gizli Bilgi; bir tarafın diğerine yazılı, sözlü, elektronik veya görsel olarak açıkladığı, gizli olduğu belirtilen veya niteliği gereği gizli olduğu anlaşılan her türlü bilgiyi kapsar. Özellikle: ticari sırlar, müşteri ve tedarikçi listeleri, fiyat, maliyet ve kâr bilgileri, iş planları, finansal tablolar, yazılım kaynak kodları, algoritmalar, tasarımlar, teknik çizimler, formüller, know-how, personel bilgileri ve bu sözleşmenin varlığı ile içeriği Gizli Bilgi'dir.
+Aşağıdaki bilgiler Gizli Bilgi sayılmaz: (a) alan tarafın kusuru olmaksızın kamuya mal olmuş bilgiler; (b) alan tarafın açıklamadan önce hukuka uygun biçimde sahip olduğunu belgelediği bilgiler; (c) gizlilik yükümlülüğü altında olmayan üçüncü kişiden hukuka uygun biçimde edinilen bilgiler; (d) alan tarafın Gizli Bilgi'den yararlanmaksızın bağımsız olarak geliştirdiğini belgelediği bilgiler.
+MADDE 4 – YÜKÜMLÜLÜKLER
+Alan taraf, Gizli Bilgi'yi yalnız Amaç için kullanır; başka bir amaçla kullanamaz, tersine mühendislik yapamaz.
+Gizli Bilgi'yi, kendi gizli bilgilerine gösterdiği özenden az olmamak üzere ve en az makul düzeyde özenle korur; yetkisiz erişimi önleyecek teknik ve idari tedbirleri alır.
+Gizli Bilgi'yi yalnız Amaç için bilmesi gereken çalışanlarına, yöneticilerine ve danışmanlarına, bu sözleşmedekine eşdeğer yazılı gizlilik yükümlülüğü altında açıklayabilir; bunların ihlallerinden sorumludur.
+Mahkeme kararı, idari emir veya kanun gereği açıklama zorunluluğu doğarsa, hukuken mümkün olduğu ölçüde açıklayan tarafa önceden bildirir ve açıklamayı zorunlu kısımla sınırlar.
+Gizli Bilgi'de kişisel veri bulunması hâlinde taraflar 6698 sayılı Kanun'a uygun hareket eder; alan taraf verileri yalnız Amaç ile sınırlı işler.
+MADDE 5 – FİKRİ HAKLAR
+Gizli Bilgi'nin açıklanması, alan tarafa patent, marka, telif, tasarım veya başka bir fikri mülkiyet hakkı ya da lisans vermez. Gizli Bilgi ve kopyaları açıklayan tarafın mülkiyetinde kalır.
+MADDE 6 – SÜRE
+Bu sözleşme imza tarihinden itibaren [2] yıl süreyle açıklanan bilgileri kapsar. Gizlilik yükümlülüğü, her bir Gizli Bilgi için açıklanmasından itibaren [5] yıl / ticari sırlar bakımından sır niteliği devam ettiği sürece devam eder. Taraflar [30] gün önceden yazılı bildirimle yeni bilgi açıklamasını durdurabilir; durdurma, daha önce açıklanan bilgilere ilişkin yükümlülükleri etkilemez.
+MADDE 7 – İADE VE İMHA
+Amaç'ın sona ermesi veya açıklayan tarafın talebi hâlinde alan taraf, Gizli Bilgi'yi içeren tüm belge, kopya ve kayıtları [15] gün içinde iade eder veya imha eder ve imhayı yazılı olarak teyit eder. Yasal saklama yükümlülüğü bulunan kayıtlar, gizlilik yükümlülüğü sürmek kaydıyla saklanabilir.
+MADDE 8 – İHLAL VE CEZAİ ŞART
+Gizlilik yükümlülüğünü ihlal eden taraf, diğer tarafın uğradığı zararı tazmin eder. Taraflar ayrıca her ihlal için [TUTAR] TL cezai şart kararlaştırmıştır; cezai şartın ödenmesi zararın tazminini ve ihlalin durdurulmasını talep hakkını ortadan kaldırmaz (TBK m. 179–180). İhlal hâlinde açıklayan taraf ihtiyati tedbir isteyebilir. TTK m. 55 (haksız rekabet) ve 6769 sayılı Sınai Mülkiyet Kanunu'ndan doğan haklar saklıdır.
+MADDE 9 – DİĞER HÜKÜMLER
+Tarafların 1. maddedeki adresleri tebligat adresidir; tacir olan taraf için KEP adresi de geçerlidir. Sözleşme değişiklikleri yazılı yapılır. Taraflardan birinin bir hakkını kullanmaması o haktan vazgeçtiği anlamına gelmez. Sözleşmenin bir hükmünün geçersiz olması diğer hükümleri etkilemez. Uyuşmazlıklarda [İL] mahkemeleri ve icra daireleri yetkilidir; taraflar önce [15] gün içinde yazılı müzakere yürütür. Bu sözleşmeden doğan damga vergisi [TARAFLARCA EŞİT / [TARAF] TARAFINDAN] ödenir. Sözleşme iki nüsha düzenlenmiş ve her sayfası paraflanmıştır.
+EKLER
+Ek-1: Açıklanan Gizli Bilgi listesi (isteğe bağlı, güncellenebilir)
+Ek-2: Yetkili temsilcilerin imza sirküleri
+Düzenleme Yeri ve Tarihi: [YER], [GÜN/AY/YIL]
+TARAF A Ad Soyad / Unvan İmza | TARAF B Ad Soyad / Unvan İmza

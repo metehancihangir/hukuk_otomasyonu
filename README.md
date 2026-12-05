@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-BERTurk-EE4C2C?logo=pytorch&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend%20%2B%20Web%20UI-009688?logo=fastapi&logoColor=white)
-![Tests](https://img.shields.io/badge/Pytest-83%20Passed-16a34a?logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/Pytest-84%20Passed-16a34a?logo=pytest&logoColor=white)
 ![KVKK](https://img.shields.io/badge/KVKK-0%20PII%20Leakage-2563eb)
 
 Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`, `.docx`, `.txt`) otomatik olarak maddelere ayıran; ince ayarlı **BERTurk NER** ve **BERTurk Extractive QA** modellerini sembolik **kural, semantik benzerlik ve mantıksal çelişki motoruyla** birleştirerek açıklanabilir risk raporu (0–100), yan yana çelişki görünümü, serbest soru-cevap sohbeti ve HTML/PDF dışa aktarma sunan **hibrit yapay zeka** sistemidir.
@@ -65,10 +65,10 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 
 | Bileşen | Model / Yöntem | Test Seti | Precision | Recall | F1 / EM | Öne Çıkan Bulgu |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU) | `89` kayıt (`19` gerçek belge) | %68.07 | %75.00 | **F1 %71.37** | `TARIH` %100, `SURE` %87.64, `TARAF` %66.67 |
+| **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU, sınıf ağırlıklı) | `81` kayıt (`20` görülmemiş gerçek belge) | %81.52 | %85.23 | **F1 %83.33** | `YUKUMLULUK` %82.54, `RISKLI_IFADE` %76.92, `SURE` %91.89, 8/8 sınıf |
 | **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `103` soru (`19` gerçek belge) | — | — | EM %33.01 / F1 %53.47 | İnce ayar öncesi referans |
 | **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`) | `103` soru (`80` cevaplı, `23` cevapsız) | — | — | **EM %74.76 / F1 %83.26** | **+41.75 EM** (`p = 1.85×10⁻⁹`), No-Answer **`%100.00`** |
-| **Faz 4 — BM25 Retriever** | `ClauseRetriever` | `99` gerçek çok-maddeli sorgu | — | **R@5 %90.91** | MRR **0.6773** | `R@1 = %52.53`, `R@3 = %81.82` |
+| **Faz 4 — BM25 Retriever** | `ClauseRetriever` | `110` gerçek çok-maddeli sorgu (`31` belge) | — | **R@5 %90.91** | MRR **0.6808** | `R@1 = %52.73`, `R@3 = %82.73` |
 | **Faz 5 — Çelişki Tespiti** | Sembolik + NER + QA Hibrit | `40` sözleşme (`20` standart + `20` stres) | **%96.00** | **%92.31** | **F1 %94.12** | Belge doğruluğu `%92.50` (Standart: `%100`, Stres: `%88.0`) |
 
 <p align="center">
@@ -79,7 +79,7 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 
 | Mimari Yaklaşım | Çelişki F1 (Hata) | Riskli İfade F1 (Hata) | Eksik Madde F1 (Hata) | **Genel Makro F1** | **Stres Seti (`n=20`) F1** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Sadece Derin Öğrenme (NER + QA)** | %57.14 (`%13.50`) | %61.11 (`%6.64`) | %72.06 (`%22.29`) | %63.44 | %63.11 |
+| **Sadece Derin Öğrenme (NER + QA)** | %61.54 (`%12.50`) | %78.05 (`%4.27`) | %72.06 (`%22.29`) | %70.55 | %67.26 |
 | **Sadece Kural Tabanlı (Sembolik)** | %93.88 (`%1.50`) | %91.30 (`%1.90`) | %98.22 (`%1.47`) | %94.47 | %87.76 |
 | **Hibrit Sistem (Kural + Semantik + DL)** | **%94.12 (`%1.50`)** | **%95.83 (`%0.95`)** | **%98.56 (`%1.17`)** | **%96.17** | **%92.17 (+4.41)** |
 
@@ -106,7 +106,7 @@ Tüm derin öğrenme değerlendirmeleri **%100 gerçek ve eğitimde hiç görül
 | **Derin Öğrenme & NLP** | PyTorch, Hugging Face `transformers`, `datasets`, `accelerate`, `seqeval`, `evaluate` (BERTurk) |
 | **Belge İşleme & Raporlama** | PyMuPDF (`pymupdf`), `python-docx`, PyYAML |
 | **Backend & Web Arayüzü** | FastAPI, Uvicorn, Pydantic v2, Vanilla HTML/CSS/JS (XSS-güvenli, sıfır build bağımlılığı) |
-| **Test & Değerlendirme** | `pytest` (**81/81** birim & entegrasyon testi), `httpx`, `matplotlib` |
+| **Test & Değerlendirme** | `pytest` (**84/84** birim & entegrasyon testi), `httpx`, `matplotlib` |
 
 ---
 

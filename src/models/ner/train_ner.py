@@ -8,12 +8,14 @@ eğitmek için kullanılır.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import inspect
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Sequence
 
 import torch
+import torch.nn as nn
 from transformers import (
     AutoModelForTokenClassification,
     AutoTokenizer,
@@ -55,6 +57,75 @@ class ListDataset(torch.utils.data.Dataset):
 
     def __getitem__(self, idx: int) -> Dict[str, Any]:
         return self.items[idx]
+
+
+def compute_class_weights(
+    train_items: Sequence[Dict[str, Any]],
+    num_labels: int,
+    *,
+    o_label_id: int = 0,
+    max_weight: float = 1.8,
+) -> torch.Tensor:
+    """Azınlık NER sınıfları için ters karekök frekans tabanlı sınıf ağırlıkları hesaplar.
+
+    `O` etiketi 1.0'da sabitlenir; varlık sınıfları en sık varlık sınıfına göre
+    `sqrt(max_entity_count / count)` oranında `[1.0, max_weight]` aralığına ölçeklenir.
+    """
+    counts: Counter[int] = Counter()
+    for item in train_items:
+        for lbl in item.get("labels", []):
+            lbl_int = int(lbl)
+            if 0 <= lbl_int < num_labels:
+                counts[lbl_int] += 1
+
+    entity_counts = [
+        counts[i] for i in range(num_labels) if i != o_label_id and counts[i] > 0
+    ]
+    weights = [1.0] * num_labels
+    if not entity_counts:
+        return torch.tensor(weights, dtype=torch.float32)
+
+    ref_count = float(max(entity_counts))
+    for i in range(num_labels):
+        if i == o_label_id or counts[i] <= 0:
+            weights[i] = 1.0
+        else:
+            raw = (ref_count / float(counts[i])) ** 0.5
+            weights[i] = min(max_weight, max(1.0, raw))
+    return torch.tensor(weights, dtype=torch.float32)
+
+
+class WeightedNERTrainer(Trainer):
+    """Azınlık hukuk varlık sınıfları için ağırlıklı CrossEntropyLoss uygulayan Trainer."""
+
+    def __init__(
+        self,
+        *args: Any,
+        class_weights: Optional[torch.Tensor] = None,
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(*args, **kwargs)
+        self.class_weights = class_weights
+
+    def compute_loss(
+        self,
+        model: Any,
+        inputs: Dict[str, Any],
+        return_outputs: bool = False,
+        **kwargs: Any,
+    ) -> Any:
+        if self.class_weights is None or "labels" not in inputs:
+            return super().compute_loss(model, inputs, return_outputs=return_outputs, **kwargs)
+
+        labels = inputs["labels"]
+        outputs = model(**inputs)
+        logits = outputs.logits
+        loss_fct = nn.CrossEntropyLoss(
+            weight=self.class_weights.to(device=logits.device, dtype=torch.float32),
+            ignore_index=-100,
+        )
+        loss = loss_fct(logits.float().view(-1, logits.shape[-1]), labels.view(-1))
+        return (loss, outputs) if return_outputs else loss
 
 
 def _load_records(data_path: Path) -> List[Dict[str, Any]]:
@@ -123,6 +194,8 @@ def train_ner_model(
     max_length: int = 512,
     seed: int = 42,
     max_steps: int = -1,
+    use_class_weights: bool = True,
+    max_class_weight: float = 1.8,
 ) -> Dict[str, Any]:
     """Türkçe hukuk NER modelini eğitir, test setini değerlendirir ve kaydeder.
 
@@ -183,6 +256,15 @@ def train_ner_model(
     if val_items and max_steps <= 0 and early_stopping_patience > 0:
         callbacks.append(EarlyStoppingCallback(early_stopping_patience=early_stopping_patience))
 
+    class_weights: Optional[torch.Tensor] = None
+    if use_class_weights:
+        class_weights = compute_class_weights(
+            train_items,
+            len(labels),
+            o_label_id=label2id.get("O", 0),
+            max_weight=max_class_weight,
+        )
+
     trainer_kwargs: Dict[str, Any] = {
         "model": model,
         "args": training_args,
@@ -193,7 +275,10 @@ def train_ner_model(
         "callbacks": callbacks,
         tok_arg: tokenizer,
     }
-    trainer = Trainer(**trainer_kwargs)
+    if class_weights is not None:
+        trainer = WeightedNERTrainer(class_weights=class_weights, **trainer_kwargs)
+    else:
+        trainer = Trainer(**trainer_kwargs)
     trainer.train()
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -204,6 +289,15 @@ def train_ner_model(
         "model_name": model_name,
         "split_sizes": {k: len(v) for k, v in splits.items()},
         "output_dir": str(output_dir),
+        "learning_rate": learning_rate,
+        "epochs": epochs,
+        "batch_size": batch_size,
+        "use_class_weights": use_class_weights,
+        "class_weights": (
+            {id2label[i]: round(float(class_weights[i]), 3) for i in range(len(labels))}
+            if class_weights is not None
+            else None
+        ),
     }
 
     eval_target_items = test_items if test_items else val_items
@@ -246,6 +340,18 @@ def main() -> None:
         default=-1,
         help="Adım sınırı (CPU dry-run). -1 = tam eğitim.",
     )
+    parser.add_argument(
+        "--class-weights",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Azınlık sınıflar için ters karekök frekans ağırlıklı loss kullan (varsayılan: açık).",
+    )
+    parser.add_argument(
+        "--max-class-weight",
+        type=float,
+        default=1.8,
+        help="Sınıf ağırlığı üst sınırı (varsayılan: 1.8).",
+    )
     args = parser.parse_args()
 
     summary = train_ner_model(
@@ -260,6 +366,8 @@ def main() -> None:
         early_stopping_patience=args.early_stopping_patience,
         seed=args.seed,
         max_steps=args.max_steps,
+        use_class_weights=args.class_weights,
+        max_class_weight=args.max_class_weight,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

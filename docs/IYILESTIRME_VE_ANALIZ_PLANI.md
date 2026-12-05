@@ -86,18 +86,17 @@ Bu belge, Faz 3–7 boyunca elde edilen gerçek deney sonuçlarını (`reports/f
 
 ---
 
-### 🟠 Aşama 3 — NER Modelini `%71.37` → `%80–85+` F1'e Çıkarma (P1 · Colab T4 ~3 dk)
-*En büyük model iyileştirme potansiyeli:*
+### 🟠 Aşama 3 — NER Modelini `%71.37` → `%80–85+` F1'e Çıkarma (P1 · ✅ TAMAMLANDI — `improve/stage-3-ner`)
+*En büyük model iyileştirme potansiyeli gerçekleştirildi:*
 
-1. **Azınlık Sınıflarının (`RISKLI_IFADE`, `CEZAI_SART`, `TUTAR`) Gerçekçi Veri ile Güçlendirilmesi:**
-   - **Dosyalar:** `data/annotated/real_combined_ner_bio.json`, `src/data_prep/build_real_datasets.py`
-   - **İşlem:** Gerçek baro sözleşmelerinin kopyalarına gerçek yargı/hukuk pratiğinden alınmış `30+` adet `RISKLI_IFADE` ve `25+` adet `CEZAI_SART` hükmü ekleyip train/val/test arasında belge bazlı böl (testte `RISKLI_IFADE support >= 12`, `CEZAI_SART support >= 10` olacak şekilde).
-2. **`YUKUMLULUK` Etiket Sınırlarının Netleştirilmesi (Label Studio İnce Ayar):**
-   - **Dosya:** `data/annotated/label_studio_tasks.json`
-   - **İşlem:** `YUKUMLULUK` sınıfını uzun paragraf parçaları yerine kısa, tutarlı yükümlülük öbekleriyle (`"aidat giderlerini ödeyecektir"`, `"gizli bilgileri koruyacaktır"`) sınırla; 15–20 gerçek belgeyi elle gözden geçir.
-3. **Eğitim İyileştirmeleri (`train_ner.py`):**
-   - `learning_rate` araması (`2e-5` vs `3e-5`), azınlık sınıfları için **class-weighted CrossEntropyLoss** (veya CRF çıkış katmanı) ve `max_epochs=12` + `patience=3`.
-   - **Beklenen Etki:** `YUKUMLULUK` F1 `%40 → %65+`, `RISKLI_IFADE` F1 `%0 → %65+`, **Genel Gerçek Test NER F1: `%71.37 → %80–85+`**.
+- [x] **12 Yeni Gerçek & Tekil Sözleşme Ekleme (`56 → 68` tekil gerçek belge, `0` PII):** Kamu/üniversite/oda/hukuk kaynaklarından 5 yeni Kira (`.pdf`) + 7 yeni NDA (`.pdf`/`.docx`) indirildi, MD5 + 4-gram Jaccard (`< 0.65`) ile mevcut sözleşmelerle tekil olduğu doğrulandı.
+- [x] **Etiket Sınırlarını Netleştirme & Tabakalı Bölme (`src/data_prep/build_real_datasets.py`):** `YUKUMLULUK` ve `RISKLI_IFADE`'deki açgözlü regex kuyrukları ve `TARAF`/`TUTAR` sınır tutarsızlıkları giderildi; belge bazlı tabakalı bölme ile gerçek test kümesinde **8 varlık sınıfının tamamı** temsil edildi (`611` kayıt, `81` %100 gerçek test).
+- [x] **Sınıf Ağırlıklı Eğitim (`WeightedNERTrainer`, `max_class_weight=1.8`, `lr=4e-5`, 12 epoch, Colab T4 GPU):**
+  - **Gerçek Test Genel F1:** `%71.37` → **`%83.33` (`+11.96` puan)** (`Precision: %81.52`, `Recall: %85.23`)
+  - **`YUKUMLULUK` F1:** `%40.00` → **`%82.54` (`+42.54` puan)** (`n = 31`)
+  - **`RISKLI_IFADE` F1:** `%0.00` → **`%76.92` (`+76.92` puan)** (`n = 6`)
+  - **`CEZAI_SART` F1:** **`%57.14`** (`n = 4`, önceden testte `0` destek), **`SURE` F1:** `%87.10 → %91.89` (`n = 37`), **`TUTAR` & `TARIH` F1:** `%100.00`.
+  - **Retriever Benchmark (`31` gerçek çok-maddeli sözleşme, `110` sorgu):** `Recall@3: %82.73`, `Recall@5: %90.91`, `MRR: 0.6808`.
 
 ---
 

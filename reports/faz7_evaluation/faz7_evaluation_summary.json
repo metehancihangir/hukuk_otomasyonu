@@ -6,10 +6,10 @@
   },
   "model_performance": {
     "faz3_ner_real_test": {
-      "test_records": 89,
-      "precision_pct": 68.07,
-      "recall_pct": 75.0,
-      "f1_pct": 71.37
+      "test_records": 81,
+      "precision_pct": 81.52,
+      "recall_pct": 85.23,
+      "f1_pct": 83.33
     },
     "faz4_qa_real_test": {
       "test_questions": 103,
@@ -20,11 +20,11 @@
       "no_answer_f1_pct": 100.0
     },
     "faz4_retriever": {
-      "queries": 99,
-      "recall_at_1_pct": 52.53,
-      "recall_at_3_pct": 81.82,
+      "queries": 110,
+      "recall_at_1_pct": 52.73,
+      "recall_at_3_pct": 82.73,
       "recall_at_5_pct": 90.91,
-      "mrr": 0.6773
+      "mrr": 0.6808
     }
   },
   "contradiction_benchmark": {
@@ -153,26 +153,26 @@
     },
     "dl_only": {
       "contradiction": {
-        "tp": 18,
+        "tp": 20,
         "fp": 19,
-        "fn": 8,
+        "fn": 6,
         "tn": 155,
-        "precision": 0.4865,
-        "recall": 0.6923,
-        "f1": 0.5714,
-        "accuracy": 0.865,
-        "error_rate": 0.135
+        "precision": 0.5128,
+        "recall": 0.7692,
+        "f1": 0.6154,
+        "accuracy": 0.875,
+        "error_rate": 0.125
       },
       "risk": {
-        "tp": 11,
+        "tp": 16,
         "fp": 0,
-        "fn": 14,
+        "fn": 9,
         "tn": 186,
         "precision": 1.0,
-        "recall": 0.44,
-        "f1": 0.6111,
-        "accuracy": 0.9336,
-        "error_rate": 0.0664
+        "recall": 0.64,
+        "f1": 0.7805,
+        "accuracy": 0.9573,
+        "error_rate": 0.0427
       },
       "missing": {
         "tp": 98,
@@ -185,8 +185,8 @@
         "accuracy": 0.7771,
         "error_rate": 0.2229
       },
-      "macro_f1": 0.6344,
-      "macro_error_rate": 0.1414
+      "macro_f1": 0.7055,
+      "macro_error_rate": 0.1302
     },
     "hybrid": {
       "contradiction": {
@@ -267,26 +267,26 @@
       },
       "dl_only": {
         "contradiction": {
-          "tp": 9,
+          "tp": 10,
           "fp": 9,
-          "fn": 4,
+          "fn": 3,
           "tn": 78,
-          "precision": 0.5,
-          "recall": 0.6923,
-          "f1": 0.5806,
-          "accuracy": 0.87,
-          "error_rate": 0.13
+          "precision": 0.5263,
+          "recall": 0.7692,
+          "f1": 0.625,
+          "accuracy": 0.88,
+          "error_rate": 0.12
         },
         "risk": {
-          "tp": 6,
+          "tp": 10,
           "fp": 0,
-          "fn": 8,
+          "fn": 4,
           "tn": 91,
           "precision": 1.0,
-          "recall": 0.4286,
-          "f1": 0.6,
-          "accuracy": 0.9238,
-          "error_rate": 0.0762
+          "recall": 0.7143,
+          "f1": 0.8333,
+          "accuracy": 0.9619,
+          "error_rate": 0.0381
         },
         "missing": {
           "tp": 50,
@@ -299,8 +299,8 @@
           "accuracy": 0.7895,
           "error_rate": 0.2105
         },
-        "macro_f1": 0.6386,
-        "macro_error_rate": 0.1389
+        "macro_f1": 0.7312,
+        "macro_error_rate": 0.1229
       },
       "hybrid": {
         "contradiction": {
@@ -380,26 +380,26 @@
       },
       "dl_only": {
         "contradiction": {
-          "tp": 9,
+          "tp": 10,
           "fp": 10,
-          "fn": 4,
+          "fn": 3,
           "tn": 77,
-          "precision": 0.4737,
-          "recall": 0.6923,
-          "f1": 0.5625,
-          "accuracy": 0.86,
-          "error_rate": 0.14
+          "precision": 0.5,
+          "recall": 0.7692,
+          "f1": 0.6061,
+          "accuracy": 0.87,
+          "error_rate": 0.13
         },
         "risk": {
-          "tp": 5,
+          "tp": 6,
           "fp": 0,
-          "fn": 6,
+          "fn": 5,
           "tn": 95,
           "precision": 1.0,
-          "recall": 0.4545,
-          "f1": 0.625,
-          "accuracy": 0.9434,
-          "error_rate": 0.0566
+          "recall": 0.5455,
+          "f1": 0.7059,
+          "accuracy": 0.9528,
+          "error_rate": 0.0472
         },
         "missing": {
           "tp": 48,
@@ -412,8 +412,8 @@
           "accuracy": 0.7647,
           "error_rate": 0.2353
         },
-        "macro_f1": 0.6311,
-        "macro_error_rate": 0.144
+        "macro_f1": 0.6726,
+        "macro_error_rate": 0.1375
       },
       "hybrid": {
         "contradiction": {
@@ -457,10 +457,10 @@
   "time_reduction": {
     "methodology_note": "system_compute_sec gerçek yerel CPU çalışma süresidir (Parser + BERTurk NER + BERTurk QA + Hibrit Motor). manual_review_min (~95 kelime/dk + 22 sn/madde çapraz kontrol) ve system_assisted_min (system_compute_sec + 45 sn özet + 25 sn/bulgu doğrulama) tekrarlanabilir analitik zaman modelidir.",
     "contract_count": 8,
-    "avg_system_compute_sec": 17.92,
+    "avg_system_compute_sec": 20.47,
     "total_manual_min": 92.26,
-    "total_system_assisted_min": 17.56,
-    "overall_reduction_percent": 80.97,
+    "total_system_assisted_min": 18.74,
+    "overall_reduction_percent": 79.69,
     "target_met_70_percent": true,
     "contracts": [
       {
@@ -469,35 +469,35 @@
         "word_count": 236,
         "clause_count": 8,
         "flagged_items": 1,
-        "system_compute_sec": 18.03,
+        "system_compute_sec": 19.322,
         "timings_ms": {
           "parse": 1,
-          "ner": 369,
-          "qa_audit": 17620,
-          "hybrid_engine": 39,
-          "total": 18030
+          "ner": 414,
+          "qa_audit": 18862,
+          "hybrid_engine": 44,
+          "total": 19322
         },
         "manual_review_min": 5.42,
-        "system_assisted_min": 1.47,
-        "reduction_percent": 72.92
+        "system_assisted_min": 1.49,
+        "reduction_percent": 72.52
       },
       {
         "filename": "kira_ornek_02_riskli_celiskili.txt",
         "contract_type": "kira",
         "word_count": 162,
         "clause_count": 8,
-        "flagged_items": 6,
-        "system_compute_sec": 17.989,
+        "flagged_items": 8,
+        "system_compute_sec": 19.472,
         "timings_ms": {
-          "parse": 0,
-          "ner": 348,
-          "qa_audit": 17604,
-          "hybrid_engine": 36,
-          "total": 17988
+          "parse": 1,
+          "ner": 369,
+          "qa_audit": 19060,
+          "hybrid_engine": 42,
+          "total": 19472
         },
         "manual_review_min": 4.64,
-        "system_assisted_min": 3.55,
-        "reduction_percent": 23.47
+        "system_assisted_min": 4.41,
+        "reduction_percent": 4.97
       },
       {
         "filename": "nda_ornek_01_temiz.txt",
@@ -505,17 +505,17 @@
         "word_count": 173,
         "clause_count": 7,
         "flagged_items": 2,
-        "system_compute_sec": 17.992,
+        "system_compute_sec": 19.33,
         "timings_ms": {
           "parse": 1,
-          "ner": 295,
-          "qa_audit": 17662,
-          "hybrid_engine": 35,
-          "total": 17992
+          "ner": 337,
+          "qa_audit": 18951,
+          "hybrid_engine": 42,
+          "total": 19330
         },
         "manual_review_min": 4.39,
-        "system_assisted_min": 1.88,
-        "reduction_percent": 57.08
+        "system_assisted_min": 1.91,
+        "reduction_percent": 56.57
       },
       {
         "filename": "demo_sunum_sozlesmesi.txt",
@@ -523,71 +523,71 @@
         "word_count": 267,
         "clause_count": 8,
         "flagged_items": 5,
-        "system_compute_sec": 18.139,
+        "system_compute_sec": 19.449,
         "timings_ms": {
           "parse": 1,
-          "ner": 414,
-          "qa_audit": 17688,
-          "hybrid_engine": 36,
-          "total": 18140
+          "ner": 469,
+          "qa_audit": 18931,
+          "hybrid_engine": 47,
+          "total": 19449
         },
         "manual_review_min": 5.74,
-        "system_assisted_min": 3.14,
-        "reduction_percent": 45.41
+        "system_assisted_min": 3.16,
+        "reduction_percent": 45.03
       },
       {
         "filename": "real_kira_01.txt",
         "contract_type": "kira",
         "word_count": 1484,
         "clause_count": 21,
-        "flagged_items": 2,
-        "system_compute_sec": 19.424,
+        "flagged_items": 3,
+        "system_compute_sec": 20.678,
         "timings_ms": {
           "parse": 2,
-          "ner": 1435,
-          "qa_audit": 17762,
-          "hybrid_engine": 223,
-          "total": 19423
+          "ner": 1640,
+          "qa_audit": 18968,
+          "hybrid_engine": 66,
+          "total": 20677
         },
         "manual_review_min": 23.32,
-        "system_assisted_min": 1.91,
-        "reduction_percent": 91.82
+        "system_assisted_min": 2.34,
+        "reduction_percent": 89.95
       },
       {
         "filename": "real_kira_02.txt",
         "contract_type": "kira",
         "word_count": 1116,
         "clause_count": 17,
-        "flagged_items": 3,
-        "system_compute_sec": 18.575,
+        "flagged_items": 1,
+        "system_compute_sec": 20.339,
         "timings_ms": {
-          "parse": 1,
-          "ner": 1187,
-          "qa_audit": 17356,
-          "hybrid_engine": 30,
-          "total": 18575
+          "parse": 2,
+          "ner": 1309,
+          "qa_audit": 18973,
+          "hybrid_engine": 54,
+          "total": 20339
         },
         "manual_review_min": 17.98,
-        "system_assisted_min": 2.31,
-        "reduction_percent": 87.16
+        "system_assisted_min": 1.51,
+        "reduction_percent": 91.63
       },
       {
         "filename": "real_nda_01.txt",
         "contract_type": "nda",
         "word_count": 1849,
         "clause_count": 11,
-        "flagged_items": 0,
-        "system_compute_sec": 18.633,
+        "flagged_items": 1,
+        "system_compute_sec": 25.517,
         "timings_ms": {
-          "parse": 3,
-          "ner": 1444,
-          "qa_audit": 17138,
-          "hybrid_engine": 48,
-          "total": 18633
+          "parse": 4,
+          "ner": 1963,
+          "qa_audit": 23473,
+          "hybrid_engine": 76,
+          "total": 25517
         },
         "manual_review_min": 23.5,
-        "system_assisted_min": 1.06,
-        "reduction_percent": 95.49
+        "system_assisted_min": 1.59,
+        "reduction_percent": 93.22
       },
       {
         "filename": "real_nda_02.txt",
@@ -595,17 +595,17 @@
         "word_count": 447,
         "clause_count": 7,
         "flagged_items": 3,
-        "system_compute_sec": 14.6,
+        "system_compute_sec": 19.624,
         "timings_ms": {
           "parse": 1,
-          "ner": 406,
-          "qa_audit": 14166,
-          "hybrid_engine": 27,
-          "total": 14600
+          "ner": 573,
+          "qa_audit": 18998,
+          "hybrid_engine": 51,
+          "total": 19624
         },
         "manual_review_min": 7.27,
-        "system_assisted_min": 2.24,
-        "reduction_percent": 69.15
+        "system_assisted_min": 2.33,
+        "reduction_percent": 68.0
       }
     ]
   },
@@ -618,14 +618,14 @@
     "missing_clauses_count": 1,
     "risky_clauses_count": 2,
     "high_risky_clauses_count": 2,
-    "ner_entity_count": 11,
+    "ner_entity_count": 18,
     "qa_answered_count": 11,
     "timings_ms": {
       "parse": 1,
-      "ner": 332,
-      "qa_audit": 14286,
-      "hybrid_engine": 29,
-      "total": 14649
+      "ner": 464,
+      "qa_audit": 18861,
+      "hybrid_engine": 46,
+      "total": 19372
     },
     "contradictions": [
       {
@@ -672,24 +672,24 @@
     ],
     "risky_clauses": [
       {
-        "madde_no": "6",
-        "madde_baslik": "SÜRE VE FESİH ŞARTLARI",
-        "matched_text": "herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir",
-        "risk_level": "high",
-        "risk_score": 97,
-        "source": "hybrid",
-        "rule_id": "unilateral_termination_no_cause",
-        "explanation": "Haklı sebep veya bildirim süresi olmaksızın tek taraflı fesih yetkisi, karşı taraf açısından ağır hukuki belirsizlik ve dengesiz risk oluşturur. (Hem kural motoru hem NER RISKLI_IFADE modeli [0.98 güven] tarafından doğrulandı.)"
-      },
-      {
         "madde_no": "8",
         "madde_baslik": "ÖZEL ŞARTLAR",
         "matched_text": "sınırsız sorumlu",
         "risk_level": "high",
-        "risk_score": 88,
-        "source": "rule",
+        "risk_score": 99,
+        "source": "hybrid",
         "rule_id": "unlimited_liability",
-        "explanation": "Üst sınırı belirlenmemiş sınırsız tazminat veya dolaylı zarar sorumluluğu, ölçüsüz mali yükümlülük doğurur."
+        "explanation": "Üst sınırı belirlenmemiş sınırsız tazminat veya dolaylı zarar sorumluluğu, ölçüsüz mali yükümlülük doğurur. (Hem kural motoru hem NER RISKLI_IFADE modeli [0.88 güven] tarafından doğrulandı.)"
+      },
+      {
+        "madde_no": "6",
+        "madde_baslik": "SÜRE VE FESİH ŞARTLARI",
+        "matched_text": "herhangi bir gerekçe göstermeksizin tek taraflı feshedebilir",
+        "risk_level": "high",
+        "risk_score": 96,
+        "source": "hybrid",
+        "rule_id": "unilateral_termination_no_cause",
+        "explanation": "Haklı sebep veya bildirim süresi olmaksızın tek taraflı fesih yetkisi, karşı taraf açısından ağır hukuki belirsizlik ve dengesiz risk oluşturur. (Hem kural motoru hem NER RISKLI_IFADE modeli [0.89 güven] tarafından doğrulandı.)"
       }
     ]
   },

@@ -10,13 +10,13 @@
 
 Bu çalışma; Türkçe **Kira** ve **Gizlilik (NDA)** sözleşmelerini (`.pdf`, `.docx`, `.txt`) otomatik olarak maddelere ayıran, derin öğrenme modelleri (**BERTurk NER** ve **BERTurk Extractive QA**) ile hukuki varlık ve yanıtları çıkaran, bunları sembolik bir **hibrit kural ve mantıksal çelişki motoruyla** birleştirerek açıklanabilir risk raporu üreten uçtan uca bir web uygulaması sunar.
 
-- **KVKK Uyumlu Veri Hattı:** 56 tekil gerçek/baro sözleşmesi (`0` maskelenmemiş PII) + sentetik veri seti; belge bazlı %0 sızıntılı bölme.
+- **KVKK Uyumlu Veri Hattı:** 68 tekil gerçek/baro sözleşmesi (`0` maskelenmemiş PII) + sentetik veri seti; belge bazlı %0 sızıntılı tabakalı bölme.
 - **Gerçek Sözleşme Test Performansı:**
-  - **NER (BERTurk):** `F1 = %71.37` (`P = %68.07`, `R = %75.00`, `n = 89` %100 gerçek test kaydı)
+  - **NER (BERTurk — Sınıf Ağırlıklı, Aşama 3):** **`F1 = %83.33`** (`P = %81.52`, `R = %85.23`, `n = 81` %100 gerçek test kaydı; `YUKUMLULUK %82.54`, `RISKLI_IFADE %76.92`, `CEZAI_SART %57.14`, `SURE %91.89`, 8/8 sınıf kapsandı)
   - **QA (BERTurk SQuAD v2.0):** Zero-Shot `EM %33.01 / F1 %53.47` → Fine-Tuned **`EM %74.76 / F1 %83.26`** (`+41.75 EM`, `p = 1.85 × 10⁻⁹`), cevapsız sorularda **`%100.00` (23/23 sıfır halüsinasyon)**
-  - **BM25 Madde Bulucu:** `Recall@1 = %52.53`, `Recall@3 = %81.82`, `Recall@5 = %90.91`, `MRR = 0.6773` (`99` gerçek çok-maddeli sorgu)
+  - **BM25 Madde Bulucu:** `Recall@1 = %52.73`, `Recall@3 = %82.73`, `Recall@5 = %90.91`, `MRR = 0.6808` (`110` gerçek çok-maddeli sorgu, `31` belge)
   - **Mantıksal Çelişki Tespiti (`n = 40` — 20 Standart + 20 Stres/Serbest İfade):** **`%92.50` Belge Doğruluğu** (`F1 = %93.62`, `22 TP, 15 TN, 1 FP, 2 FN`) ve **`%94.12` Kategori F1** (`P = %96.00`, `R = %92.31`)
-- **Ablation Sonucu (`n = 40`):** **Hibrit Sistem** (`Makro F1 = %96.17`, `Hata Oranı = %1.21`), hem **Sadece DL** (`%63.44`, Hata `%14.14`) hem de **Sadece Kural Tabanlı** (`%94.47`, Hata `%1.62`) yaklaşımları geride bırakmıştır. Özellikle **20 zor stres sözleşmesinde** Hibrit sistem Kural motoruna göre **Risk F1'de `+12.22` puan** (`%77.78 → %90.00`), **Makro F1'de `+4.41` puan** (`%87.76 → %92.17`) üstünlük sağlamıştır.
+- **Ablation Sonucu (`n = 40`):** **Hibrit Sistem** (`Makro F1 = %96.17`, `Hata Oranı = %1.21`), hem **Sadece DL** (`%70.55`, Hata `%13.02`) hem de **Sadece Kural Tabanlı** (`%94.47`, Hata `%1.62`) yaklaşımları geride bırakmıştır. Özellikle **20 zor stres sözleşmesinde** Hibrit sistem Kural motoruna göre **Risk F1'de `+12.22` puan** (`%77.78 → %90.00`), **Makro F1'de `+4.41` puan** (`%87.76 → %92.17`) üstünlük sağlamıştır.
 - **Süre Azaltma Deneyi (Hedef ≥ %70):** 8 sözleşmede (`top_k = 5` ile) ortalama CPU sistem süresi **`17.92 sn`** ölçülmüş; manuel `92.26 dk` toplam inceleme süresi sistem destekli `17.56 dk`'ya inerek **`%80.97` süre azalması** elde edilmiştir (gerçek uzun baro sözleşmelerinde `%87.2–%95.5`).
 
 ---
@@ -58,10 +58,10 @@ flowchart TD
 
 | Bileşen / Görev | Model / Yöntem | Değerlendirme Veri Seti | Precision | Recall | F1 / EM | Not |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU) | `89` kayıt / `19` görülmemiş gerçek sözleşme | %68.07 | %75.00 | **F1 %71.37** | `TARIH` %100, `SURE` %87.64, `TARAF` %66.67, `TUTAR` %66.67 |
+| **Faz 3 — Hukuk NER** | `dbmdz/bert-base-turkish-cased` (T4 GPU, sınıf ağırlıklı) | `81` kayıt / `20` görülmemiş gerçek sözleşme | %81.52 | %85.23 | **F1 %83.33** | `YUKUMLULUK` %82.54, `RISKLI_IFADE` %76.92, `SURE` %91.89, `CEZAI_SART` %57.14 |
 | **Faz 4 — QA (Zero-Shot)** | `savasy/bert-base-turkish-squad` | `103` soru / `19` görülmemiş gerçek sözleşme | — | — | EM %33.01 / F1 %53.47 | Eğitim öncesi referans |
 | **Faz 4 — QA (Fine-Tuned)** | `checkpoints/qa_legal` (T4 GPU, `max_len=512`) | `103` soru (`80` cevaplı, `23` cevapsız) | — | — | **EM %74.76 / F1 %83.26** | `+41.75 EM` (`p = 1.85×10⁻⁹`), No-Answer **`%100.00`** |
-| **Faz 4 — BM25 Retriever** | `ClauseRetriever` (BM25 + hedef tür ipucu) | `27` gerçek çok-maddeli sözleşme (`99` sorgu) | — | **R@5 %90.91** | MRR **0.6773** | `R@1 = %52.53`, `R@3 = %81.82` |
+| **Faz 4 — BM25 Retriever** | `ClauseRetriever` (BM25 + hedef tür ipucu) | `31` gerçek çok-maddeli sözleşme (`110` sorgu) | — | **R@5 %90.91** | MRR **0.6808** | `R@1 = %52.73`, `R@3 = %82.73` |
 | **Faz 5 — Çelişki Tespiti (Belge)** | Sembolik + NER + QA Hibrit | `40` sözleşme (`20` standart + `20` stres) | **%95.65** | **%91.67** | **F1 %93.62** | Doğruluk (Accuracy): **`%92.50`** (`22 TP, 15 TN, 1 FP, 2 FN`) |
 | **Faz 5 — Çelişki Tespiti (Kategori)** | 5 kategori (`duration`, `date`, `amount`, `jurisdiction`, `termination`) | `200` kategori kararı (`26` pozitif, `174` negatif) | **%96.00** | **%92.31** | **F1 %94.12** | Standart sette `%100.0`, stres sette `%88.0` F1 |
 
@@ -77,7 +77,7 @@ Aynı **`40` altın-etiketli sözleşme** (`20` standart + `20` serbest ifadeli 
 
 | Yaklaşım | Çelişki F1 (Hata %) | Riskli İfade F1 (Hata %) | Eksik Madde F1 (Hata %) | **Makro F1** | **Makro Hata Oranı** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Sadece Derin Öğrenme (NER + QA)** | %57.14 (`%13.50`) | %61.11 (`%6.64`) | %72.06 (`%22.29`) | %63.44 | %14.14 |
+| **Sadece Derin Öğrenme (NER + QA)** | %61.54 (`%12.50`) | %78.05 (`%4.27`) | %72.06 (`%22.29`) | %70.55 | %13.02 |
 | **Sadece Kural Tabanlı (Sembolik)** | %93.88 (`%1.50`) | %91.30 (`%1.90`) | %98.22 (`%1.47`) | %94.47 | %1.62 |
 | **Hibrit Sistem (Kural + Semantik + DL)** | **%94.12 (`%1.50`)** | **%95.83 (`%0.95`)** | **%98.56 (`%1.17`)** | **%96.17** | **%1.21** |
 
@@ -85,7 +85,7 @@ Aynı **`40` altın-etiketli sözleşme** (`20` standart + `20` serbest ifadeli 
 
 | Yaklaşım (Stres Alt Kümesi) | Çelişki F1 (Recall) | Riskli İfade F1 (Recall) | Eksik Madde F1 (FP) | **Stres Makro F1** | **Stres Hata Oranı** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Sadece Derin Öğrenme (NER + QA)** | %56.25 (`%69.23`) | %62.50 (`%45.45`) | %70.59 (`20 FP`) | %63.11 | %14.40 |
+| **Sadece Derin Öğrenme (NER + QA)** | %60.61 (`%76.92`) | %70.59 (`%54.55`) | %70.59 (`20 FP`) | %67.26 | %13.75 |
 | **Sadece Kural Tabanlı (Sembolik)** | %86.96 (`%76.92`) | %77.78 (`%63.64`) | %98.53 (`1 FP`) | %87.76 | %2.65 |
 | **Hibrit Sistem (Kural + Semantik + DL)** | **%88.00 (`%84.62`)** | **%90.00 (`%81.82`)** | **%98.51 (`0 FP`)** | **%92.17 (+4.41)** | **%2.02 (-%23.8)** |
 

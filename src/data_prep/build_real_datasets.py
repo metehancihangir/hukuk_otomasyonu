@@ -69,7 +69,7 @@ _NER_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     (
         "TARAF",
         re.compile(
-            r"\b(?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ&]+(?:\s+[A-ZÇĞİÖŞÜa-zçğıöşü&]+){0,5}\s+"
+            r"\b(?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ&]+(?:\s+(?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ&]+|ve|&)){0,4}\s+"
             r"(?:Üniversitesi|Barosu|Ticaret\s+Borsası|Teknokent|"
             r"Anonim\s+Şirketi|Limited\s+Şirketi|A\.Ş\.|Ltd\.\s*Şti\.))\b"
             r"|\b(?:Kiraya\s+Veren|Bilgi\s+Veren|Bilgi\s+Alan|Müteselsil\s+Kefil)\b"
@@ -82,20 +82,19 @@ _NER_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     (
         "TUTAR",
         re.compile(
-            r"\b\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
-            r"|\b\d+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
-            r"|\b(?:bir|iki|üç)\s+aylık\s+kira\s+bedeli\b"
+            r"(?<![\d.,])\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
+            r"|(?<![\d.,])\d+(?:,\d{1,2})?\s*(?:TL|TRY|USD|EUR|Türk\s+Lirası|ABD\s+Doları)\b"
             r"|\b(?:TÜFE|tüketici\s+fiyat\s+endeksindeki)\s+on\s+iki\s+aylık\s+ortalamalara\s+göre\s+değişim\s+oran[ıi]\b"
-            r"|\b%\s*\d+(?:[.,]\d+)?\b",
+            r"|(?<!\w)%\s*\d+(?:[.,]\d+)?\b",
             re.IGNORECASE,
         ),
     ),
     (
         "CEZAI_SART",
         re.compile(
-            r"\b(?:aylık|günlük|yıllık)?\s*%?\s*\d+(?:[.,]\d+)?\s*(?:oranında\s+)?(?:gecikme\s+faizi|temerrüt\s+faizi|gecikme\s+cezası)\b"
-            r"|\b(?:yasal\s+temerrüt\s+faizi|yasal\s+gecikme\s+faizi|gecikme\s+faizi|temerrüt\s+faizi)\b"
-            r"|\b(?:cezai\s+şart(?:\s+(?:ödemeyi|tutarı|bedeli|uygulanır))?|maddi\s+ve\s+manevi\s+tazminat)\b",
+            r"\b(?:(?:aylık|günlük|yıllık)\s+)?%\s*\d+(?:[.,]\d+)?\s*(?:oranında\s+)?(?:gecikme\s+faizi|temerrüt\s+faizi|gecikme\s+cezası|gecikme\s+zammı)\b"
+            r"|\b(?:yasal\s+)?(?:temerrüt|gecikme)\s+(?:faizi|zammı|cezası)\b"
+            r"|\b(?:cezai\s+şart|maddi\s+ve\s+manevi\s+tazminat)\b",
             re.IGNORECASE,
         ),
     ),
@@ -110,26 +109,34 @@ _NER_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     (
         "RISKLI_IFADE",
         re.compile(
-            r"\btek\s+taraflı\s+(?:olarak\s+)?(?:feshedebilir|feshetme|sonlandırabilir|belirleyeceği|değiştirebilir)[^.,;]{0,35}"
-            r"|\bherhangi\s+bir\s+(?:neden|gerekçe|sebep|ihbar|ihtar)\s+(?:göstermeksizin|gerek\s+kalmaksızın)[^.,;]{0,40}"
-            r"|\bhiçbir\s+(?:ihtara|ihbara|gerekçe)\s+(?:gerek\s+kalmaksızın|göstermeksizin)[^.,;]{0,40}"
-            r"|\bsınırsız\s+(?:sorumluluk|tazminat|artış)[^.,;]{0,30}"
-            r"|\bönceden\s+(?:bildirim|ihbar)\s+(?:yapmaksızın|olmaksızın)[^.,;]{0,35}"
-            r"|\btazminat\s+ödemeksizin\s+(?:derhal\s+)?feshedebilir\b"
-            r"|\bderhal\s+(?:ve\s+bildirimsiz\s+)?feshedebilir\b",
+            r"\btek\s+taraflı\s+(?:olarak\s+)?(?:feshedebilir|feshetme(?:\s+hakkı(?:na\s+sahiptir)?)?|sonlandırabilir|belirleyeceği|değiştirebilir)\b"
+            r"|\bherhangi\s+bir\s+(?:neden|gerekçe|sebep|ihbar|ihtar)\s+(?:göstermeksizin|gerek\s+kalmaksızın)\b"
+            r"|\bhiçbir\s+(?:ihtara|ihbara|ihbar\s+ve(?:/veya|\s+ya\s+da)\s+ihtara|gerekçe)\s+(?:gerek\s+kalmaksızın|göstermeksizin)\b"
+            r"|\bsınırsız\s+(?:sorumluluk|tazminat|artış)\b"
+            r"|\bönceden\s+(?:bildirim|ihbar)\s+(?:yapmaksızın|olmaksızın)\b"
+            r"|\btazminat(?:sız\s+olarak\s+feshetme|\s+ödemeksizin\s+(?:derhal\s+)?feshedebilir)\b"
+            r"|\bderhal\s+(?:ve\s+bildirimsiz\s+)?feshedebilir\b"
+            r"|\bmuacceliyet\s+(?:kazanacaktır|kazanır|kesbeder)\b"
+            r"|\bmuaccel\s+hale\s+(?:gelecektir|gelir)\b"
+            r"|\bsüresiz\s+olarak\s+(?:devam\s+edecektir|devam\s+eder|yürürlükte\s+kalacaktır|yürürlükte\s+kalır|gizli\s+(?:tutulacaktır|kalması))\b"
+            r"|\bdoğrudan\s+ve\s+dolaylı\s+(?:her\s+türlü\s+)?(?:zarar(?:lardan|ları)?|masraf)\b"
+            r"|\bkayıtsız\s+şartsız\s+(?:kabul|sorumlu)\b"
+            r"|\bpeşinen\s+feragat\b",
             re.IGNORECASE,
         ),
     ),
     (
         "YUKUMLULUK",
         re.compile(
-            r"\büçüncü\s+(?:kişilere|kişiye|şahıslara)\s+(?:devredemez|devretmeyecektir|açıklamamayı|ifşa\s+etmeyecektir|ifşa\s+etmemeyi|aktarmayacağını|veremez|paylaşmamayı)[^.,;]{0,35}"
-            r"|\balt\s+kiraya\s+veremez[^.,;]{0,25}"
-            r"|\byazılı\s+(?:izni|onayı|rızası)\s+(?:olmaksızın|olmadan)[^.,;]{0,45}"
-            r"|\bhasarsız\s+(?:olarak\s+)?teslim\s+(?:edecektir|edilir|etmekle\s+yükümlüdür)\b"
-            r"|\bgizli\s+(?:tutmayı|tutacağını|saklamakla\s+yükümlüdür)[^.,;]{0,35}"
-            r"|\biade\s+(?:veya|ya\s+da)\s+imha\s+(?:edecektir|edilir|etmekle\s+yükümlüdür)\b"
-            r"|\byazılı\s+bildirimde\s+bulun(?:mak|acaktır|madıkça)[^.,;]{0,30}",
+            r"\büçüncü\s+(?:kişilere|kişiye|şahıslara)\s+(?:devredemez|devretmeyecektir|açıklamamayı|açıklayamaz|ifşa\s+etmeyecektir|ifşa\s+etmemeyi|ifşa\s+edemez|aktarmayacağını|aktaramaz|veremez|paylaşmamayı|paylaşamaz)\b"
+            r"|\balt\s+kiraya\s+(?:veremez|vermeyecektir)\b"
+            r"|\bbaşkasına\s+(?:kiralayamaz|devredemez)\b"
+            r"|\byazılı\s+(?:izni|onayı|rızası)\s+(?:olmaksızın|olmadan)\b"
+            r"|\bhasarsız\s+(?:olarak\s+)?teslim\s+(?:edecektir|edilir|etmekle\s+yükümlüdür|etmeyi)\b"
+            r"|\bgizli\s+(?:tutmayı|tutacağını|tutmakla\s+yükümlüdür|saklamakla\s+yükümlüdür|saklayacaktır)\b"
+            r"|\biade\s+(?:veya|ya\s+da)\s+imha\s+(?:edecektir|edilir|etmekle\s+yükümlüdür|etmeyi)\b"
+            r"|\byazılı\s+bildirimde\s+bulun(?:makla\s+yükümlüdür|acaktır|mak\s+zorundadır|ması\s+gerekir)\b"
+            r"|\bözenle\s+kullan(?:makla\s+yükümlüdür|acaktır|mayı)\b",
             re.IGNORECASE,
         ),
     ),
@@ -420,7 +427,7 @@ def _split_clean_sentences(text: str) -> List[str]:
         parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])", line)
         for part in parts:
             sent = re.sub(r"\s+", " ", part).strip()
-            if len(sent) < 45 or len(sent) > 360:
+            if len(sent) < 45 or len(sent) > 480:
                 continue
             if _DOT_BLANK_RE.search(sent):
                 continue
@@ -551,24 +558,36 @@ def ingest_real_contracts(seed: int = 42) -> List[Dict[str, Any]]:
                 }
             )
 
-    # Belge bazlı tabakalı bölme: ~%52 train (+sentetik), ~%18 validation, ~%30 test (100+ gerçek QA testi)
+    # Belge bazlı tabakalı bölme: ~%52 train (+sentetik), ~%16 validation, ~%32 test
+    # Azınlık sınıfları (CEZAI_SART / RISKLI_IFADE) içeren belgeler split'lere dengeli dağıtılır.
+    rare_patterns = {lbl: pat for lbl, pat in _NER_PATTERNS if lbl in {"CEZAI_SART", "RISKLI_IFADE"}}
     rng = random.Random(seed)
     all_docs: List[Dict[str, Any]] = []
     for ctype in ("kira", "nda"):
         group = list(docs_by_type[ctype])
-        rng.shuffle(group)
-        n = len(group)
-        n_test = max(1, round(n * 0.34))
-        n_val = max(1, round(n * 0.16))
-        n_train = max(1, n - n_val - n_test)
-        for i, doc in enumerate(group):
-            if i < n_train:
-                doc["split"] = "train"
-            elif i < n_train + n_val:
-                doc["split"] = "validation"
-            else:
-                doc["split"] = "test"
-            all_docs.append(doc)
+        rare_docs = [
+            d for d in group
+            if any(pat.search(d["text"]) for pat in rare_patterns.values())
+        ]
+        common_docs = [d for d in group if d not in rare_docs]
+        rng.shuffle(rare_docs)
+        rng.shuffle(common_docs)
+
+        for bucket in (rare_docs, common_docs):
+            n = len(bucket)
+            if n == 0:
+                continue
+            n_test = max(1, round(n * 0.32)) if n >= 3 else (1 if n == 2 else 0)
+            n_val = max(1, round(n * 0.20)) if n >= 4 else (1 if n == 3 else 0)
+            n_train = max(1, n - n_val - n_test)
+            for i, doc in enumerate(bucket):
+                if i < n_train:
+                    doc["split"] = "train"
+                elif i < n_train + n_val:
+                    doc["split"] = "validation"
+                else:
+                    doc["split"] = "test"
+                all_docs.append(doc)
 
     all_docs.sort(key=lambda d: d["doc_id"])
 

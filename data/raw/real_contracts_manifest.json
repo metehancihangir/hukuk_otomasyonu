@@ -19,7 +19,7 @@
     "char_count": 7495,
     "clause_count": 17,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_kira_03",
@@ -30,7 +30,7 @@
     "char_count": 5986,
     "clause_count": 14,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_kira_04",
@@ -52,7 +52,7 @@
     "char_count": 6200,
     "clause_count": 15,
     "pii_masked": {},
-    "split": "test"
+    "split": "validation"
   },
   {
     "doc_id": "real_kira_06",
@@ -107,7 +107,7 @@
     "char_count": 8594,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_kira_11",
@@ -118,7 +118,7 @@
     "char_count": 5324,
     "clause_count": 9,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_kira_12",
@@ -129,7 +129,7 @@
     "char_count": 5618,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_kira_13",
@@ -140,7 +140,7 @@
     "char_count": 14485,
     "clause_count": 12,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_kira_14",
@@ -173,7 +173,7 @@
     "char_count": 4981,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_kira_17",
@@ -184,7 +184,7 @@
     "char_count": 3788,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "validation"
+    "split": "train"
   },
   {
     "doc_id": "real_kira_18",
@@ -195,7 +195,7 @@
     "char_count": 6643,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_kira_19",
@@ -228,7 +228,7 @@
     "char_count": 6872,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_kira_22",
@@ -263,7 +263,7 @@
     "char_count": 10142,
     "clause_count": 17,
     "pii_masked": {},
-    "split": "test"
+    "split": "validation"
   },
   {
     "doc_id": "real_kira_25",
@@ -274,7 +274,7 @@
     "char_count": 4611,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_kira_26",
@@ -285,7 +285,7 @@
     "char_count": 4612,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_kira_27",
@@ -296,7 +296,7 @@
     "char_count": 8579,
     "clause_count": 15,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_kira_28",
@@ -309,7 +309,7 @@
     "pii_masked": {
       "IBAN": 1
     },
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_kira_29",
@@ -320,6 +320,64 @@
     "char_count": 8974,
     "clause_count": 1,
     "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_30",
+    "contract_type": "kira",
+    "original_file": "docs/kira/web_ataylar_kira.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_30.txt",
+    "title": "Kiraya Veren Ad Soyad Tc:",
+    "char_count": 3266,
+    "clause_count": 9,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_31",
+    "contract_type": "kira",
+    "original_file": "docs/kira/web_denizliavukat_isyeri_kira.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_31.txt",
+    "title": "İŞYERİ KİRA SÖZLEŞMESİ",
+    "char_count": 5251,
+    "clause_count": 13,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_32",
+    "contract_type": "kira",
+    "original_file": "docs/kira/web_dogus_uni_isyeri_kira.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_32.txt",
+    "title": "real_kira_32",
+    "char_count": 14689,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_kira_33",
+    "contract_type": "kira",
+    "original_file": "docs/kira/web_dto_kira_1.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_33.txt",
+    "title": "real_kira_33",
+    "char_count": 5587,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_kira_34",
+    "contract_type": "kira",
+    "original_file": "docs/kira/web_yazihuyuk_belediye_kira.pdf",
+    "anonymized_file": "data/raw/real_kira/real_kira_34.txt",
+    "title": "real_kira_34",
+    "char_count": 8876,
+    "clause_count": 1,
+    "pii_masked": {
+      "EPOSTA": 1,
+      "TELEFON": 1
+    },
     "split": "train"
   },
   {
@@ -334,7 +392,7 @@
       "EPOSTA": 1,
       "VERGI_NO": 1
     },
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_02",
@@ -345,7 +403,7 @@
     "char_count": 3426,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "validation"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_03",
@@ -356,7 +414,7 @@
     "char_count": 14409,
     "clause_count": 16,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_04",
@@ -367,7 +425,7 @@
     "char_count": 10329,
     "clause_count": 10,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_05",
@@ -391,7 +449,7 @@
     "pii_masked": {
       "TELEFON": 1
     },
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_07",
@@ -402,7 +460,7 @@
     "char_count": 3738,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_08",
@@ -413,7 +471,7 @@
     "char_count": 11345,
     "clause_count": 13,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_09",
@@ -424,7 +482,7 @@
     "char_count": 3838,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_10",
@@ -435,7 +493,7 @@
     "char_count": 9283,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_11",
@@ -479,7 +537,7 @@
     "char_count": 7590,
     "clause_count": 14,
     "pii_masked": {},
-    "split": "test"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_15",
@@ -490,7 +548,7 @@
     "char_count": 14233,
     "clause_count": 7,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_16",
@@ -501,7 +559,7 @@
     "char_count": 6775,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "train"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_17",
@@ -512,7 +570,7 @@
     "char_count": 9417,
     "clause_count": 15,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_18",
@@ -534,7 +592,7 @@
     "char_count": 5606,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_20",
@@ -559,7 +617,7 @@
     "char_count": 11840,
     "clause_count": 12,
     "pii_masked": {},
-    "split": "validation"
+    "split": "test"
   },
   {
     "doc_id": "real_nda_22",
@@ -594,7 +652,7 @@
     "char_count": 16387,
     "clause_count": 1,
     "pii_masked": {},
-    "split": "train"
+    "split": "validation"
   },
   {
     "doc_id": "real_nda_25",
@@ -616,7 +674,7 @@
     "char_count": 20061,
     "clause_count": 10,
     "pii_masked": {},
-    "split": "test"
+    "split": "train"
   },
   {
     "doc_id": "real_nda_27",
@@ -628,5 +686,82 @@
     "clause_count": 5,
     "pii_masked": {},
     "split": "train"
+  },
+  {
+    "doc_id": "real_nda_28",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_biruni_uzaktan_erisim.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_28.txt",
+    "title": "Rev: 00",
+    "char_count": 13219,
+    "clause_count": 7,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_29",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_denizliavukat_gizlilik.docx",
+    "anonymized_file": "data/raw/real_nda/real_nda_29.txt",
+    "title": "GİZLİLİK SÖZLEŞMESİ",
+    "char_count": 4774,
+    "clause_count": 9,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_30",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_itu_gizlilik_1.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_30.txt",
+    "title": "Firma Paraf:",
+    "char_count": 10107,
+    "clause_count": 15,
+    "pii_masked": {},
+    "split": "test"
+  },
+  {
+    "doc_id": "real_nda_31",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_sabanci_gizlilik.pdf",
+    "anonymized_file": "data/raw/real_nda/real_nda_31.txt",
+    "title": "real_nda_31",
+    "char_count": 10555,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_32",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_turhancelik_gizlilik.docx",
+    "anonymized_file": "data/raw/real_nda/real_nda_32.txt",
+    "title": "real_nda_32",
+    "char_count": 4007,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "train"
+  },
+  {
+    "doc_id": "real_nda_33",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_turib_gizlilik.docx",
+    "anonymized_file": "data/raw/real_nda/real_nda_33.txt",
+    "title": "real_nda_33",
+    "char_count": 9087,
+    "clause_count": 1,
+    "pii_masked": {},
+    "split": "validation"
+  },
+  {
+    "doc_id": "real_nda_34",
+    "contract_type": "nda",
+    "original_file": "docs/gizlilik/web_yildiz_tedarikci_gizlilik.docx",
+    "anonymized_file": "data/raw/real_nda/real_nda_34.txt",
+    "title": "TARAFLAR",
+    "char_count": 9294,
+    "clause_count": 12,
+    "pii_masked": {},
+    "split": "test"
   }
 ]

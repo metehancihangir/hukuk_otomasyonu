@@ -436,3 +436,29 @@ def test_real_combined_ner_dataset_is_valid_anonymized_and_real_only_eval() -> N
     for rec in splits["test"]:
         pii = anonymize_contract_text(rec["text"], strict_tckn_checksum=False)
         assert not pii.counts_by_label, f"PII bulundu ({rec['id']}): {pii.counts_by_label}"
+
+    # Aşama 3: Gerçek test kümesinde azınlık sınıflar (CEZAI_SART, RISKLI_IFADE) dahil 8 sınıf da temsil edilmeli
+    test_entities = {
+        tag[2:]
+        for rec in splits["test"]
+        for tag in rec["ner_tags"]
+        if tag.startswith("B-")
+    }
+    assert {"CEZAI_SART", "RISKLI_IFADE", "YUKUMLULUK", "SURE", "YETKILI_MAHKEME"}.issubset(test_entities)
+
+
+def test_compute_class_weights_boosts_rare_entities_and_keeps_o_unit() -> None:
+    """Sınıf ağırlıkları O etiketini 1.0'da tutmalı ve nadir varlıkları [1.0, max_weight] bandında artırmalı."""
+    from src.models.ner.train_ner import compute_class_weights
+
+    # Label 0 = O (çok sık), Label 1 = sık varlık (16), Label 2 = nadir varlık (1), Label 3 = orta (4)
+    train_items = [
+        {"labels": [-100, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, -100]},
+        {"labels": [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2]},
+    ]
+    weights = compute_class_weights(train_items, num_labels=4, o_label_id=0, max_weight=3.5)
+    assert weights.shape == (4,)
+    assert float(weights[0]) == 1.0
+    assert float(weights[1]) == 1.0
+    assert abs(float(weights[3]) - 2.0) < 1e-5
+    assert abs(float(weights[2]) - 3.5) < 1e-5  # sqrt(16/1)=4.0 -> capped at 3.5
